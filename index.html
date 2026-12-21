@@ -1189,6 +1189,304 @@ body:has(.modal-overlay.show){overflow:hidden}
   .hub-view:first-of-type{page-break-before:auto}
 }
 
+
+/* ===== LÊN BỤC 27/12 · landing trong Hub ===== */
+.stl-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:22px}
+.stl-hero-main h2{margin:0 0 10px}
+.stl-hero-main p{margin:0 0 18px;color:var(--ink-2)}
+.stl-hero-side h3{margin:0 0 8px;font-size:17px}
+.stl-list{margin:0;padding-left:20px;color:var(--ink-2)}
+.stl-list li{margin:7px 0}
+.stl-check{background:var(--brand-weak);border-radius:16px;padding:6px 24px 16px}
+@media (max-width:860px){.stl-hero{grid-template-columns:1fr;padding:18px}}
+
+/* ===== LÊN BỤC 27/12 · lớp phủ toàn màn hình ===== */
+.st-root{
+  --st-bg:#11131A;--st-bar:#151822;--st-surf:#1B1F2B;--st-surf2:#252A39;--st-line:#313748;
+  --st-ink:#EFEBE1;--st-mut:#AEB3C4;--st-yellow:#F5D77E;--st-lilac:#C9B6EA;--st-mint:#A9D8B8;
+  --st-peach:#EFB8A4;--st-red:#FF8A7A;--st-green:#7BD3A0;--st-amber:#F5D77E;
+  --st-serif:Fraunces,Georgia,serif;--st-sans:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
+  position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
+  height:100vh;height:100dvh;background:var(--st-bg);color:var(--st-ink);
+  font-family:var(--st-sans);font-size:18px;line-height:1.4;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-tap-highlight-color:transparent;overscroll-behavior:contain;
+}
+.st-root[hidden],.st-root [hidden]{display:none!important}
+.st-root,.st-root *{scroll-behavior:auto}
+.st-root *{box-sizing:border-box}
+.st-ico{width:22px;height:22px;flex:none}
+.st-btn{
+  min-height:48px;min-width:48px;padding:0 18px;border-radius:14px;border:1px solid var(--st-line);
+  background:var(--st-surf2);color:var(--st-ink);font:600 17px/1 var(--st-sans);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;
+}
+.st-btn:hover{background:#2E3447}
+.st-btn:focus-visible,.st-tab:focus-visible,.st-topic:focus-visible,.st-clock:focus-visible,.st-pill:focus-visible{outline:3px solid var(--st-yellow);outline-offset:2px}
+.st-btn:active{transform:translateY(1px)}
+.st-primary{background:var(--st-yellow);border-color:var(--st-yellow);color:#251A31}
+.st-primary:hover{background:#FBE39A}
+.st-iconbtn{padding:0;width:48px;border-radius:50%}
+.st-small{min-height:48px;padding:0 14px;font-size:15px}
+.st-wide{width:100%}
+
+/* thanh trên */
+.st-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--st-bar);border-bottom:1px solid var(--st-line);flex-wrap:wrap}
+.st-tabs{display:flex;gap:6px;background:#0D0F15;border-radius:16px;padding:4px;margin-right:auto}
+.st-tab{
+  min-height:48px;padding:0 20px;border:0;border-radius:12px;background:transparent;color:var(--st-mut);
+  font:600 17px/1 var(--st-sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;touch-action:manipulation;
+}
+.st-tab.on{background:var(--st-yellow);color:#251A31}
+.st-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#0D0F15;color:var(--st-yellow);font-size:13px}
+.st-tab.on .st-badge{background:#251A31}
+.st-clock{
+  border:1px solid var(--st-line);background:#0D0F15;border-radius:14px;min-height:48px;padding:2px 16px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--st-green);font-family:var(--st-sans);
+}
+.st-clock-t{font:600 30px/1 var(--st-serif);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.st-clock-l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--st-mut);margin-top:2px}
+.st-clock[data-c="warn"]{color:var(--st-amber)}
+.st-clock[data-c="red"]{color:var(--st-red)}
+.st-wake[aria-pressed="true"]{background:#24402F;border-color:#3C7A55;color:#BDF0D0}
+.st-micbtn[aria-pressed="true"]{background:#24402F;border-color:#3C7A55;color:#BDF0D0}
+.st-micbtn[data-bad="1"]{background:#4A2424;border-color:#9A4A4A;color:#FFD0C8}
+.st-prog{height:4px;background:#0D0F15}
+.st-prog i{display:block;height:100%;width:0;background:var(--st-green);transition:width .4s linear,background-color .3s}
+
+/* thanh trạng thái mic: luôn thấy */
+.st-micbar{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 14px;background:#0F121A;border-bottom:1px solid var(--st-line);font-size:15px;color:var(--st-mut);overflow:hidden}
+.st-micbar b{color:var(--st-ink);white-space:nowrap}
+.st-dot{width:12px;height:12px;border-radius:50%;background:#6B7184;flex:none}
+.st-micbar[data-state="listening"] .st-dot{background:var(--st-green);box-shadow:0 0 0 0 rgba(123,211,160,.6);animation:stPulse 1.6s infinite}
+.st-micbar[data-state="listening"] b{color:var(--st-green)}
+.st-micbar[data-state="starting"] .st-dot{background:var(--st-amber)}
+.st-micbar[data-state="starting"] b{color:var(--st-amber)}
+.st-micbar[data-state="blocked"],.st-micbar[data-state="error"],.st-micbar[data-state="unsupported"]{background:#2A1719}
+.st-micbar[data-state="blocked"] .st-dot,.st-micbar[data-state="error"] .st-dot,.st-micbar[data-state="unsupported"] .st-dot{background:var(--st-red)}
+.st-micbar[data-state="blocked"] b,.st-micbar[data-state="error"] b,.st-micbar[data-state="unsupported"] b{color:var(--st-red)}
+.st-micbar[data-lost="1"]{background:#2C2512}
+.st-micbar[data-lost="1"] b{color:var(--st-amber)}
+.st-mic-msg{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-heard{flex:0 1 38%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--st-ink);font-style:italic;text-align:right}
+@keyframes stPulse{0%{box-shadow:0 0 0 0 rgba(123,211,160,.55)}70%{box-shadow:0 0 0 10px rgba(123,211,160,0)}100%{box-shadow:0 0 0 0 rgba(123,211,160,0)}}
+
+/* khung chính */
+.st-main{flex:1;min-height:0;position:relative;display:flex}
+.st-pane{display:none;position:relative;flex:1;min-width:0;min-height:0;flex-direction:column}
+.st-pane.on{display:flex}
+
+/* ---- kịch bản ---- */
+.st-script-grid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;padding:14px 22px;align-content:start;-webkit-overflow-scrolling:touch}
+.st-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.st-slidecard{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#F7EFDF center/cover no-repeat;
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);
+}
+.st-meta{display:flex;align-items:center;gap:16px}
+.st-num{display:flex;align-items:baseline;gap:2px;font-family:var(--st-serif);color:var(--st-yellow);flex:none}
+.st-num b{font-size:76px;line-height:.9;font-weight:600;font-variant-numeric:tabular-nums}
+.st-num i{font-style:normal;font-size:26px;color:var(--st-mut)}
+.st-title{font:600 22px/1.2 var(--st-sans);color:var(--st-ink)}
+.st-anchors{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st-anchors li{
+  display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 16px;border-radius:14px;background:var(--st-surf2);
+  border-left:5px solid var(--ac,var(--st-lilac));font:600 24px/1.15 var(--st-sans);
+}
+.st-anchors li:nth-child(1){--ac:var(--st-lilac)}
+.st-anchors li:nth-child(2){--ac:var(--st-mint)}
+.st-anchors li:nth-child(3){--ac:var(--st-peach)}
+.st-anchors li em{font:600 14px/1 var(--st-sans);color:var(--st-mut);font-style:normal;flex:none}
+.st-conn{display:flex;align-items:center;gap:12px;color:var(--st-mut);font-size:15px;text-transform:uppercase;letter-spacing:.07em}
+.st-conn b{font:italic 600 30px/1 var(--st-serif);color:var(--st-lilac);text-transform:none;letter-spacing:0;padding:6px 16px;border:1px dashed #6D5C93;border-radius:999px}
+.st-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+.st-pace-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st-pace{
+  display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;font:700 18px/1 var(--st-sans);
+  background:var(--st-surf2);color:var(--st-mut);margin-right:auto;
+}
+.st-pace[data-k="ok"]{background:#1F3A2B;color:#BDF0D0}
+.st-pace[data-k="slow"]{background:#40361A;color:var(--st-amber)}
+.st-pace[data-k="vslow"]{background:#4A2424;color:#FFD0C8}
+.st-pace[data-k="fast"]{background:#1F3350;color:#C5DBFA}
+.st-label{font:700 12px/1 var(--st-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--st-mut);margin-top:4px}
+.st-now{margin:0;padding:14px 18px;border-radius:16px;background:var(--st-surf);border:1px solid var(--st-line);font:500 29px/1.28 var(--st-serif);color:var(--st-ink);min-height:112px}
+.st-now .w{transition:color .15s,opacity .15s}
+.st-now .w.said{opacity:.38}
+.st-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;position:relative}
+.st-lines li{flex:none}
+.st-lines li{
+  display:flex;gap:10px;padding:9px 12px;border-radius:12px;color:var(--st-mut);font-size:17px;line-height:1.35;cursor:pointer;min-height:44px;
+  border-left:4px solid transparent;
+}
+.st-lines li .k{flex:none;width:24px;font-size:13px;color:#7C8296;padding-top:3px;font-variant-numeric:tabular-nums}
+.st-lines li.done{opacity:.5}
+.st-lines li.cur{background:var(--st-surf2);color:var(--st-ink);border-left-color:var(--st-yellow)}
+.st-foot{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:10px;padding:10px 14px;background:var(--st-bar);border-top:1px solid var(--st-line)}
+.st-foot .st-btn{min-height:56px;font-size:18px}
+.st-edge{position:absolute;top:0;bottom:64px;width:14%;pointer-events:none;display:flex;align-items:center;opacity:0;transition:opacity .25s;z-index:2}
+.st-edge span{font:600 60px/1 var(--st-sans);color:#fff}
+.st-edge-l{left:0;justify-content:flex-start;padding-left:14px;background:linear-gradient(90deg,rgba(245,215,126,.18),transparent)}
+.st-edge-r{right:0;justify-content:flex-end;padding-right:14px;background:linear-gradient(270deg,rgba(245,215,126,.18),transparent)}
+.st-edge.flash{opacity:1;transition:none}
+
+/* ---- sheet nổi (gợi ý đọc, xin làm rõ) ---- */
+.st-sheet{
+  position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:#1E2230;border-top:2px solid var(--st-yellow);
+  border-radius:20px 20px 0 0;padding:14px 20px 22px;z-index:6;box-shadow:0 -16px 40px rgba(0,0,0,.5);
+}
+.st-sheet[hidden]{display:none}
+.st-sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:600 20px/1 var(--st-serif)}
+.st-sheet-body h4{margin:14px 0 6px;font:700 13px/1 var(--st-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--st-yellow)}
+.st-pron{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st-pron div{background:var(--st-surf2);border-radius:14px;padding:12px 14px}
+.st-pron div.on{outline:2px solid var(--st-yellow)}
+.st-pron b{display:block;font:600 24px/1.1 var(--st-serif)}
+.st-pron span{display:block;font-size:20px;color:var(--st-yellow);margin-top:4px}
+.st-pron small{display:block;color:var(--st-mut);font-size:14px;margin-top:4px}
+.st-sheet-body ul{margin:0;padding-left:20px;font-size:18px}
+.st-sheet-body li{margin:6px 0}
+.st-sheet-body p{margin:6px 0;font-size:17px;color:var(--st-ink)}
+.st-clar-item{background:var(--st-surf2);border-radius:14px;padding:14px 16px;margin:10px 0}
+.st-clar-item .en{font:500 28px/1.25 var(--st-serif)}
+.st-clar-item .vi{font-size:16px;color:var(--st-mut);margin-top:6px}
+
+/* ---- hỏi đáp ---- */
+.st-qa-home{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;padding:16px 22px;align-content:start;-webkit-overflow-scrolling:touch}
+.st-qa-left,.st-qa-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.st-panel{background:var(--st-surf);border:1px solid var(--st-line);border-radius:18px;padding:14px}
+.st-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:600 20px/1 var(--st-serif)}
+.st-seg{display:flex;background:#0D0F15;border-radius:12px;padding:3px}
+.st-seg button{min-height:44px;min-width:56px;border:0;border-radius:9px;background:transparent;color:var(--st-mut);font:700 15px/1 var(--st-sans);cursor:pointer}
+.st-seg button.on{background:var(--st-yellow);color:#251A31}
+#st-q-input,.st-quicknote input,.st-notes-add input{
+  width:100%;border-radius:14px;border:1px solid var(--st-line);background:#0F121A;color:var(--st-ink);
+  font:500 20px/1.35 var(--st-sans);padding:12px 14px;resize:vertical;min-height:52px;
+}
+#st-q-input:focus,.st-quicknote input:focus,.st-notes-add input:focus{outline:3px solid var(--st-yellow);outline-offset:1px}
+.st-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.st-row .st-btn{flex:1 1 auto}
+.st-result{background:var(--st-surf);border:1px solid var(--st-line);border-radius:18px;padding:14px}
+.st-res-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.st-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font:700 17px/1 var(--st-sans)}
+.st-chip.q{background:#25364F;color:#C5DBFA}
+.st-chip.g{background:#40361A;color:var(--st-yellow)}
+.st-chip.m{background:#3A2A4F;color:var(--st-lilac)}
+.st-chip.u{background:#33373F;color:var(--st-mut)}
+.st-conf{color:var(--st-mut);font-size:14px}
+.st-hint-line{font-size:17px;color:var(--st-ink);margin:0 0 10px}
+.st-sug{display:grid;gap:8px;margin:8px 0}
+.st-sug button{
+  text-align:left;min-height:60px;padding:10px 16px;border-radius:14px;border:1px solid var(--st-line);border-left:6px solid var(--tc,var(--st-lilac));
+  background:var(--st-surf2);color:var(--st-ink);font:600 19px/1.25 var(--st-sans);cursor:pointer;touch-action:manipulation;
+}
+.st-sug button small{display:block;font-weight:500;font-size:14px;color:var(--st-mut);margin-top:3px}
+.st-reply{background:#171B26;border-radius:14px;padding:12px 16px;margin:8px 0;border:1px dashed #4A5168}
+.st-reply p{margin:4px 0;font:500 24px/1.3 var(--st-serif)}
+.st-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st-topic{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:92px;padding:12px 16px;border-radius:18px;
+  border:1px solid var(--st-line);border-left:8px solid var(--tc);background:var(--st-surf);color:var(--st-ink);cursor:pointer;text-align:left;touch-action:manipulation;
+}
+.st-topic:hover{background:var(--st-surf2)}
+.st-topic-n{font:600 28px/1 var(--st-serif)}
+.st-topic-v{font:500 15px/1.2 var(--st-sans);color:var(--st-mut)}
+.st-unclear{background:#3A2A4F;border-color:#6D5C93;color:#E5D9FA;min-height:60px;font-size:18px}
+.st-unclear:hover{background:#46335F}
+.st-quicknote{display:flex;gap:8px;padding:8px 14px;background:var(--st-bar);border-top:1px solid var(--st-line)}
+.st-quicknote input{min-height:48px;padding:8px 14px;font-size:18px}
+.st-quicknote .st-btn{flex:none}
+
+/* thẻ cứu mạng */
+.st-cardview{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 22px;-webkit-overflow-scrolling:touch}
+.st-cv-head{display:flex;align-items:center;gap:12px}
+.st-cv-topic{font:600 28px/1 var(--st-serif);color:var(--tc,var(--st-ink))}
+.st-cv-count{margin-left:auto;color:var(--st-mut);font-size:16px}
+.st-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.st-pill{flex:none;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--st-line);background:var(--st-surf2);color:var(--st-ink);font:600 16px/1 var(--st-sans);cursor:pointer;touch-action:manipulation}
+.st-pill.on{background:var(--tc);border-color:var(--tc);color:#251A31}
+.st-card{flex:1 0 auto;background:var(--st-surf);border:1px solid var(--st-line);border-top:6px solid var(--tc,var(--st-yellow));border-radius:20px;padding:16px 20px 18px}
+.st-card-q{font:600 16px/1.3 var(--st-sans);color:var(--st-mut);margin:0 0 12px}
+.st-card-q b{color:var(--tc);font-weight:700}
+.st-cl{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--st-line)}
+.st-cl:first-of-type{border-top:0}
+.st-cl-n{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tc);color:#251A31;font:700 20px/1 var(--st-sans);margin-top:3px}
+.st-cl-t{font:500 clamp(26px,3.4vw,38px)/1.22 var(--st-serif);min-width:0}
+.st-cl-k{display:block;font:700 12px/1 var(--st-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--st-mut);margin-bottom:5px}
+.st-cv-foot{margin-top:0}
+.st-unclear-sm{background:#3A2A4F;border-color:#6D5C93;color:#E5D9FA}
+
+/* ---- ghi chú ---- */
+.st-notes-wrap{flex:1;min-height:0;overflow:auto;padding:16px 22px;-webkit-overflow-scrolling:touch}
+.st-notes-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.st-notes-head h2{margin:0;font:600 28px/1.1 var(--st-serif);color:var(--st-ink)}
+.st-notes-head p{margin:6px 0 0;color:var(--st-mut);font-size:16px}
+.st-notes-head .st-row{margin-top:0}
+.st-notes-add{display:flex;gap:8px;margin:14px 0}
+.st-notes-add input{min-height:52px}
+.st-notes-add .st-btn{flex:none}
+.st-notes-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.st-notes-cols h3{margin:0 0 8px;font:600 22px/1 var(--st-serif);color:var(--st-ink)}
+.st-notes-cols h3 span{color:var(--st-yellow);font:700 16px/1 var(--st-sans)}
+.st-notelist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st-notelist li{display:flex;gap:10px;align-items:flex-start;background:var(--st-surf);border:1px solid var(--st-line);border-radius:14px;padding:10px 12px;font-size:18px}
+.st-notelist li .t{flex:none;color:var(--st-mut);font-size:13px;padding-top:4px;font-variant-numeric:tabular-nums}
+.st-notelist li .x{flex:1;min-width:0;overflow-wrap:anywhere}
+.st-notelist li button{flex:none;min-width:48px;min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--st-mut);font-size:22px;cursor:pointer}
+.st-notelist li button:hover{background:var(--st-surf2);color:var(--st-red)}
+.st-empty{color:var(--st-mut);font-size:16px;padding:8px 2px}
+
+.st-toast{
+  position:absolute;left:50%;bottom:84px;transform:translateX(-50%) translateY(12px);background:#F7EFDF;color:#251A31;
+  padding:12px 20px;border-radius:14px;font:600 17px/1.2 var(--st-sans);opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:92%;text-align:center;
+}
+.st-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* iPad ngang / máy tính: cột phải đứng yên, chỉ danh sách câu tự cuộn */
+@media (min-width:821px) and (min-height:521px){
+  .st-script-grid{overflow:hidden;align-content:stretch}
+  .st-left{overflow:auto;min-height:0}
+  .st-right{min-height:0;height:100%}
+  .st-lines{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain}
+}
+#st-hint{bottom:76px;max-height:calc(100% - 90px)}
+
+/* ---- iPhone dọc & màn hẹp ---- */
+@media (max-width:820px), (orientation:portrait) and (max-width:900px){
+  .st-script-grid,.st-qa-home{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 14px}
+  .st-bar{gap:8px;padding:8px 10px}
+  .st-tabs{order:5;flex:1 1 100%;margin-right:0}
+  .st-tab{flex:1;justify-content:center;padding:0 8px}
+  .st-close,#st-close{order:0}
+  .st-clock{order:1;margin-right:auto}
+  .st-wake{order:2}.st-micbtn{order:3}
+  .st-wake span,.st-micbtn span{display:none}
+  .st-wake,.st-micbtn{padding:0;width:48px}
+  .st-left,.st-right{display:contents}
+  .st-slidecard{order:1}.st-meta{order:2}.st-anchors{order:3}.st-conn{order:4}
+  .st-pace-row{order:5}.st-l-now{order:6}.st-now{order:7}.st-l-lines{order:8}.st-lines{order:9}
+  .st-num b{font-size:60px}
+  .st-title{font-size:19px}
+  .st-anchors li{font-size:21px}
+  .st-now{font-size:27px}
+  .st-foot{grid-template-columns:1fr 1fr 1fr 1.2fr;gap:6px;padding:8px 8px}
+  .st-foot .st-btn{padding:0 4px;font-size:15px}
+  .st-pron{grid-template-columns:1fr}
+  .st-notes-cols{grid-template-columns:1fr}
+  .st-cardview{padding:12px 14px}
+  .st-card{padding:12px 14px 14px}
+  .st-cl-n{width:38px;height:38px;font-size:18px}
+  .st-micbar{font-size:13px;padding:6px 10px}
+  .st-heard{display:none}
+  .st-mic-msg{white-space:normal;line-height:1.25}
+}
+@media (max-height:520px){
+  .st-slidecard{max-height:36vh;width:auto;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-root *{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body data-mode="both">
@@ -1214,6 +1512,7 @@ body:has(.modal-overlay.show){overflow:hidden}
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/></symbol>
 </svg>
 <div class="app-shell">
   <aside class="sidebar" aria-label="Điều hướng chính">
@@ -1225,6 +1524,7 @@ body:has(.modal-overlay.show){overflow:hidden}
     </div>
     <nav class="nav-list">
       <button type="button" class="nav-item on" data-view="overview"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span class="nav-label">Tổng quan</span></button>
+<button type="button" class="nav-item" data-view="stage"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg><span class="nav-label">Lên bục 27/12</span></button>
 <button type="button" class="nav-item" data-view="deck"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg><span class="nav-label">Trình chiếu</span></button>
 <button type="button" class="nav-item" data-view="script"><svg class="ico" aria-hidden="true"><use href="#i-script"></use></svg><span class="nav-label">Kịch bản 14 slide</span></button>
 <button type="button" class="nav-item" data-view="qa"><svg class="ico" aria-hidden="true"><use href="#i-help-circle"></use></svg><span class="nav-label">Hỏi – đáp</span></button>
@@ -1378,6 +1678,41 @@ body:has(.modal-overlay.show){overflow:hidden}
 </div>
 </section></div>
     </details>
+    </section>
+      <section class="hub-view" id="view-stage">
+    <div class="view-head">
+      <div>
+        <span class="eyebrow">Sáng CN 27/12/2026 · #4 Class 13 · 7:30–11:10 · P. A32.T3.B03</span>
+        <h1>Lên bục 27/12</h1>
+      </div>
+    </div>
+
+    <div class="stl-hero">
+      <div class="stl-hero-main">
+        <h2>Một màn hình cho cả buổi bảo vệ</h2>
+        <p>Nền tối dịu, chữ to, nút lớn cho iPad ngang và iPhone dọc. Chạy 100% offline, không gọi AI nào trên bục.
+        Nghe giọng là lớp phụ, mặc định tắt; lúc nào cũng có thể chạm tay.</p>
+        <button type="button" class="btn btn-primary btn-lg" id="st-open">Vào chế độ Lên bục</button>
+      </div>
+      <div class="stl-hero-side">
+        <h3>Trong đó có gì</h3>
+        <ul class="stl-list">
+          <li><b>Kịch bản 14 slide</b>: ảnh slide đang nói, câu đang đọc được tô sáng, đồng hồ 15:00 đổi màu, cụm neo và từ nối. Bật mic thì tự chuyển theo giọng chị.</li>
+          <li><b>Hỏi–đáp</b>: nghe hoặc gõ câu của thầy, máy phân loại <i>câu hỏi</i> hay <i>góp ý</i> rồi gợi ý đúng thẻ trong 19 thẻ cứu mạng.</li>
+          <li><b>Ghi chú</b>: lưu tự động, xuất <code>.md</code> hoặc chép để sửa Proposal trước hạn 18/01/2027.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stl-check">
+      <h2 class="hd2">Trước khi lên bục (2 phút)</h2>
+      <ul class="stl-list">
+        <li>Mở trang bằng <b>Safari hoặc Chrome thường</b>, không mở từ icon màn hình chính (chế độ đó hay làm mic im lặng).</li>
+        <li>Cắm sạc hoặc pin trên 50%. Bấm <b>Giữ sáng</b> trong chế độ Lên bục.</li>
+        <li>Muốn dùng nghe giọng: bật Wi-Fi hoặc 4G (nhận dạng giọng của iPad cần mạng) và bấm <b>Cho phép</b> micro khi trình duyệt hỏi.</li>
+        <li>Mic hỏng cũng không sao: chạm nửa phải màn hình để sang slide, nửa trái để lùi.</li>
+      </ul>
+    </div>
     </section>
       <section class="hub-view" id="view-deck">
     <div class="view-head">
@@ -2542,7 +2877,7 @@ body:has(.modal-overlay.show){overflow:hidden}
 
 <nav class="bottom-nav" aria-label="Thanh điều hướng di động">
   <button type="button" class="bnav-btn on" data-view="overview"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Tổng quan</span></button>
-  <button type="button" class="bnav-btn" data-view="deck"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg><span>Trình chiếu</span></button>
+  <button type="button" class="bnav-btn" data-view="stage"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg><span>Lên bục</span></button>
   <button type="button" class="bnav-btn" data-view="script"><svg class="ico" aria-hidden="true"><use href="#i-script"></use></svg><span>Kịch bản</span></button>
   <button type="button" class="bnav-btn" data-view="qa"><svg class="ico" aria-hidden="true"><use href="#i-help-circle"></use></svg><span>Hỏi–đáp</span></button>
   <button type="button" class="bnav-btn" id="bnav-more"><svg class="ico" aria-hidden="true"><use href="#i-more"></use></svg><span>Thêm</span></button>
@@ -2554,7 +2889,8 @@ body:has(.modal-overlay.show){overflow:hidden}
       <strong>Các mục khác</strong>
       <button type="button" class="icon-btn" id="drawer-close"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
-    <button type="button" class="nav-item" data-view="evidence"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg><span>Dẫn chứng</span></button>
+    <button type="button" class="nav-item" data-view="deck"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg><span>Trình chiếu</span></button>
+<button type="button" class="nav-item" data-view="evidence"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg><span>Dẫn chứng</span></button>
 <button type="button" class="nav-item" data-view="design"><svg class="ico" aria-hidden="true"><use href="#i-ruler"></use></svg><span>Thiết kế & thang chấm</span></button>
 <button type="button" class="nav-item" data-view="glossary"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg><span>Thuật ngữ</span></button>
 <button type="button" class="nav-item" data-view="docs"><svg class="ico" aria-hidden="true"><use href="#i-file-text"></use></svg><span>Hồ sơ nộp</span></button>
@@ -2643,6 +2979,160 @@ body:has(.modal-overlay.show){overflow:hidden}
 <div id="pop" role="dialog" aria-live="polite"></div>
 <div id="abar"><span id="abar-txt">Đang phát...</span><button type="button" id="abar-stop">Dừng</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div class="st-root" id="st-root" hidden role="dialog" aria-modal="true" aria-label="Chế độ Lên bục 27/12">
+  <header class="st-bar">
+    <button type="button" class="st-btn st-iconbtn" id="st-close" aria-label="Thoát chế độ Lên bục"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <nav class="st-tabs" role="tablist" aria-label="Màn hình">
+      <button type="button" class="st-tab on" role="tab" aria-selected="true" data-stab="script">Kịch bản</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-stab="qa">Hỏi–đáp</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-stab="notes">Ghi chú <span class="st-badge" id="st-notes-n">0</span></button>
+    </nav>
+    <button type="button" class="st-clock" id="st-clock" aria-label="Đồng hồ 15 phút, chạm để bấm giờ hoặc tạm dừng">
+      <span class="st-clock-t" id="st-clock-t">15:00</span>
+      <span class="st-clock-l" id="st-clock-l">chưa bấm giờ</span>
+    </button>
+    <button type="button" class="st-btn st-wake" id="st-wake" aria-pressed="false"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></svg><span id="st-wake-t">Giữ sáng</span></button>
+    <button type="button" class="st-btn st-micbtn" id="st-mic" aria-pressed="false"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/></svg><span id="st-mic-t">Mic</span></button>
+  </header>
+  <div class="st-prog" aria-hidden="true"><i id="st-prog"></i></div>
+  <div class="st-micbar" id="st-micbar" data-state="off" role="status" aria-live="polite">
+    <span class="st-dot" id="st-dot"></span>
+    <b id="st-mic-state">Mic tắt</b>
+    <span class="st-mic-msg" id="st-mic-msg">Bấm Mic để thử nghe giọng. Không bật cũng không sao.</span>
+    <span class="st-heard" id="st-heard"></span>
+  </div>
+
+  <main class="st-main">
+    <!-- ============ KỊCH BẢN ============ -->
+    <section class="st-pane on" id="st-pane-script" data-pane="script">
+      <div class="st-edge st-edge-l" aria-hidden="true"><span>←</span></div>
+      <div class="st-edge st-edge-r" aria-hidden="true"><span>→</span></div>
+      <div class="st-script-grid">
+        <div class="st-left">
+          <div class="st-slidecard" id="st-slideimg" role="img" aria-label="Ảnh slide hiện tại"></div>
+          <div class="st-meta">
+            <div class="st-num"><b id="st-n">1</b><i id="st-total">/14</i></div>
+            <div class="st-title" id="st-title"></div>
+          </div>
+          <div class="st-conn"><span>Từ nối</span><b id="st-conn">Today</b></div>
+        </div>
+        <div class="st-right">
+          <div class="st-pace-row">
+            <span class="st-pace" id="st-pace" data-k="idle">Chưa bấm giờ</span>
+            <button type="button" class="st-btn st-small" id="st-clock-toggle">Bấm giờ</button>
+            <button type="button" class="st-btn st-small" id="st-clock-reset">Đặt lại 15:00</button>
+          </div>
+          <ol class="st-anchors" id="st-anchors" aria-label="Cụm neo"></ol>
+          <div class="st-label st-l-now">Đang nói</div>
+          <p class="st-now" id="st-now" aria-live="off"></p>
+          <div class="st-label st-l-lines">Cả slide</div>
+          <ol class="st-lines" id="st-lines"></ol>
+        </div>
+      </div>
+      <footer class="st-foot">
+        <button type="button" class="st-btn" id="st-prev">← Slide trước</button>
+        <button type="button" class="st-btn" id="st-sent-next">Câu sau ↓</button>
+        <button type="button" class="st-btn" id="st-hint-btn" aria-expanded="false">Gợi ý đọc</button>
+        <button type="button" class="st-btn st-primary" id="st-next">Slide sau →</button>
+      </footer>
+      <div class="st-sheet" id="st-hint" hidden>
+        <div class="st-sheet-head"><b>Gợi ý đọc</b><button type="button" class="st-btn st-iconbtn" id="st-hint-x" aria-label="Đóng gợi ý"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <div class="st-sheet-body" id="st-hint-body"></div>
+      </div>
+    </section>
+
+    <!-- ============ HỎI – ĐÁP ============ -->
+    <section class="st-pane" id="st-pane-qa" data-pane="qa">
+      <div class="st-qa-home" id="st-qa-home">
+        <div class="st-qa-left">
+          <div class="st-panel">
+            <div class="st-panel-head">
+              <b>Câu thầy vừa nói</b>
+              <div class="st-seg" id="st-lang" role="group" aria-label="Ngôn ngữ nghe">
+                <button type="button" class="on" data-lang="en-US">EN</button>
+                <button type="button" data-lang="vi-VN">VI</button>
+              </div>
+            </div>
+            <textarea id="st-q-input" rows="3" placeholder="Bấm Mic để nghe, hoặc gõ / dán câu hỏi hay góp ý của thầy…" aria-label="Câu của thầy"></textarea>
+            <div class="st-row">
+              <button type="button" class="st-btn st-primary" id="st-q-go">Phân tích</button>
+              <button type="button" class="st-btn" id="st-q-clear">Xoá</button>
+              <button type="button" class="st-btn" id="st-q-mic"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/></svg><span>Nghe câu hỏi</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="st-qa-right">
+          <div class="st-result" id="st-result" hidden></div>
+          <div class="st-label">Hoặc chọn chủ đề</div>
+          <div class="st-topics" id="st-topics">
+<button type="button" class="st-topic" data-topic="design" style="--tc:#C9B6EA"><span class="st-topic-n">Design</span><span class="st-topic-v">Thiết kế · 4 thẻ</span></button>
+<button type="button" class="st-topic" data-topic="routine" style="--tc:#A9D8B8"><span class="st-topic-n">Routine</span><span class="st-topic-v">Quy trình · 3 thẻ</span></button>
+<button type="button" class="st-topic" data-topic="tasks" style="--tc:#F5D77E"><span class="st-topic-n">Tasks</span><span class="st-topic-v">Bài đo · 3 thẻ</span></button>
+<button type="button" class="st-topic" data-topic="scoring" style="--tc:#EFB8A4"><span class="st-topic-n">Scoring</span><span class="st-topic-v">Chấm điểm · 3 thẻ</span></button>
+<button type="button" class="st-topic" data-topic="analysis" style="--tc:#9CC7F0"><span class="st-topic-n">Analysis</span><span class="st-topic-v">Phân tích · 3 thẻ</span></button>
+<button type="button" class="st-topic" data-topic="limits" style="--tc:#F0A5B8"><span class="st-topic-n">Limits</span><span class="st-topic-v">Hạn chế · 3 thẻ</span></button>
+          </div>
+          <button type="button" class="st-btn st-wide st-unclear" id="st-unclear">Chưa rõ câu hỏi · 3 câu xin làm rõ</button>
+        </div>
+      </div>
+
+      <div class="st-cardview" id="st-cardview" hidden>
+        <div class="st-cv-head">
+          <button type="button" class="st-btn" id="st-cv-back">← Chủ đề</button>
+          <b class="st-cv-topic" id="st-cv-topic"></b>
+          <span class="st-cv-count" id="st-cv-count"></span>
+        </div>
+        <div class="st-pills" id="st-cv-pills" role="tablist" aria-label="Thẻ trong chủ đề"></div>
+        <article class="st-card" id="st-card" aria-live="polite"></article>
+        <div class="st-row st-cv-foot">
+          <button type="button" class="st-btn" id="st-cv-prev">← Thẻ trước</button>
+          <button type="button" class="st-btn st-unclear-sm" id="st-cv-unclear">Chưa rõ câu hỏi</button>
+          <button type="button" class="st-btn st-primary" id="st-cv-next">Thẻ sau →</button>
+        </div>
+      </div>
+
+      <div class="st-quicknote">
+        <input type="text" id="st-qn-text" placeholder="Ghi nhanh…" aria-label="Ghi chú nhanh" autocomplete="off"/>
+        <button type="button" class="st-btn" id="st-qn-q">+ Câu hỏi</button>
+        <button type="button" class="st-btn" id="st-qn-g">+ Góp ý</button>
+      </div>
+
+      <div class="st-sheet st-sheet-clar" id="st-clar" hidden>
+        <div class="st-sheet-head"><b>Chưa rõ câu hỏi: xin làm rõ lịch sự</b><button type="button" class="st-btn st-iconbtn" id="st-clar-x" aria-label="Đóng"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <div class="st-sheet-body" id="st-clar-body"></div>
+      </div>
+    </section>
+
+    <!-- ============ GHI CHÚ ============ -->
+    <section class="st-pane" id="st-pane-notes" data-pane="notes">
+      <div class="st-notes-wrap">
+        <div class="st-notes-head">
+          <div>
+            <h2>Ghi chú buổi bảo vệ</h2>
+            <p>Lưu tự động trên máy này. Hạn sửa Proposal: <b>18/01/2027</b>.</p>
+          </div>
+          <div class="st-row">
+            <button type="button" class="st-btn st-primary" id="st-exp-md">Xuất .md</button>
+            <button type="button" class="st-btn" id="st-exp-copy">Chép</button>
+          </div>
+        </div>
+        <div class="st-notes-add">
+          <input type="text" id="st-note-text" placeholder="Gõ thêm một ghi chú…" aria-label="Thêm ghi chú" autocomplete="off"/>
+          <button type="button" class="st-btn" id="st-note-q">+ Câu hỏi</button>
+          <button type="button" class="st-btn" id="st-note-g">+ Góp ý</button>
+        </div>
+        <div class="st-notes-cols">
+          <div><h3>Câu hỏi <span id="st-cnt-q">0</span></h3><ul class="st-notelist" id="st-list-q"></ul></div>
+          <div><h3>Góp ý <span id="st-cnt-g">0</span></h3><ul class="st-notelist" id="st-list-g"></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script type="application/json" id="st-data">{"slides":[{"n":1,"title":"From one word to a full sentence","start":0,"end":42,"anchors":["Good morning, teacher","One word → full sentence","Planned: no results yet"],"conn":"Today","lines":["Good morning, teacher and everyone.","I am Bui Nguyen Thao Hong, a lower-secondary English teacher and postgraduate student.","Today, I present my research proposal on a sentence-frame speaking routine for Grade Six students.","My main question is whether a short routine helps students move from one-word replies to complete spoken sentences.","The study is planned, and I have no research results yet.","I will cover the classroom problem, literature, research question, method, implementation plan, expected results, and limitations.","I welcome your questions afterward."],"vi":""},{"n":2,"title":"The classroom problem","start":42,"end":82,"anchors":["“Football.” not a sentence","Large classes, anxiety","Small, practical change"],"conn":"Therefore","lines":["Imagine asking a student, “What do you do at break time?” They answer, “Football.” The meaning is clear, but it is not a complete sentence.","Think about what support this student needs.","In my classroom, many learners understand familiar oral questions but reply with one word or a short phrase.","Large classes limit speaking turns, and speaking anxiety reduces participation.","Therefore, I focus on a small, practical change inside normal lessons: giving learners repeated, supported turns to produce full answers."],"vi":""},{"n":3,"title":"Purpose, question and hypothesis","start":82,"end":134,"anchors":["Ten-minute frame routine","One quantitative question","Expectations, not findings"],"conn":"Because","lines":["My purpose is to test whether a ten-minute sentence-frame routine helps Grade Six students answer in complete sentences.","My research question asks what effect this routine has when it is used at the start of every English lesson for ten weeks.","I use one quantitative question because the study has one focused outcome: complete-sentence answers.","I hypothesize that the experimental class will score higher than the comparison class on the post-test after controlling for pre-test scores.","I expect a moderate gain in complete sentences, though accuracy may improve less, because longer answers are not always accurate at first.","These are expectations, not findings."],"vi":""},{"n":4,"title":"Why might the routine help?","start":134,"end":197,"anchors":["Scaffolding, then fade","Swain: Output Hypothesis","Skill Acquisition: automatic"],"conn":"Together","lines":["Three theories guide this routine.","First, scaffolding gives temporary support that decreases as learners become independent.","Here, I model a frame, guide practice, and gradually remove it.","Second, Swain’s Output Hypothesis suggests producing language may push learners to move from meaning to grammar, since full answers require more choices than one word.","Third, Skill Acquisition Theory suggests repeated practice makes production faster and more automatic.","Together, they explain the sequence: model, practise, answer, and work without frames.","These theories support testing the routine, although success is uncertain.","In the routine, support changes.","Learners first see a complete model, then receive less help, and finally answer without a frame.","This sequence also connects the classroom activity with the test, where frames are absent."],"vi":""},{"n":5,"title":"What earlier studies suggest","start":197,"end":253,"anchors":["Three studies, same help","Different learners, tasks","Reason to test only"],"conn":"However","lines":["Earlier studies support structured speaking help, though with different learners and tasks.","Rahayu and colleagues studied scaffolded story reenactment with Grade Eight students in Indonesia, where the experimental group outperformed the comparison group.","Pankeaw and Roungda examined video-supported speaking with lower-secondary learners in Thailand and reported improvement.","Nguyen and AlSaqqaf tested a scaffolding-based module with Vietnamese university ESP learners and found positive results.","All of them gave learners structured help and more chances to speak.","However, story reenactment, video tasks and university ESP are different from short Grade Six answers.","So these studies give me a reason to test the routine.","They do not show that it will work in my classes."],"vi":""},{"n":6,"title":"Local relevance and the gap","start":253,"end":305,"anchors":["Macalister & Thao: Grade 5","Nguyen: small talk","Narrow gap, narrow claim"],"conn":"Yet","lines":["Vietnamese studies also inform this format.","Macalister and Thao examined coursebook-adapted storytelling with Grade 5 learners and reported stronger oral production.","Nguyen studied small-talk warm-ups with Grade Nine students and found a higher post-test mean, but without a true pre-test or random assignment.","Both show that practical changes can fit school lessons, yet neither answers my question.","The gap identified in my proposal is a controlled study of a short sentence-frame routine for Vietnamese Grade Six learners that measures complete-sentence answers.","My contribution is narrow: a comparison class, a clear rubric, and double scoring with one blind rater.","I do not claim that no related research exists."],"vi":""},{"n":7,"title":"Two intact classes, one comparison","start":305,"end":372,"anchors":["Two intact classes, N≈90","Lots decide the routine","One class per condition"],"conn":"Still","lines":["I will use a quasi-experimental pre-test and post-test design at one lower-secondary school in Lam Dong.","The participants are two intact Grade Six classes that I teach, about forty-five students each, ninety in total.","I will draw lots to decide which class receives the routine, so students stay in their existing classes.","Both classes take the pre-test, study the same topics for ten weeks, and take a parallel post-test.","During the ten-minute opening, the experimental class uses sentence frames, while the comparison class does the usual textbook warm-up.","The same teacher, topics and opening time make the comparison fairer.","Still, with only one class per condition, I cannot tell how much of any difference comes from the class itself.","This is the main limitation, and I will come back to it at the end."],"vi":""},{"n":8,"title":"Inside the 10-minute routine","start":372,"end":453,"anchors":["Model, pairs, individuals","30 sessions, 10 weeks","Full, partial, no frames"],"conn":"Because","lines":["In minutes one and two, I model the question and frame.","In minutes three to six, students practise in pairs with frame cards.","In minutes seven to nine, I question five or six students individually, plus one-minute feedback.","The routine runs three times weekly for ten weeks, totaling thirty sessions.","Full frames appear in weeks one to four, partial prompts in five to seven, and no frames in eight to ten (intervention weeks, not the full calendar).","The comparison class does its usual warm-up; a checklist records implementation.","Pair practice gives learners opportunities to use the frame before the individual answers.","As the prompts become shorter, they have to supply more of the sentence themselves.","By the final intervention weeks, they answer without visible frames.","This matters because the oral tests also provide no frames.","The checklist and teaching log will help me describe how the planned routine was carried out, including any missed lessons that need to be made up."],"vi":""},{"n":9,"title":"What exactly will be measured?","start":453,"end":536,"anchors":["Ten-item oral test","Rubric 0–3, AS-unit","Pilot: no results yet"],"conn":"Next","lines":["The outcome is complete-sentence production on a ten-item oral test that I developed.","Students answer without frames, with Form A before and Form B after.","Both classes are told in Vietnamese to answer in a complete sentence, so the scores show prompted ability rather than spontaneous speech.","Each answer gets zero to three points.","Zero is a one-word answer, like “Football.” One is a phrase, like “Play football.” Two is a clause with errors, like “I plays football at break.” Three is a correct full sentence, like “I play football at break time.” The total is thirty.","To build the rubric, I first used the AS-unit from Foster and colleagues, two thousand, to separate a phrase from a clause.","Next, two or three English teachers will comment on the questions and descriptors.","Then I will pilot the test with about ten Grade Six students outside the two classes.","I have no pilot results yet, so I do not claim that the rubric is already validated."],"vi":""},{"n":10,"title":"From recordings to cautious conclusions","start":536,"end":613,"anchors":["Blind to class only","ICC ≥ .75 target","ANCOVA, class effect remains"],"conn":"Still","lines":["All recordings get anonymous codes, and a colleague and I score them independently.","My colleague is blind to class only, because Form A and Form B have different questions.","I teach both classes, so I may recognize some voices.","To check agreement, I will compute a two-way random, absolute-agreement ICC, with a target of point seven five, following Koo and Li, twenty sixteen.","If it is lower, we will discuss the descriptors, practise on pilot recordings, and score again independently.","Rater agreement is only one part of checking this measure.","In JASP, I will run ANCOVA on the mean of the two raters’ totals, with class as the factor and the pre-test as the covariate.","I will check normality, equal variances, linearity and equal slopes, and use a robust alternative if needed.","I will report partial eta-squared as the effect size.","Still, ANCOVA cannot separate the class effect from the effect of the routine."],"vi":""},{"n":11,"title":"Implementation","start":613,"end":657,"anchors":["19 weeks from 15 February","Pre-test week 3","685,000 VND, JASP free"],"conn":"Missed","lines":["The Gantt chart shows the nineteen-week plan starting February fifteenth, twenty twenty-seven, after Tet, subject to the school calendar.","Weeks one and two cover preparation and pilot; week three is the pre-test.","The ten-week intervention runs in weeks four to thirteen, post-test in week fourteen, double scoring in fifteen to sixteen, and analysis and writing in seventeen to nineteen.","Missed lessons will be made up to complete thirty sessions.","The unquoted self-funded budget is six hundred eighty-five thousand Vietnamese dong, using frame cards, a phone, and free JASP."],"vi":""},{"n":12,"title":"Expected results and practical value","start":657,"end":700,"anchors":["Moderate gain expected","No numbers, no claims","Report honestly either way"],"conn":"If","lines":["I expect the experimental class to show a moderate gain in complete-sentence answers, with smaller improvement in accuracy.","Having no results yet, I cannot give numerical effects or claim success.","Positive results may suggest a short routine is useful in similar classrooms.","The routine needs no special equipment, though a phone records tests.","Planned outputs are a research report and reusable laminated frame cards for colleagues.","If no clear difference appears, I will report it honestly to help teachers reconsider the routine, support, or test sensitivity."],"vi":""},{"n":13,"title":"Limits, safeguards and ethics","start":700,"end":746,"anchors":["One class per condition","Consent and assent","Data deleted after one year"],"conn":"Ethical","lines":["The main limitation is having one class per condition; differences may reflect the class, intervention, or both.","ANCOVA cannot remove this, so causal claims stay limited, and one school limits generalization.","The pilot, parallel forms, second rater, and teaching log reduce other risks, not the class confound.","Ethical safeguards include principal permission, parent consent, and student assent for pilot and main study.","Participation is voluntary; scores never affect grades.","Data stays on a password-protected laptop, never online, and is deleted one year after submission.","The comparison class receives the routine afterward."],"vi":""},{"n":14,"title":"A small routine, a focused question","start":746,"end":776,"anchors":["One word → sentences","Main limit: class effect","Welcome questions"],"conn":"Thank","lines":["In my classroom, learners often understand a question but reply with one word.","I will test a ten-minute sentence-frame routine using two intact Grade Six classes, parallel oral tests, and a clear rubric.","Its main limit is overlapping class and intervention effects, requiring careful interpretation.","Thank you for listening.","I welcome questions on the design, rubric, or practical plan."],"vi":""}],"pronounce":[{"term":"ANCOVA","say":"an-KOH-vuh","ipa":"/æŋˈkəʊvə/","note":"Đọc cả từ, không đánh vần."},{"term":"ICC","say":"I – C – C","ipa":"","note":"Đánh vần từng chữ, chậm."},{"term":"AS-unit","say":"A – S unit","ipa":"/eɪ es ˈjuːnɪt/","note":"Hai chữ cái rồi “unit”."}],"pacing":["Nói chậm hơn bình thường một chút. Hết mỗi câu, thở ra và nhìn thầy một nhịp.","Con số và tên tác giả: đọc chậm, dừng nửa giây sau mỗi con số.","Run tay thì đặt tay lên bàn, nhìn cụm neo thay vì đọc nguyên câu.","Quên chữ: nói lại cụm neo trên slide, rồi đi tiếp. Không cần xin lỗi."],"clarify":[{"en":"Sorry, could you say that again, please?","vi":"Xin lỗi thầy, thầy có thể nói lại câu đó được không ạ?"},{"en":"Do you mean the design, the scoring, or the analysis?","vi":"Ý thầy là phần thiết kế, phần chấm điểm hay phần phân tích ạ?"},{"en":"Let me check I understand: are you asking about the class effect?","vi":"Em xin xác nhận lại: thầy đang hỏi về hiệu ứng lớp học phải không ạ? (thay cụm cuối cho đúng ý)"}],"topics":[{"id":"design","name":"Design","vi":"Thiết kế","color":"#C9B6EA"},{"id":"routine","name":"Routine","vi":"Quy trình","color":"#A9D8B8"},{"id":"tasks","name":"Tasks","vi":"Bài đo","color":"#F5D77E"},{"id":"scoring","name":"Scoring","vi":"Chấm điểm","color":"#EFB8A4"},{"id":"analysis","name":"Analysis","vi":"Phân tích","color":"#9CC7F0"},{"id":"limits","name":"Limits","vi":"Hạn chế","color":"#F0A5B8"}],"cards":[{"id":"d1","topic":"design","short":"Quasi design","q":"Why did you choose a quasi-experimental design?","l1":"I chose it because two intact classes are realistic in a public school timetable.","l2":"intact classes · comparison class · pre-test/post-test","l3":"2 classes · N ≈ 90 · same 10 minutes · lots drawn","kw":["quasi","quasi-experimental","experimental design","intact","true experiment","ban thuc nghiem","thiet ke","design","pre-test","post-test"]},{"id":"d2","topic":"design","short":"No randomizing","q":"Why not randomize individual students?","l1":"Fixed homeroom timetables make regrouping individual students impossible.","l2":"homeroom timetable · assigned by lot · not individual randomization","l3":"2 intact classes · about 45 students each · age 11","kw":["randomize","randomise","random","individual","ngau nhien","boc tham","lots","homeroom","assignment"]},{"id":"d3","topic":"design","short":"Fair to comparison","q":"Is the comparison class disadvantaged?","l1":"No, they use the same 10 minutes, and they receive the routine afterward.","l2":"textbook warm-up · same topics · delayed treatment","l3":"10 minutes · frame cards given after the post-test","kw":["comparison class","control group","disadvantage","disadvantaged","delayed","fair","unfair","doi chung","thiet thoi","benefit","miss out"]},{"id":"d4","topic":"design","short":"Teacher bias","q":"You teach both classes. How do you avoid bias?","l1":"That is a real risk, so I put safeguards in place.","l2":"anonymized codes · blind second rater · daily checklist","l3":"same teacher, topics, time · I may recognize voices","kw":["bias","biased","both classes","teach both","thien vi","day ca hai","same teacher","objective","objectivity","recognize","your own students"]},{"id":"r1","topic":"routine","short":"10 weeks, 30 sessions","q":"Why 10 weeks, 30 sessions?","l1":"Three lessons a week give exactly thirty ten-minute sessions.","l2":"fading scaffolding · weeks 1–4 full · 5–7 partial · 8–10 none","l3":"3 lessons × 10 weeks = 30 · earlier studies: 3–8 sessions to 12–16 weeks","kw":["10 weeks","ten weeks","30 sessions","thirty","duration","how long","why 10","10 tuan","bao lau","thoi luong","sessions","long enough","short"]},{"id":"r2","topic":"routine","short":"Why frames help","q":"Why might sentence frames help? Which theories?","l1":"Three theories guide it, and I say so with caution because success is uncertain.","l2":"scaffolding · Output Hypothesis · Skill Acquisition Theory","l3":"Swain (1985) · model → practise → answer → no frames","kw":["theory","theories","scaffolding","swain","output hypothesis","skill acquisition","why might","ly thuyet","giang dan","framework","theoretical","why would the routine"]},{"id":"r3","topic":"routine","short":"Inside 10 minutes","q":"What exactly happens in the 10 minutes?","l1":"It is a short routine at the start of every English lesson.","l2":"model · pair practice · individual answers","l3":"min 1–2 model · min 3–6 pairs · min 7–9 individual + 1 min feedback","kw":["routine","10 minutes","ten minutes","sentence frame","sentence-frame","frame cards","what happens","pair","quy trinh","khung cau","10 phut","activity","lesson","procedure"]},{"id":"t1","topic":"tasks","short":"Sentences, not fluency","q":"Why measure complete sentences, not fluency?","l1":"Because the measure must match the classroom problem and the treatment.","l2":"alignment · subject–verb clause · beginners","l3":"0–3 rubric · “Football” → a complete clause","kw":["fluency","fluent","complete sentence","complete-sentence","why only","tron cau","troi chay","outcome","overall speaking","accuracy"]},{"id":"t2","topic":"tasks","short":"Vietnamese instruction","q":"Why give the instruction in Vietnamese?","l1":"So students clearly understand the task.","l2":"prompted ability · complete sentence · same for both classes","l3":"Em hãy trả lời bằng một câu hoàn chỉnh · not spontaneous speech","kw":["vietnamese instruction","in vietnamese","instruction","instructions","tieng viet","huong dan","prompted","spontaneous","language of instruction","l1"]},{"id":"t3","topic":"tasks","short":"Test items","q":"How were the test questions built?","l1":"Ten oral questions matched to Global Success 6 units.","l2":"Form A and Form B · parallel forms · pilot","l3":"10 items · 0–30 total · pilot ≈ 10 students · Q10 → Unit 12 Robots","kw":["test items","oral test","form a","form b","parallel","ten questions","10 questions","global success","unit 12","robots","bai kiem tra","de kiem tra","test questions","pilot","instrument"]},{"id":"s1","topic":"scoring","short":"Complete sentence?","q":"What do you mean by a complete-sentence answer?","l1":"A spoken reply with a subject–verb clause.","l2":"AS-unit · clause · 0–3 rubric","l3":"Foster et al. (2000) · 1 = “Play football” · 2 = “I plays football at break”","kw":["complete-sentence answer","complete sentence answers","mean by","define","definition","subject-verb","clause","dinh nghia","cau hoan chinh","what do you mean","what counts"]},{"id":"s2","topic":"scoring","short":"Own rubric, AS-unit","q":"Why build your own rubric? Why the AS-unit?","l1":"Existing rubrics do not directly measure complete-sentence answers.","l2":"self-developed · AS-unit · pilot","l3":"Foster et al. (2000), p. 365 · scores 0–2 completeness · 3 accuracy","kw":["rubric","as-unit","as unit","own rubric","0-3","0 to 3","thang cham","foster","validity","valid","existing rubric","analysis of speech","scale","descriptor","descriptors"]},{"id":"s3","topic":"scoring","short":"Blind raters, ICC","q":"How blind are the raters? What if ICC is low?","l1":"My colleague is blind to class only, and I will say so honestly.","l2":"anonymous codes · two raters · ICC ≥ .75","l3":"Koo & Li (2016) · below .75: discuss, practise, rescore independently","kw":["blind","blinded","rater","raters","icc","inter-rater","reliability","agreement","koo","cham mu","nguoi cham","do tin cay","second rater","scoring","cham diem","reliable"]},{"id":"a1","topic":"analysis","short":"ANCOVA vs t-test","q":"Why ANCOVA instead of an independent t-test?","l1":"Intact classes may start at different levels, so I adjust for the pre-test.","l2":"ANCOVA · covariate · partial eta-squared","l3":"JASP · 4 assumptions · class = factor, pre-test = covariate","kw":["ancova","t-test","t test","covariate","covariance","statistic","statistics","statistical","jasp","assumption","assumptions","eta","levene","phan tich","bien dong bien","kiem dinh","analysis","effect size"]},{"id":"a2","topic":"analysis","short":"Class effect","q":"How do you control the class effect?","l1":"Honestly, I cannot eliminate the class effect.","l2":"confounded · one class per condition · limited causal claims","l3":"ANCOVA cannot remove it · lots · same teacher, 10 min, topics · fidelity log","kw":["class effect","confound","confounded","confounding","hieu ung lop","nhieu","control the","one class","cluster","causal","cause","nhan qua"]},{"id":"a3","topic":"analysis","short":"No significance","q":"What if there is no significant difference?","l1":"I would report it transparently.","l2":"p > .05 is not equivalence · item-level shifts · teaching log","l3":"0–30 scale · test sensitivity · longer practice","kw":["no significant","not significant","non-significant","nonsignificant","p value","p-value","p > .05","p>.05","significant","khong co y nghia","y nghia thong ke","null","what if","no difference","no effect"]},{"id":"l1","topic":"limits","short":"Main limitations","q":"What are the main limitations?","l1":"There are three main limitations.","l2":"one class per condition · one school · I may recognize voices","l3":"ANCOVA cannot solve the class confound · N ≈ 90 · Lam Dong","kw":["limitation","limitations","limit","weakness","weaknesses","han che","weak point","drawback","shortcoming","sample size","small sample","too small","only one school","only 90"]},{"id":"l2","topic":"limits","short":"Generalizable?","q":"How generalizable are your findings?","l1":"Statistical generalization is limited, and I will not overclaim.","l2":"two classes · one school · rich description","l3":"N ≈ 90 · Lam Dong · teachers in similar classes judge for themselves","kw":["generalize","generalise","generalizable","generalization","generalisation","khai quat","population","other schools","all vietnamese","representative","apply to","sample","larger sample","more classes","more schools"]},{"id":"l3","topic":"limits","short":"Ethics, age 11","q":"How do you handle ethics with 11-year-old students?","l1":"Participants are protected at every step.","l2":"principal permission · parent consent · student assent","l3":"10 pilot students included · scores never affect grades · data deleted one year after submission","kw":["ethic","ethics","ethical","consent","assent","permission","privacy","dao duc","phu huynh","parents","children","11-year","voluntary","confidential","recordings","withdraw"]}],"limits":{"total":900,"warn":720,"red":840}}</script>
 
 <script type="text/html" id="deck-src"><!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RMAL · Effects of a Sentence-Frame Speaking Routine on Grade 6 Students’ Complete-Sentence Answers</title><style>/* vietnamese */
 @font-face {
@@ -5962,6 +6452,632 @@ $("#btn-print-p6")?.addEventListener("click", () => window.print());
   if (bOpen && sBox) bOpen.onclick = () => { sBox.style.display = sBox.style.display === "none" ? "block" : "none"; };
   if (bClose && sBox) bClose.onclick = () => { sBox.style.display = "none"; };
 })();
+})();
+
+</script>
+<script>
+
+(function(){
+"use strict";
+const root = document.getElementById("st-root");
+const dataEl = document.getElementById("st-data");
+if (!root || !dataEl) return;
+const D = JSON.parse(dataEl.textContent);
+const $ = (s, r) => (r || root).querySelector(s);
+const $$ = (s, r) => [...(r || root).querySelectorAll(s)];
+const LS_KEY = "RMAL_Stage_27-12";
+const SL = D.slides, NSL = SL.length;
+
+/* ---------- lưu trạng thái ---------- */
+let S = { pos: 0, notes: [], clockMs: 0, clockStart: 0, running: false, wake: true };
+try { Object.assign(S, JSON.parse(localStorage.getItem(LS_KEY) || "{}")); } catch(e) {}
+function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e) {} }
+
+/* ---------- tiện ích ---------- */
+let toastTm = null;
+function toast(msg){
+  const t = $("#st-toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTm); toastTm = setTimeout(() => t.classList.remove("show"), 2400);
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function mmss(sec){ sec = Math.max(0, Math.round(sec)); return String(Math.floor(sec/60)).padStart(2,"0") + ":" + String(sec%60).padStart(2,"0"); }
+function stripDia(s){ return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D"); }
+
+/* ---------- phẳng hoá 104 câu ---------- */
+const STOP = new Set("a an the and or but if so of to in on at by for with from as is are was were be been being it its this that these those i me my we our you your they their he she him her not no do does did have has had will would can could may might shall should than then there here also just only very more most some any each both all into out up down over about after before again still".split(" "));
+const NUMW = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function n2w(n){
+  if (n < 20) return NUMW[n];
+  if (n < 100) return TENS[Math.floor(n/10)] + (n%10 ? " " + NUMW[n%10] : "");
+  if (n < 1000) return NUMW[Math.floor(n/100)] + " hundred" + (n%100 ? " " + n2w(n%100) : "");
+  if (n < 1000000) return n2w(Math.floor(n/1000)) + " thousand" + (n%1000 ? " " + n2w(n%1000) : "");
+  return String(n);
+}
+function tokenize(s){
+  s = String(s).toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/(\d),(\d)/g, "$1$2")
+    .replace(/(\d)\s*%/g, "$1 percent").replace(/[\u2013\u2014-]/g, " ");
+  const out = [];
+  for (let w of s.split(/[^a-z0-9']+/)) {
+    w = w.replace(/^'+|'+$/g, "");
+    if (!w) continue;
+    if (/^\d+$/.test(w) && w.length <= 6) { n2w(parseInt(w, 10)).split(" ").forEach(x => out.push(x)); }
+    else out.push(w);
+  }
+  return out;
+}
+const FLAT = [];
+SL.forEach((sl, si) => sl.lines.forEach((en, li) => {
+  const words = en.split(/\s+/);
+  const tk = [];
+  words.forEach((w, wi) => tokenize(w).forEach(t => tk.push({ t, wi })));
+  let content = [];
+  tk.forEach((x, i) => { if (!STOP.has(x.t)) content.push(i); });
+  if (!content.length) content = tk.map((_, i) => i);
+  FLAT.push({ s: si, i: li, en, words, tk, content });
+}));
+const NFLAT = FLAT.length;
+const firstOf = []; FLAT.forEach((f, k) => { if (f.i === 0) firstOf[f.s] = k; });
+S.pos = Math.min(Math.max(0, S.pos|0), NFLAT - 1);
+
+function lev1(a, b){
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 5) return false;
+  let i = 0, j = 0, diff = 0;
+  while (i < la && j < lb) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+  }
+  return diff + (la - i) + (lb - j) <= 1;
+}
+function tokMatch(h, w){
+  if (h === w) return true;
+  if (h.length >= 4 && w.length >= 4 && (h.startsWith(w) || w.startsWith(h)) && Math.abs(h.length - w.length) <= 3) return true;
+  return lev1(h, w);
+}
+
+/* ---------- trạng thái chạy ---------- */
+let curTab = "script";
+let wordMask = [];     // các từ đã nghe được của câu hiện tại
+function curSlide(){ return FLAT[S.pos].s; }
+
+/* ====================== ĐỒNG HỒ ====================== */
+function elapsedMs(){ return S.clockMs + (S.running ? Date.now() - S.clockStart : 0); }
+function startClock(){ if (S.running) return; S.running = true; S.clockStart = Date.now(); save(); renderClock(); }
+function pauseClock(){ if (!S.running) return; S.clockMs += Date.now() - S.clockStart; S.running = false; save(); renderClock(); }
+function resetClock(){ S.running = false; S.clockMs = 0; S.clockStart = 0; save(); renderClock(); renderPace(); toast("Đã đặt lại đồng hồ 15:00"); }
+function renderClock(){
+  const el = elapsedMs() / 1000, L = D.limits;
+  const left = L.total - el;
+  const t = $("#st-clock-t"), box = $("#st-clock"), lab = $("#st-clock-l"), bar = $("#st-prog");
+  const over = left < 0;
+  t.textContent = (over ? "+" : "") + mmss(Math.abs(left));
+  const c = el >= L.red ? "red" : el >= L.warn ? "warn" : "ok";
+  box.dataset.c = c;
+  lab.textContent = over ? "quá giờ" : S.running ? "còn lại" : (el === 0 ? "chưa bấm giờ" : "đang tạm dừng");
+  bar.style.width = Math.min(100, el / L.total * 100) + "%";
+  bar.style.background = c === "red" ? "var(--st-red)" : c === "warn" ? "var(--st-amber)" : "var(--st-green)";
+  const tg = $("#st-clock-toggle"); if (tg) tg.textContent = S.running ? "Tạm dừng" : (el > 0 ? "Chạy tiếp" : "Bấm giờ");
+}
+function renderPace(){
+  const p = $("#st-pace"), el = elapsedMs() / 1000;
+  if (!S.running && el === 0) { p.dataset.k = "idle"; p.textContent = "Chưa bấm giờ"; return; }
+  const plan = SL[curSlide()].start;
+  const d = el - plan;
+  let k = "ok", txt = "Đúng nhịp";
+  if (d > 45) { k = "vslow"; txt = "Chậm " + mmss(d); }
+  else if (d > 15) { k = "slow"; txt = "Hơi chậm " + mmss(d); }
+  else if (d < -15) { k = "fast"; txt = "Nhanh " + mmss(-d); }
+  p.dataset.k = k; p.textContent = txt + " · mốc " + mmss(plan);
+}
+setInterval(() => { if (!root.hidden) { renderClock(); renderPace(); } }, 500);
+$("#st-clock").onclick = () => { S.running ? pauseClock() : startClock(); };
+$("#st-clock-toggle").onclick = () => { S.running ? pauseClock() : startClock(); };
+$("#st-clock-reset").onclick = resetClock;
+
+/* ====================== KỊCH BẢN ====================== */
+function thumbOf(i){
+  const th = document.querySelector('.sl-thumb-grid[data-deck-idx="' + i + '"]');
+  return th ? th.style.backgroundImage : "";
+}
+const ANC_COL = ["var(--st-lilac)","var(--st-mint)","var(--st-peach)"];
+function renderSlide(){
+  const si = curSlide(), sl = SL[si];
+  $("#st-n").textContent = String(sl.n).padStart(2, "0");
+  $("#st-total").textContent = "/" + NSL;
+  $("#st-title").textContent = sl.title;
+  const im = $("#st-slideimg"); im.style.backgroundImage = thumbOf(si);
+  im.setAttribute("aria-label", "Ảnh slide " + sl.n + ": " + sl.title);
+  $("#st-anchors").innerHTML = sl.anchors.map((a, i) => '<li><em>' + (i+1) + '</em><span>' + esc(a) + '</span></li>').join("");
+  $("#st-conn").textContent = sl.conn;
+  $("#st-lines").innerHTML = FLAT.filter(f => f.s === si).map(f => {
+    const k = firstOf[si] + f.i;
+    return '<li data-k="' + k + '"><span class="k">' + (f.i + 1) + '</span><span>' + esc(f.en) + '</span></li>';
+  }).join("");
+  renderHint();
+  renderLine();
+  const g = $(".st-script-grid"); if (g) g.scrollTop = 0;
+  const lb = $("#st-lines"); if (lb) lb.scrollTop = 0;
+}
+function renderLine(){
+  const f = FLAT[S.pos], base = firstOf[f.s];
+  const lastSaid = wordMask.lastIndexOf(true);
+  $("#st-now").innerHTML = f.words.map((w, i) => '<span class="w' + (i <= lastSaid ? " said" : "") + '">' + esc(w) + '</span>').join(" ");
+  $$("#st-lines li").forEach(li => {
+    const k = +li.dataset.k;
+    li.classList.toggle("cur", k === S.pos);
+    li.classList.toggle("done", k < S.pos);
+  });
+  const cur = $("#st-lines li.cur"), box = $("#st-lines");
+  if (cur && box.scrollHeight > box.clientHeight + 2 && getComputedStyle(box).overflowY !== "visible") {
+    box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight / 3);   /* chỉ cuộn trong danh sách, không kéo cả màn hình */
+  }
+  renderPace();
+}
+function renderHint(){
+  const sl = SL[curSlide()];
+  const txt = sl.lines.join(" ").toLowerCase();
+  const prs = D.pronounce.map(p => '<div class="' + (txt.includes(p.term.toLowerCase()) ? "on" : "") + '"><b>' + esc(p.term) + '</b><span>' + esc(p.say) + '</span><small>' + esc((p.ipa ? p.ipa + " · " : "") + p.note) + '</small></div>').join("");
+  const dur = sl.end - sl.start;
+  $("#st-hint-body").innerHTML =
+    '<h4>Phát âm (ô viền vàng là từ có trong slide này)</h4><div class="st-pron">' + prs + '</div>' +
+    '<h4>Nhịp nói · Slide ' + sl.n + ': dự kiến ' + mmss(dur) + ' (' + mmss(sl.start) + '–' + mmss(sl.end) + ')</h4>' +
+    '<ul>' + D.pacing.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' +
+    '<h4>Tóm tắt tiếng Việt của slide này</h4><p>' + esc(sl.vi) + '</p>';
+}
+function setPos(k, why){
+  k = Math.min(NFLAT - 1, Math.max(0, k));
+  if (k === S.pos && why !== "force") return;
+  const prevSlide = curSlide();
+  S.pos = k; wordMask = []; save();
+  if (curSlide() !== prevSlide) renderSlide(); else renderLine();
+  if (!S.running && elapsedMs() === 0 && k > 0 && why !== "init") { startClock(); toast("Đã tự bấm giờ khi bắt đầu nói"); }
+}
+function goSlide(delta){
+  const si = Math.min(NSL - 1, Math.max(0, curSlide() + delta));
+  if (si === curSlide() && delta > 0) { toast("Đây là slide cuối"); return; }
+  if (si === curSlide() && delta < 0) { setPos(firstOf[si], "force"); return; }
+  setPos(firstOf[si]);
+}
+$("#st-prev").onclick = () => goSlide(-1);
+$("#st-next").onclick = () => goSlide(1);
+$("#st-sent-next").onclick = () => setPos(S.pos + 1);
+$("#st-lines").addEventListener("click", e => { const li = e.target.closest("li"); if (li) { setPos(+li.dataset.k, "force"); wordMask = []; renderLine(); } });
+const hintBtn = $("#st-hint-btn"), hintSheet = $("#st-hint");
+function toggleHint(show){
+  const open = show === undefined ? hintSheet.hidden : show;
+  hintSheet.hidden = !open; hintBtn.setAttribute("aria-expanded", String(open));
+}
+hintBtn.onclick = () => toggleHint();
+$("#st-hint-x").onclick = () => toggleHint(false);
+
+/* chạm nửa phải tiến / nửa trái lùi */
+$("#st-pane-script").addEventListener("click", e => {
+  if (e.target.closest("button,a,input,textarea,select,li,.st-sheet,.st-pace-row")) return;
+  const r = $("#st-pane-script").getBoundingClientRect();
+  const left = e.clientX < r.left + r.width / 2;
+  const edge = $(left ? ".st-edge-l" : ".st-edge-r");
+  edge.classList.add("flash"); setTimeout(() => edge.classList.remove("flash"), 140);
+  goSlide(left ? -1 : 1);
+});
+
+/* ---------- so khớp giọng với kịch bản ---------- */
+function alignContent(f, heard){
+  // heard: token nghe được. Trả về số từ khớp theo thứ tự, độ phủ và chỉ số từ cuối đã khớp.
+  const idxs = f.content, n = idxs.length;
+  let best = { hits: 0, last: -1 };
+  const hs = heard.filter(h => !STOP.has(h));
+  const maxStart = Math.min(hs.length - 1, 14);
+  for (let st = 0; st <= maxStart; st++) {
+    let j = 0, hits = 0, last = -1;
+    for (let h = st; h < hs.length; h++) {
+      for (let k = j; k < Math.min(n, j + 4); k++) {
+        if (tokMatch(hs[h], f.tk[idxs[k]].t)) { hits++; last = f.tk[idxs[k]].wi; j = k + 1; break; }
+      }
+    }
+    if (hits > best.hits || (hits === best.hits && last > best.last)) best = { hits, last };
+  }
+  return { hits: best.hits, cov: n ? best.hits / n : 0, last: best.last, n };
+}
+let lastProgress = 0, evCount = 0, lostFlag = false;
+function followVoice(text){
+  const toks = tokenize(text);
+  if (!toks.length) return;
+  const tail = toks.slice(-22);
+  evCount++;
+  let bestK = -1, bestR = null;
+  for (let k = S.pos; k <= Math.min(NFLAT - 1, S.pos + 4); k++) {
+    const r = alignContent(FLAT[k], tail);
+    if (!bestR || r.cov > bestR.cov + 0.0001) { bestK = k; bestR = r; }
+  }
+  if (!bestR || bestR.hits === 0) return;
+  const f = FLAT[bestK];
+  const okJump = bestK === S.pos ? bestR.hits >= 1 : (bestR.cov >= 0.6 && bestR.hits >= 2 && (bestK === S.pos + 1 || bestR.hits >= 3));
+  if (!okJump) return;
+  if (bestK !== S.pos) { setPos(bestK); }
+  // tô các từ đã nghe trong câu hiện tại (không lùi)
+  const lastIdx = bestR.last;
+  const had = wordMask.lastIndexOf(true);
+  if (lastIdx > had) {
+    wordMask = f.words.map((_, i) => i <= lastIdx);
+    renderLine();
+  }
+  lastProgress = Date.now(); setLost(false);
+  const lastContentWord = f.tk[f.content[f.content.length - 1]].wi;
+  const done = bestR.cov >= 0.8 || (lastIdx >= lastContentWord && bestR.hits >= 2);
+  if (done && S.pos < NFLAT - 1) { setPos(S.pos + 1); }
+}
+function setLost(v){
+  if (v === lostFlag) return; lostFlag = v;
+  const bar = $("#st-micbar"); bar.dataset.lost = v ? "1" : "0";
+  if (mic.state === "listening") $("#st-mic-msg").textContent = v ? "Không bám được kịch bản. Chạm đúng câu đang đọc ở danh sách để chọn lại." : micMsgFor("listening");
+}
+setInterval(() => {
+  if (mic.state === "listening" && mic.mode === "script" && evCount > 0 && Date.now() - lastProgress > 15000) setLost(true);
+}, 2000);
+
+/* ====================== MIC (dùng chung) ====================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = { rec: null, want: false, state: "off", mode: null, lang: "en-US", startTm: null, errStreak: 0, base: "" };
+function micMsgFor(st){
+  if (st === "off") return "Bấm Mic để thử nghe giọng. Không bật cũng không sao.";
+  if (st === "starting") return "Đang xin mic… nếu trình duyệt hỏi, bấm Cho phép.";
+  if (st === "listening") return mic.mode === "qa" ? "Đang nghe câu hỏi của thầy." : "Đang nghe giọng chị và đối chiếu kịch bản.";
+  return "";
+}
+function setMic(state, msg){
+  mic.state = state;
+  const bar = $("#st-micbar"); bar.dataset.state = state; bar.dataset.lost = "0"; lostFlag = false;
+  const names = { off: "Mic tắt", starting: "Đang bật…", listening: "Đang nghe", blocked: "Mic bị chặn", error: "Mic lỗi", unsupported: "Không hỗ trợ" };
+  $("#st-mic-state").textContent = names[state] || state;
+  $("#st-mic-msg").textContent = msg || micMsgFor(state);
+  if (state !== "listening") $("#st-heard").textContent = "";
+  const on = state === "listening" || state === "starting";
+  const bad = state === "blocked" || state === "error" || state === "unsupported";
+  const mb = $("#st-mic"); mb.setAttribute("aria-pressed", String(on)); mb.dataset.bad = bad ? "1" : "0";
+  $("#st-mic-t").textContent = on ? "Tắt mic" : "Mic";
+  const qb = $("#st-q-mic span"); if (qb) qb.textContent = on && mic.mode === "qa" ? "Dừng nghe" : "Nghe câu hỏi";
+}
+function micSupportProblem(){
+  if (!SR) return "Trình duyệt này không có nhận dạng giọng nói. Dùng chạm tay hoặc gõ chữ, vẫn đủ dùng.";
+  if (!window.isSecureContext) return "Trang đang mở không an toàn (không phải HTTPS hay localhost) nên trình duyệt chặn mic.";
+  return "";
+}
+function micStart(mode){
+  const prob = micSupportProblem();
+  if (prob) { setMic(SR ? "blocked" : "unsupported", prob); toast(prob); return; }
+  if (mic.want) micStop("switch");
+  mic.want = true; mic.mode = mode; mic.errStreak = 0;
+  mic.lang = mode === "qa" ? ($("#st-lang .on")?.dataset.lang || "en-US") : "en-US";
+  mic.base = mode === "qa" ? $("#st-q-input").value.trim() : "";
+  if (navigator.standalone) toast("Đang mở từ icon màn hình chính: mic có thể im lặng. Nên mở bằng Safari thường.");
+  micBoot();
+}
+function micBoot(){
+  if (!mic.want) return;
+  setMic("starting");
+  let rec;
+  try { rec = new SR(); } catch(e) { setMic("error", "Không tạo được bộ nghe: " + (e && e.message || e)); mic.want = false; return; }
+  mic.rec = rec;
+  rec.lang = mic.lang; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+  clearTimeout(mic.startTm);
+  mic.startTm = setTimeout(() => {
+    if (mic.state === "starting") { setMic("error", "Mic không phản hồi sau 6 giây. Bấm Mic để thử lại, hoặc dùng chạm tay."); mic.want = false; try { rec.abort(); } catch(e) {} }
+  }, 6000);
+  rec.onstart = () => { clearTimeout(mic.startTm); if (mic.want) { setMic("listening"); lastProgress = Date.now(); evCount = 0; } };
+  rec.onresult = ev => {
+    mic.errStreak = 0;
+    let full = "";
+    for (let i = 0; i < ev.results.length; i++) full += ev.results[i][0].transcript + " ";
+    full = full.trim();
+    $("#st-heard").textContent = full.length > 110 ? "…" + full.slice(-110) : full;
+    if (mic.mode === "script") followVoice(full);
+    else if (mic.mode === "qa") {
+      $("#st-q-input").value = (mic.base ? mic.base + " " : "") + full;
+      clearTimeout(qaTm); qaTm = setTimeout(analyze, 1300);
+    }
+  };
+  rec.onerror = ev => {
+    const er = ev.error;
+    if (er === "no-speech" || er === "aborted") return;
+    if (er === "not-allowed" || er === "service-not-allowed") {
+      mic.want = false; setMic("blocked", "Micro đang bị chặn. Cho phép micro cho trang này trong cài đặt trình duyệt rồi bấm Mic lại.");
+      toast("Mic bị chặn"); return;
+    }
+    mic.errStreak++;
+    if (er === "network") setMic("error", "Mất kết nối: nhận dạng giọng cần Internet. Dùng chạm tay, hoặc bật Wi-Fi rồi bấm Mic lại.");
+    else if (er === "audio-capture") setMic("error", "Không tìm thấy micro. Kiểm tra thiết bị rồi bấm Mic lại.");
+    else if (er === "language-not-supported") setMic("error", "Ngôn ngữ nghe này chưa được hỗ trợ trên máy.");
+    else setMic("error", "Lỗi nghe giọng (" + er + "). Bấm Mic để thử lại.");
+    if (er === "network" || er === "audio-capture" || er === "language-not-supported" || mic.errStreak > 3) mic.want = false;
+  };
+  rec.onend = () => {
+    clearTimeout(mic.startTm);
+    if (mic.want && mic.state !== "error" && mic.state !== "blocked") { setTimeout(micBoot, 350); }
+    else if (mic.state === "listening" || mic.state === "starting") setMic("off");
+  };
+  try { rec.start(); } catch(e) { setMic("error", "Không bật được mic: " + (e && e.message || e)); mic.want = false; }
+}
+function micStop(why){
+  mic.want = false; clearTimeout(mic.startTm);
+  const r = mic.rec; mic.rec = null;
+  if (r) { r.onend = null; r.onerror = null; r.onresult = null; try { r.abort(); } catch(e) {} }
+  if (why !== "switch") setMic("off");
+}
+$("#st-mic").onclick = () => {
+  if (mic.state === "listening" || mic.state === "starting") { micStop(); return; }
+  micStart(curTab === "qa" ? "qa" : "script");
+};
+$("#st-q-mic").onclick = () => {
+  if ((mic.state === "listening" || mic.state === "starting") && mic.mode === "qa") { micStop(); analyze(); return; }
+  micStart("qa");
+};
+$$("#st-lang button").forEach(b => b.onclick = () => {
+  $$("#st-lang button").forEach(x => x.classList.toggle("on", x === b));
+  if (mic.state === "listening" && mic.mode === "qa") micStart("qa");
+});
+
+/* ====================== WAKE LOCK ====================== */
+let wl = null, wlWant = false;
+function setWake(on, msg){
+  const b = $("#st-wake"); b.setAttribute("aria-pressed", String(on));
+  $("#st-wake-t").textContent = msg || (on ? "Sáng: BẬT" : "Giữ sáng");
+}
+async function wakeOn(){
+  wlWant = true;
+  if (!("wakeLock" in navigator)) { setWake(false, "Không hỗ trợ"); toast("Máy này không hỗ trợ giữ sáng. Tự chỉnh Tự động khoá = Không bao giờ."); return; }
+  try {
+    wl = await navigator.wakeLock.request("screen");
+    wl.addEventListener("release", () => { wl = null; if (!wlWant) setWake(false); });
+    setWake(true);
+  } catch(e) { wl = null; setWake(false, "Giữ sáng lỗi"); toast("Không bật được giữ sáng: " + (e && e.name || "lỗi")); }
+}
+function wakeOff(){ wlWant = false; try { wl && wl.release(); } catch(e) {} wl = null; setWake(false); }
+$("#st-wake").onclick = () => { wlWant && wl ? wakeOff() : wakeOn(); };
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && wlWant && !root.hidden && !wl) wakeOn(); });
+
+/* ====================== HỎI – ĐÁP ====================== */
+const TOPIC = Object.fromEntries(D.topics.map(t => [t.id, t]));
+const CARD = Object.fromEntries(D.cards.map(c => [c.id, c]));
+const byTopic = id => D.cards.filter(c => c.topic === id);
+let cvTopic = null, cvIdx = 0, qaTm = null, lastAnalysis = null;
+
+function showQa(view){
+  $("#st-qa-home").hidden = view !== "home";
+  $("#st-cardview").hidden = view !== "card";
+  $("#st-clar").hidden = true;
+}
+function openCard(id){
+  const c = CARD[id]; if (!c) return;
+  cvTopic = c.topic; cvIdx = byTopic(cvTopic).findIndex(x => x.id === id);
+  showQa("card"); renderCard();
+}
+function openTopic(tid){ cvTopic = tid; cvIdx = 0; showQa("card"); renderCard(); }
+function renderCard(){
+  const list = byTopic(cvTopic), t = TOPIC[cvTopic], c = list[cvIdx];
+  const cv = $("#st-cardview"); cv.style.setProperty("--tc", t.color);
+  $("#st-cv-topic").textContent = t.name + " · " + t.vi;
+  $("#st-cv-count").textContent = "Thẻ " + (cvIdx + 1) + "/" + list.length;
+  $("#st-cv-pills").innerHTML = list.map((x, i) => '<button type="button" class="st-pill' + (i === cvIdx ? " on" : "") + '" data-i="' + i + '" role="tab" aria-selected="' + (i === cvIdx) + '">' + esc(x.short) + '</button>').join("");
+  const L = [["1", "Mở lời · nhìn mắt thầy", c.l1], ["2", "3 từ khóa trong Proposal", c.l2], ["3", "Số liệu và tác giả chốt", c.l3]];
+  $("#st-card").innerHTML = '<p class="st-card-q"><b>Hỏi:</b> ' + esc(c.q) + '</p>' + L.map(l =>
+    '<div class="st-cl"><span class="st-cl-n">' + l[0] + '</span><div class="st-cl-t"><span class="st-cl-k">' + l[1] + '</span>' + esc(l[2]) + '</div></div>').join("");
+  $("#st-cv-prev").disabled = false; $("#st-cv-next").disabled = false;
+  cv.scrollTop = 0;
+}
+$("#st-cv-pills").addEventListener("click", e => { const b = e.target.closest(".st-pill"); if (b) { cvIdx = +b.dataset.i; renderCard(); } });
+$("#st-cv-prev").onclick = () => { const n = byTopic(cvTopic).length; cvIdx = (cvIdx - 1 + n) % n; renderCard(); };
+$("#st-cv-next").onclick = () => { const n = byTopic(cvTopic).length; cvIdx = (cvIdx + 1) % n; renderCard(); };
+$("#st-cv-back").onclick = () => showQa("home");
+$("#st-topics").addEventListener("click", e => { const b = e.target.closest(".st-topic"); if (b) openTopic(b.dataset.topic); });
+
+/* --- câu xin làm rõ --- */
+function openClarify(){
+  $("#st-clar-body").innerHTML = D.clarify.map((c, i) => '<div class="st-clar-item"><div class="en">' + (i+1) + '. ' + esc(c.en) + '</div><div class="vi">' + esc(c.vi) + '</div></div>').join("")
+    + '<p class="st-hint-line" style="color:var(--st-mut);margin-top:8px">Nói chậm, nhìn thầy, chờ thầy trả lời. Đó là thêm 5 giây để bình tĩnh.</p>';
+  $("#st-clar").hidden = false;
+}
+$("#st-unclear").onclick = openClarify;
+$("#st-cv-unclear").onclick = openClarify;
+$("#st-clar-x").onclick = () => { $("#st-clar").hidden = true; };
+
+/* --- phân loại câu hỏi / góp ý + gợi ý thẻ (luật offline) --- */
+const Q_WH = /^(what|why|how|when|where|which|who|whose|whom|can|could|would|do|does|did|is|are|was|were|will|have|has|should|may|might|shall)\b/;
+const Q_CUES = ["what if","can you","could you","would you","do you","did you","have you","how do","how did","how can","how would","why did","why do","why not","why is","what is","what are","what do","what does","may i ask","i wonder","tell me","explain","clarify","what about","is it","are you","is there","are there","is this","does this","tai sao","vi sao","nhu the nao","lam sao","la gi","co phai","co the","bao nhieu","khi nao","o dau","the nao","sao em","thi sao","neu nhu","giai thich","khong a","chua a","duoc khong","co nen","co dung","phai khong","hay khong","ai la"];
+const G_CUES = ["i suggest","i would suggest","i'd suggest","you might","you could","you should","you may want","maybe","perhaps","consider","it would be better","it would be good","i recommend","i think you","i think it","it might be","good idea","nice","well done","interesting","one thing","my comment","feedback","be careful","pay attention","make sure","instead of","a good point","it is better","it's better","remember to","don't forget","too many","too much","not enough","i like","i liked","i appreciate","good job","excellent","em nen","em co the","goi y","de xuat","nen ","hay thu","luu y","can than","nhan xet","y kien","tot nhat","tham khao","em can","can phai","phan nay hay","hay lam","chua tot","chua ro","can bo sung","can sua","bo sung","dieu chinh","thay vi","nen them","nen bo","khen","cam on"];
+function classify(raw){
+  const orig = raw.trim(); if (!orig) return null;
+  const n = " " + stripDia(orig).toLowerCase().replace(/\s+/g, " ").trim() + " ";
+  const words = n.trim().split(" ").filter(Boolean);
+  let q = 0, g = 0;
+  if (/\?\s*$/.test(orig) || /\?/.test(orig)) q += 3;
+  const sents = n.split(/[.!?;]+\s+/);
+  sents.forEach(s => { s = s.trim(); if (Q_WH.test(s)) q += 2; });
+  Q_CUES.forEach(c => { if (n.includes(" " + c) || n.includes(c + " ")) q += c.indexOf(" ") > 0 ? 1.5 : 1; });
+  G_CUES.forEach(c => { if (n.includes(" " + c) || n.includes(c + " ")) g += c.indexOf(" ") > 0 ? 1.5 : 1; });
+  let label = "u", conf = 0.3;
+  if (words.length < 3) { label = "u"; conf = 0.2; }
+  else if (q >= 3 && g >= 2.5) { label = "m"; conf = 0.55; }
+  else if (q >= 2 && q > g) { label = "q"; conf = Math.min(0.95, 0.5 + (q - g) / 10); }
+  else if (g >= 1.5 && g >= q) { label = "g"; conf = Math.min(0.95, 0.5 + (g - q) / 8); }
+  else if (q > 0 && q >= g) { label = "q"; conf = 0.45; }
+  else if (q === 0 && words.length >= 4) { label = "g"; conf = 0.4; }
+  return { label, conf, q, g };
+}
+function qType(raw){
+  const n = " " + stripDia(raw).toLowerCase() + " ";
+  if (/\b(what if)\b| neu | thi sao/.test(n)) return "Dạng NẾU…: trả lời thẳng tình huống xấu, rồi nói cách xử lý minh bạch.";
+  if (/\b(limitation|limitations|weakness)\b|han che/.test(n)) return "Dạng HẠN CHẾ: nêu đúng 3 ý, không né, không xin lỗi.";
+  if (/\b(why|vi sao|tai sao)\b|sao em/.test(n)) return "Dạng VÌ SAO: nêu lý do thực tế trước, rồi nhận giới hạn.";
+  if (/\bhow\b|lam sao|nhu the nao/.test(n)) return "Dạng LÀM SAO: nói theo bước 1–2–3, kèm cách kiểm soát.";
+  if (/what do you mean|define|dinh nghia|la gi|explain|giai thich/.test(n)) return "Dạng ĐỊNH NGHĨA: một câu định nghĩa, một ví dụ ngắn.";
+  return "Trả lời thẳng một câu, thêm một lý do, rồi nhìn thầy.";
+}
+function suggestCards(raw){
+  const n = " " + stripDia(raw).toLowerCase().replace(/[^a-z0-9.\->< ]+/g, " ").replace(/\s+/g, " ") + " ";
+  const qt = new Set(tokenize(raw).filter(w => !STOP.has(w) && w.length > 2));
+  const scored = D.cards.map(c => {
+    let sc = 0;
+    c.kw.forEach(k => { const kk = stripDia(k).toLowerCase(); if (n.includes(" " + kk + " ") || (kk.length >= 5 && n.includes(" " + kk))) sc += (kk.indexOf(" ") > 0 || kk.indexOf("-") > 0) ? 2.2 : 1.4; });
+    tokenize(c.q).filter(w => !STOP.has(w) && w.length > 3).forEach(w => { if (qt.has(w)) sc += 0.8; });
+    return { c, sc };
+  }).filter(x => x.sc >= 1.4).sort((a, b) => b.sc - a.sc);
+  return scored.slice(0, 2);
+}
+const LAB = { q: ["CÂU HỎI", "q"], g: ["GÓP Ý", "g"], m: ["GÓP Ý DẠNG CÂU HỎI", "m"], u: ["CHƯA RÕ", "u"] };
+function analyze(){
+  clearTimeout(qaTm);
+  const raw = $("#st-q-input").value.trim();
+  const box = $("#st-result");
+  if (!raw) { box.hidden = true; lastAnalysis = null; return; }
+  const cl = classify(raw), sug = suggestCards(raw);
+  lastAnalysis = { raw, cl, sug };
+  const [lt, lc] = LAB[cl.label];
+  const confTxt = cl.label === "u" ? "máy chưa chắc, chị tự quyết" : "độ chắc ~" + Math.round(cl.conf * 100) + "%";
+  let h = '<div class="st-res-head"><span class="st-chip ' + lc + '">' + lt + '</span><span class="st-conf">' + confTxt + '</span></div>';
+  const wantNoteType = cl.label === "g" || cl.label === "m" ? "g" : "q";
+  if (cl.label === "q" || cl.label === "m") h += '<p class="st-hint-line">' + esc(qType(raw)) + '</p>';
+  if (cl.label === "g" || cl.label === "m") {
+    h += '<div class="st-reply"><p>Thank you, that is a helpful point.</p><p>If I understand correctly, you suggest …</p><p>I will consider it and revise the Proposal before 18 January.</p></div>'
+      + '<p class="st-hint-line" style="color:var(--st-mut)">Cảm ơn, nhắc lại ý, hẹn sửa Proposal. Không cần tranh luận trên bục.</p>';
+  }
+  if (cl.label === "u") h += '<p class="st-hint-line">Chưa đủ dấu hiệu là câu hỏi hay góp ý. Bấm “Chưa rõ câu hỏi” để xin thầy nhắc lại.</p>';
+  if (sug.length) {
+    h += '<div class="st-label" style="margin-top:6px">Thẻ nên mở</div><div class="st-sug">' + sug.map(x =>
+      '<button type="button" data-card="' + x.c.id + '" style="--tc:' + TOPIC[x.c.topic].color + '">' + esc(x.c.q) + '<small>' + TOPIC[x.c.topic].name + ' · ' + esc(x.c.l1) + '</small></button>').join("") + '</div>';
+  } else if (cl.label !== "u") {
+    h += '<p class="st-hint-line" style="color:var(--st-mut)">Chưa khớp thẻ nào. Chọn chủ đề bên cạnh, hoặc xin thầy làm rõ.</p>';
+  }
+  h += '<div class="st-row"><button type="button" class="st-btn st-primary" data-save="' + wantNoteType + '">Ghi vào ' + (wantNoteType === "g" ? "Góp ý" : "Câu hỏi") + '</button>'
+    + '<button type="button" class="st-btn" data-save="' + (wantNoteType === "g" ? "q" : "g") + '">Ghi vào ' + (wantNoteType === "g" ? "Câu hỏi" : "Góp ý") + '</button>'
+    + '<button type="button" class="st-btn st-unclear-sm" data-clar="1">Chưa rõ câu hỏi</button></div>';
+  box.innerHTML = h; box.hidden = false;
+}
+$("#st-result").addEventListener("click", e => {
+  const c = e.target.closest("[data-card]"); if (c) { openCard(c.dataset.card); return; }
+  const s = e.target.closest("[data-save]"); if (s && lastAnalysis) { addNote(s.dataset.save, lastAnalysis.raw); return; }
+  if (e.target.closest("[data-clar]")) openClarify();
+});
+$("#st-q-go").onclick = analyze;
+$("#st-q-clear").onclick = () => { $("#st-q-input").value = ""; $("#st-result").hidden = true; lastAnalysis = null; mic.base = ""; };
+$("#st-q-input").addEventListener("input", () => { clearTimeout(qaTm); qaTm = setTimeout(analyze, 700); });
+
+/* ====================== GHI CHÚ ====================== */
+function addNote(type, text){
+  text = String(text || "").trim(); if (!text) { toast("Chưa có nội dung để ghi"); return; }
+  S.notes.push({ id: Date.now() + Math.random().toString(36).slice(2, 6), t: new Date().toISOString(), type, text });
+  save(); renderNotes(); toast("Đã ghi vào " + (type === "g" ? "Góp ý" : "Câu hỏi"));
+}
+function hhmm(iso){ const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function renderNotes(){
+  ["q", "g"].forEach(t => {
+    const list = S.notes.filter(n => n.type === t);
+    $("#st-cnt-" + t).textContent = list.length;
+    $("#st-list-" + t).innerHTML = list.length ? list.map(n => '<li data-id="' + n.id + '"><span class="t">' + hhmm(n.t) + '</span><span class="x">' + esc(n.text) + '</span><button type="button" aria-label="Xoá ghi chú">×</button></li>').join("") : '<li class="st-empty">Chưa có.</li>';
+  });
+  $("#st-notes-n").textContent = S.notes.length;
+}
+$$("#st-list-q, #st-list-g").forEach(ul => ul.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const id = b.closest("li").dataset.id; S.notes = S.notes.filter(n => n.id !== id); save(); renderNotes();
+}));
+function qn(type){ const i = $("#st-qn-text"); addNote(type, i.value); if (i.value.trim()) i.value = ""; }
+$("#st-qn-q").onclick = () => qn("q"); $("#st-qn-g").onclick = () => qn("g");
+$("#st-qn-text").addEventListener("keydown", e => { if (e.key === "Enter") qn("q"); });
+function nn(type){ const i = $("#st-note-text"); addNote(type, i.value); if (i.value.trim()) i.value = ""; }
+$("#st-note-q").onclick = () => nn("q"); $("#st-note-g").onclick = () => nn("g");
+$("#st-note-text").addEventListener("keydown", e => { if (e.key === "Enter") nn("q"); });
+function notesMd(){
+  const d = new Date();
+  const L = ["# Ghi chú bảo vệ RMAL · 27/12/2026", "", "Xuất lúc " + d.toLocaleString("vi-VN") + ". Hạn sửa Proposal: 18/01/2027.", ""];
+  [["q", "Câu hỏi"], ["g", "Góp ý"]].forEach(([t, name]) => {
+    L.push("## " + name, "");
+    const list = S.notes.filter(n => n.type === t);
+    if (!list.length) L.push("- (chưa có)");
+    list.forEach(n => L.push("- [" + hhmm(n.t) + "] " + n.text.replace(/\n+/g, " ")));
+    L.push("");
+  });
+  return L.join("\n");
+}
+$("#st-exp-md").onclick = () => {
+  try {
+    const blob = new Blob([notesMd()], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "RMAL_ghi-chu-bao-ve_27-12.md";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Đã xuất file .md");
+  } catch(e) { toast("Không xuất được file. Dùng nút Chép."); }
+};
+$("#st-exp-copy").onclick = async () => {
+  const txt = notesMd();
+  try { await navigator.clipboard.writeText(txt); toast("Đã chép ghi chú"); }
+  catch(e) {
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;opacity:0"; root.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch(_) {} ta.remove();
+    toast(ok ? "Đã chép ghi chú" : "Không chép được. Dùng nút Xuất .md.");
+  }
+};
+
+/* ====================== TAB, MỞ / ĐÓNG ====================== */
+function setTab(name){
+  if (name === curTab) return;
+  if (mic.state === "listening" || mic.state === "starting") { micStop(); toast("Đã tắt mic khi đổi màn hình"); }
+  curTab = name;
+  $$(".st-tab").forEach(b => { const on = b.dataset.stab === name; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+  $$(".st-pane").forEach(p => p.classList.toggle("on", p.dataset.pane === name));
+  if (name === "qa") showQa(cvTopic && !$("#st-cardview").hidden ? "card" : "home");
+  if (name === "notes") renderNotes();
+}
+$$(".st-tab").forEach(b => b.onclick = () => setTab(b.dataset.stab));
+let prevOverflow = "";
+function openStage(){
+  root.hidden = false; root.removeAttribute("aria-hidden");
+  prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
+  renderSlide(); renderClock(); renderNotes(); showQa("home");
+  setMic("off");
+  if (S.wake !== false) wakeOn();
+  root.focus({ preventScroll: true });
+}
+function closeStage(){
+  micStop(); wakeOff(); toggleHint(false); $("#st-clar").hidden = true;
+  root.hidden = true; root.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = prevOverflow;
+}
+$("#st-close").onclick = closeStage;
+document.addEventListener("click", e => {
+  if (e.target.closest("#st-open")) { openStage(); return; }
+  const nav = e.target.closest('[data-view="stage"]');
+  if (nav) setTimeout(openStage, 0);
+});
+
+/* bàn phím (máy tính): nghe ở lớp phủ để Hub bên dưới không nhận phím */
+root.tabIndex = -1;
+root.addEventListener("keydown", e => {
+  const typing = e.target.matches("input,textarea,select");
+  if (e.key === "Escape") {
+    e.stopPropagation(); e.preventDefault();
+    if (!$("#st-clar").hidden) { $("#st-clar").hidden = true; return; }
+    if (!hintSheet.hidden) { toggleHint(false); return; }
+    if (curTab === "qa" && !$("#st-cardview").hidden) { showQa("home"); return; }
+    closeStage(); return;
+  }
+  e.stopPropagation();
+  if (typing) return;
+  const k = e.key;
+  if (curTab === "script") {
+    if (k === "ArrowRight" || k === " ") { e.preventDefault(); goSlide(1); }
+    else if (k === "ArrowLeft") { e.preventDefault(); goSlide(-1); }
+    else if (k === "ArrowDown") { e.preventDefault(); setPos(S.pos + 1); }
+    else if (k === "ArrowUp") { e.preventDefault(); setPos(S.pos - 1, "force"); }
+    else if (k === "h" || k === "H") toggleHint();
+  } else if (curTab === "qa" && !$("#st-cardview").hidden) {
+    if (k === "ArrowRight") $("#st-cv-next").click();
+    else if (k === "ArrowLeft") $("#st-cv-prev").click();
+  }
+  if (k === "m" || k === "M") $("#st-mic").click();
+});
+
+window.RMAL_STAGE = { open: openStage, close: closeStage, state: () => ({ pos: S.pos, mic: mic.state, tab: curTab }), _follow: followVoice, _classify: classify, _suggest: suggestCards };
 })();
 
 </script>
