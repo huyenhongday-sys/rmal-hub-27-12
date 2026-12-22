@@ -1400,6 +1400,36 @@ body:has(.modal-overlay.show){overflow:hidden}
 .st-quicknote input{min-height:48px;padding:8px 14px;font-size:18px}
 .st-quicknote .st-btn{flex:none}
 
+.st-q-live{margin:0 0 10px;min-height:56px;font:500 20px/1.4 var(--st-sans);color:var(--st-ink)}
+.st-q-live:empty::before{content:attr(data-ph);color:var(--st-mut);font-size:16px}
+.st-queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st-queue .st-empty{color:var(--st-mut);font-size:16px;padding:6px 2px}
+.st-qi{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:56px;padding:12px 14px;text-align:left;border-radius:14px;border:1px solid var(--st-line);background:var(--st-surf);color:var(--st-ink);font:600 18px/1.3 var(--st-sans);cursor:pointer;touch-action:manipulation}
+.st-qi>b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--st-surf2);font:700 15px/1 var(--st-sans)}
+.st-qi>span{min-width:0;overflow-wrap:anywhere}
+.st-qi small{display:block;margin-top:4px;font:500 15px/1.35 var(--st-sans);color:var(--st-mut)}
+.st-qi em{font-style:normal;font-size:14px;color:var(--st-yellow)}
+.st-qi em.lv{color:var(--st-mint)}
+.st-qi.on{border-color:var(--st-yellow);background:var(--st-surf2)}
+.st-qi.on>b{background:var(--st-yellow);color:#251A31}
+.st-qi.done:not(.on){opacity:.6}
+.st-qi:focus-visible{outline:3px solid var(--st-yellow);outline-offset:1px}
+.st-asked{margin:0 0 12px;font:500 18px/1.4 var(--st-sans);color:var(--st-mut);overflow-wrap:anywhere}
+.st-ans{margin:0 0 12px;padding:14px 16px;border-radius:14px;background:var(--st-surf2)}
+.st-ans-1{margin:0 0 10px;font:600 27px/1.28 var(--st-serif);color:var(--st-ink)}
+.st-ans-k{margin:0 0 4px;font:600 18px/1.4 var(--st-sans);color:var(--tc)}
+.st-ans-k.n{color:var(--st-ink)}
+.st-say{margin-top:12px;padding-top:12px;border-top:1px solid var(--st-line)}
+.st-say.first{margin:0;padding:0;border:0}
+.st-say b{display:block;margin-bottom:6px;font:600 14px/1.3 var(--st-sans);color:var(--st-mut)}
+.st-say p{margin:0 0 8px;font:500 20px/1.4 var(--st-serif);color:var(--st-ink)}
+.st-ans-src{display:block;margin-top:8px;font:500 14px/1.35 var(--st-sans);color:var(--st-mut)}
+.st-alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--st-mut);font-size:15px}
+
+.st-nextq{margin-left:auto}
+@media (max-width:1100px){#st-pane-qa .st-conf{order:3;flex-basis:100%}#st-pane-qa .st-nextq{padding:0 12px;font-size:15px}#st-pane-qa .st-chip{padding:0 12px;font-size:15px}}
+#st-pane-qa .st-res-head{position:sticky;top:-16px;z-index:2;background:var(--st-surf);padding:6px 0}
+
 /* thẻ cứu mạng */
 .st-cardview{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 22px;-webkit-overflow-scrolling:touch}
 .st-cv-head{display:flex;align-items:center;gap:12px}
@@ -1561,6 +1591,11 @@ body:has(.modal-overlay.show){overflow:hidden}
   .st-micbar{font-size:13px;padding:6px 10px}
   .st-heard{display:none}
   .st-mic-msg{white-space:normal;line-height:1.25}
+}
+@media (max-width:820px), (orientation:portrait) and (max-width:900px){
+  .st-qa-left,.st-qa-right{display:contents}
+  .st-qa-left>.st-panel{order:1}.st-result{order:2}#st-queue-l{order:3}.st-queue{order:4}.st-qa-right>.st-label{order:5}.st-topics{order:6}
+  .st-ans-1{font-size:23px}.st-say p{font-size:18px}
 }
 @media (max-height:520px){
   .st-slidecard{max-height:36vh;width:auto;margin:0 auto}
@@ -1846,8 +1881,8 @@ body:has(.modal-overlay.show){overflow:hidden}
       <div class="stl-hero-side">
         <h3>Trong đó có gì</h3>
         <ul class="stl-list">
-          <li><b>Kịch bản 14 slide</b>: ảnh slide đang nói, câu đang đọc được tô sáng, đồng hồ 15:00 đổi màu, cụm neo và từ nối. Bật mic thì tự chuyển theo giọng chị.</li>
-          <li><b>Hỏi–đáp</b>: nghe hoặc gõ câu của thầy, máy phân loại <i>câu hỏi</i> hay <i>góp ý</i> rồi gợi ý đúng thẻ trong 25 thẻ cứu mạng (tự bắt lỗi nghe nhầm và câu hỏi vòng).</li>
+          <li><b>Kịch bản 14 slide</b>: ảnh slide đang nói, câu đang đọc được tô sáng, đồng hồ 15:00 đổi màu, cụm neo và từ nối. Bật mic thì chữ sáng theo giọng chị; bỏ câu, nhảy slide vẫn tìm tới; nói ngoài bài thì đứng yên.</li>
+          <li><b>Hỏi–đáp</b>: nghe hoặc gõ câu của thầy, máy phân loại <i>câu hỏi</i> hay <i>góp ý</i> rồi đưa câu trả lời từ 36 thẻ. Thầy hỏi liền nhiều câu thì máy tách từng câu, xếp hàng để chị trả lời lần lượt.</li>
           <li><b>Ghi chú</b>: lưu tự động, xuất <code>.md</code> hoặc chép để sửa Proposal trước hạn 18/01/2027.</li>
         </ul>
       </div>
@@ -3209,20 +3244,23 @@ body:has(.modal-overlay.show){overflow:hidden}
                 <button type="button" data-lang="vi-VN">VI</button>
               </div>
             </div>
-            <p class="st-qa-tip">Bấm <b>Nghe câu hỏi</b> hoặc gõ <b>2–3 từ khóa</b> (Anh/Việt). Máy tự sửa lỗi nghe nhầm và hiểu cả câu hỏi vòng; nếu câu hỏi kép sẽ bung 2 thẻ, ngoài phạm vi sẽ báo thẳng.</p>
-            <textarea id="st-q-input" rows="3" placeholder="Bấm Mic để nghe, hoặc gõ / dán câu hỏi hay góp ý của thầy…" aria-label="Câu của thầy"></textarea>
+            <p class="st-q-live" id="st-q-live" aria-live="off" data-ph="Bấm Nghe câu hỏi rồi để mic mở. Thầy hỏi liền mấy câu cũng được."></p>
+            <textarea id="st-q-input" rows="1" placeholder="Hoặc gõ 2–3 từ khóa, Anh hay Việt…" aria-label="Câu của thầy"></textarea>
             <div class="st-row">
-              <button type="button" class="st-btn st-primary" id="st-q-go">Phân tích</button>
-              <button type="button" class="st-btn" id="st-q-clear">Xoá</button>
-              <button type="button" class="st-btn" id="st-q-mic"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/></svg><span>Nghe câu hỏi</span></button>
+              <button type="button" class="st-btn st-primary" id="st-q-mic"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/></svg><span>Nghe câu hỏi</span></button>
+              <button type="button" class="st-btn" id="st-q-go">Tìm</button>
+              <button type="button" class="st-btn" id="st-q-clear">Xoá hết</button>
               <button type="button" class="st-btn st-small st-autosave-btn" id="st-autosave-btn" aria-pressed="true" title="Tự lưu câu thầy hỏi/góp ý vào tab Ghi chú">Tự lưu</button>
             </div>
           </div>
+          <div class="st-label" id="st-queue-l">Hàng đợi câu hỏi</div>
+          <ol class="st-queue" id="st-queue"></ol>
         </div>
         <div class="st-qa-right">
           <div class="st-result" id="st-result" hidden></div>
           <div class="st-label">Hoặc chọn chủ đề</div>
           <div class="st-topics" id="st-topics">
+<button type="button" class="st-topic" data-topic="overview" style="--tc:#E8D5B0"><span class="st-topic-n">Overview</span><span class="st-topic-v">Tổng quan · 11 thẻ</span></button>
 <button type="button" class="st-topic" data-topic="design" style="--tc:#C9B6EA"><span class="st-topic-n">Design</span><span class="st-topic-v">Thiết kế · 5 thẻ</span></button>
 <button type="button" class="st-topic" data-topic="routine" style="--tc:#A9D8B8"><span class="st-topic-n">Routine</span><span class="st-topic-v">Quy trình · 4 thẻ</span></button>
 <button type="button" class="st-topic" data-topic="tasks" style="--tc:#F5D77E"><span class="st-topic-n">Tasks</span><span class="st-topic-v">Bài đo · 4 thẻ</span></button>
@@ -3290,7 +3328,7 @@ body:has(.modal-overlay.show){overflow:hidden}
   <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
 </div>
 
-<script type="application/json" id="st-data">{"slides":[{"n":1,"title":"From one word to a full sentence","start":0,"end":42,"anchors":["Good morning, teacher","One word → full sentence","Planned: no results yet"],"conn":"Today","lines":["Good morning, teacher and everyone.","I am Bui Nguyen Thao Hong, a lower-secondary English teacher and postgraduate student.","Today, I present my research proposal on a sentence-frame speaking routine for Grade Six students.","My main question is whether a short routine helps students move from one-word replies to complete spoken sentences.","The study is planned, and I have no research results yet.","I will cover the classroom problem, literature, research question, method, implementation plan, expected results, and limitations.","I welcome your questions afterward."],"vi":" Chào buổi sáng thầy và cả lớp. Em là Bùi Nguyễn Thảo Hồng, giáo viên Tiếng Anh THCS và học viên cao học. Hôm nay em trình bày đề cương nghiên cứu về quy trình luyện nói dùng khung câu cho học sinh lớp 6. Câu hỏi chính của em là liệu một quy trình ngắn có giúp học sinh chuyển từ lối đáp một từ sang nói câu hoàn chỉnh hay không. Nghiên cứu này mới ở bước lập kế hoạch nên em chưa có kết quả thực nghiệm. Em sẽ lần lượt trình bày vấn đề lớp học, tổng quan tài liệu, câu hỏi nghiên cứu, phương pháp, kế hoạch triển khai, kết quả dự kiến và các hạn chế. Rất mong nhận được câu hỏi của thầy và mọi người sau phần trình bày.","line_vis":["Chào buổi sáng thầy và cả lớp.","Em là Bùi Nguyễn Thảo Hồng, giáo viên Tiếng Anh THCS và học viên cao học.","Hôm nay em trình bày đề cương nghiên cứu về quy trình luyện nói dùng khung câu cho học sinh lớp 6.","Câu hỏi chính của em là liệu một quy trình ngắn có giúp học sinh chuyển từ lối đáp một từ sang nói câu hoàn chỉnh hay không.","Nghiên cứu này mới ở bước lập kế hoạch nên em chưa có kết quả thực nghiệm.","Em sẽ lần lượt trình bày vấn đề lớp học, tổng quan tài liệu, câu hỏi nghiên cứu, phương pháp, kế hoạch triển khai, kết quả dự kiến và các hạn chế.","Rất mong nhận được câu hỏi của thầy và mọi người sau phần trình bày."]},{"n":2,"title":"The classroom problem","start":42,"end":82,"anchors":["“Football.” not a sentence","Large classes, anxiety","Small, practical change"],"conn":"Therefore","lines":["Imagine asking a student, “What do you do at break time?” They answer, “Football.” The meaning is clear, but it is not a complete sentence.","Think about what support this student needs.","In my classroom, many learners understand familiar oral questions but reply with one word or a short phrase.","Large classes limit speaking turns, and speaking anxiety reduces participation.","Therefore, I focus on a small, practical change inside normal lessons: giving learners repeated, supported turns to produce full answers."],"vi":" Hãy hình dung khi ta hỏi một học sinh: “What do you do at break time?” và em ấy đáp: “Football.” Ý nghĩa thì rõ, nhưng đó chưa phải một câu hoàn chỉnh. Hãy nghĩ xem học sinh này cần được hỗ trợ điều gì. Trong lớp em dạy, nhiều em hiểu được câu hỏi quen thuộc nhưng chỉ đáp bằng một từ hoặc một cụm ngắn. Sĩ số lớp đông làm giảm lượt nói, còn tâm lý lo âu khi nói khiến các em ngại tham gia. Vì vậy, em tập trung vào một thay đổi nhỏ, thiết thực ngay trong giờ học bình thường: tạo cho học sinh các lượt nói lặp lại và có điểm tựa để tạo câu trả lời đầy đủ.","line_vis":["Hãy hình dung khi ta hỏi một học sinh: “What do you do at break time?” và em ấy đáp: “Football.” Ý nghĩa thì rõ, nhưng đó chưa phải một câu hoàn chỉnh.","Hãy nghĩ xem học sinh này cần được hỗ trợ điều gì.","Trong lớp em dạy, nhiều em hiểu được câu hỏi quen thuộc nhưng chỉ đáp bằng một từ hoặc một cụm ngắn.","Sĩ số lớp đông làm giảm lượt nói, còn tâm lý lo âu khi nói khiến các em ngại tham gia.","Vì vậy, em tập trung vào một thay đổi nhỏ, thiết thực ngay trong giờ học bình thường: tạo cho học sinh các lượt nói lặp lại và có điểm tựa để tạo câu trả lời đầy đủ."]},{"n":3,"title":"Purpose, question and hypothesis","start":82,"end":134,"anchors":["Ten-minute frame routine","One quantitative question","Expectations, not findings"],"conn":"Because","lines":["My purpose is to test whether a ten-minute sentence-frame routine helps Grade Six students answer in complete sentences.","My research question asks what effect this routine has when it is used at the start of every English lesson for ten weeks.","I use one quantitative question because the study has one focused outcome: complete-sentence answers.","I hypothesize that the experimental class will score higher than the comparison class on the post-test after controlling for pre-test scores.","I expect a moderate gain in complete sentences, though accuracy may improve less, because longer answers are not always accurate at first.","These are expectations, not findings."],"vi":" Mục đích của em là kiểm chứng xem quy trình khung câu 10 phút có giúp học sinh lớp 6 trả lời bằng câu hoàn chỉnh hay không. Câu hỏi nghiên cứu đặt ra là quy trình này có tác động gì khi được áp dụng ở đầu mỗi tiết Tiếng Anh trong 10 tuần . Em dùng một câu hỏi định lượng vì nghiên cứu tập trung vào một kết quả đầu ra rõ ràng: câu trả lời hoàn chỉnh. Em đặt giả thuyết rằng lớp thực nghiệm sẽ đạt điểm cao hơn lớp đối chứng ở bài hậu kiểm sau khi kiểm soát điểm tiền kiểm. Em kỳ vọng mức tăng vừa phải ở số câu hoàn chỉnh, dù độ chính xác có thể tăng ít hơn vì câu dài hơn ban đầu thường chưa chuẩn ngay. Đây là những kỳ vọng dự kiến chứ chưa phải kết quả nghiên cứu.","line_vis":["Mục đích của em là kiểm chứng xem quy trình khung câu 10 phút có giúp học sinh lớp 6 trả lời bằng câu hoàn chỉnh hay không.","Câu hỏi nghiên cứu đặt ra là quy trình này có tác động gì khi được áp dụng ở đầu mỗi tiết Tiếng Anh trong 10 tuần .","Em dùng một câu hỏi định lượng vì nghiên cứu tập trung vào một kết quả đầu ra rõ ràng: câu trả lời hoàn chỉnh.","Em đặt giả thuyết rằng lớp thực nghiệm sẽ đạt điểm cao hơn lớp đối chứng ở bài hậu kiểm sau khi kiểm soát điểm tiền kiểm.","Em kỳ vọng mức tăng vừa phải ở số câu hoàn chỉnh, dù độ chính xác có thể tăng ít hơn vì câu dài hơn ban đầu thường chưa chuẩn ngay.","Đây là những kỳ vọng dự kiến chứ chưa phải kết quả nghiên cứu."]},{"n":4,"title":"Why might the routine help?","start":134,"end":197,"anchors":["Scaffolding, then fade","Swain: Output Hypothesis","Skill Acquisition: automatic"],"conn":"Together","lines":["Three theories guide this routine.","First, scaffolding gives temporary support that decreases as learners become independent.","Here, I model a frame, guide practice, and gradually remove it.","Second, Swain’s Output Hypothesis suggests producing language may push learners to move from meaning to grammar, since full answers require more choices than one word.","Third, Skill Acquisition Theory suggests repeated practice makes production faster and more automatic.","Together, they explain the sequence: model, practise, answer, and work without frames.","These theories support testing the routine, although success is uncertain.","In the routine, support changes.","Learners first see a complete model, then receive less help, and finally answer without a frame.","This sequence also connects the classroom activity with the test, where frames are absent."],"vi":" Ba lý thuyết dẫn dắt quy trình này. Thứ nhất, scaffolding (hỗ trợ từng bước) cung cấp điểm tựa tạm thời rồi giảm dần khi học sinh tự làm được. Ở đây, em làm mẫu khung câu, hướng dẫn luyện tập rồi rút dần khung. Thứ hai, Giả thuyết Đầu ra của Swain cho rằng việc tạo ngôn ngữ có thể thúc người học chuyển từ chú ý nghĩa sang chú ý ngữ pháp, vì trả lời đủ câu đòi hỏi nhiều lựa chọn ngôn ngữ hơn một từ. Thứ ba, Lý thuyết Hình thành Kỹ năng cho rằng luyện tập lặp lại giúp việc nói nhanh và tự động hơn. Kết hợp lại, ba lý thuyết giải thích trình tự: làm mẫu, luyện tập, trả lời và tự nói không cần khung. Các lý thuyết này ủng hộ việc thử nghiệm quy trình, dù kết quả thành công vẫn chưa chắc chắn. Trong quy trình, mức hỗ trợ thay đổi theo thời gian. Ban đầu học sinh thấy khung mẫu đầy đủ, sau đó nhận ít gợi ý hơn và cuối cùng tự trả lời không có khung. Trình tự này cũng nối hoạt động trên lớp với bài kiểm tra, nơi không có khung câu.","line_vis":["Ba lý thuyết dẫn dắt quy trình này.","Thứ nhất, scaffolding (hỗ trợ từng bước) cung cấp điểm tựa tạm thời rồi giảm dần khi học sinh tự làm được.","Ở đây, em làm mẫu khung câu, hướng dẫn luyện tập rồi rút dần khung.","Thứ hai, Giả thuyết Đầu ra của Swain cho rằng việc tạo ngôn ngữ có thể thúc người học chuyển từ chú ý nghĩa sang chú ý ngữ pháp, vì trả lời đủ câu đòi hỏi nhiều lựa chọn ngôn ngữ hơn một từ.","Thứ ba, Lý thuyết Hình thành Kỹ năng cho rằng luyện tập lặp lại giúp việc nói nhanh và tự động hơn.","Kết hợp lại, ba lý thuyết giải thích trình tự: làm mẫu, luyện tập, trả lời và tự nói không cần khung.","Các lý thuyết này ủng hộ việc thử nghiệm quy trình, dù kết quả thành công vẫn chưa chắc chắn.","Trong quy trình, mức hỗ trợ thay đổi theo thời gian.","Ban đầu học sinh thấy khung mẫu đầy đủ, sau đó nhận ít gợi ý hơn và cuối cùng tự trả lời không có khung.","Trình tự này cũng nối hoạt động trên lớp với bài kiểm tra, nơi không có khung câu."]},{"n":5,"title":"What earlier studies suggest","start":197,"end":253,"anchors":["Three studies, same help","Different learners, tasks","Reason to test only"],"conn":"However","lines":["Earlier studies support structured speaking help, though with different learners and tasks.","Rahayu and colleagues studied scaffolded story reenactment with Grade Eight students in Indonesia, where the experimental group outperformed the comparison group.","Pankeaw and Roungda examined video-supported speaking with lower-secondary learners in Thailand and reported improvement.","Nguyen and AlSaqqaf tested a scaffolding-based module with Vietnamese university ESP learners and found positive results.","All of them gave learners structured help and more chances to speak.","However, story reenactment, video tasks and university ESP are different from short Grade Six answers.","So these studies give me a reason to test the routine.","They do not show that it will work in my classes."],"vi":" Các nghiên cứu trước ủng hộ việc hỗ trợ nói có cấu trúc, dù thực hiện với đối tượng và nhiệm vụ khác. Rahayu và cộng sự nghiên cứu kể lại câu chuyện có giàn giáo hỗ trợ với học sinh lớp 8 ở Indonesia, trong đó nhóm thực nghiệm vượt nhóm đối chứng. Pankeaw và Roungda khảo sát hoạt động nói có video hỗ trợ với học sinh THCS ở Thái Lan và ghi nhận sự tiến bộ. Nguyen và AlSaqqaf thử nghiệm mô-đun dựa trên giàn giáo hỗ trợ với sinh viên đại học học tiếng Anh chuyên ngành tại Việt Nam và thu được kết quả tích cực. Tất cả các nghiên cứu này đều cho người học điểm tựa có cấu trúc và nhiều cơ hội nói hơn. Tuy nhiên, diễn lại truyện, nhiệm vụ video và tiếng Anh chuyên ngành bậc đại học khác với các câu trả lời ngắn của học sinh lớp 6. Vì vậy, các nghiên cứu này cho em cơ sở để thử nghiệm quy trình, nhưng không chứng minh trước rằng nó sẽ hiệu quả ở lớp em.","line_vis":["Các nghiên cứu trước ủng hộ việc hỗ trợ nói có cấu trúc, dù thực hiện với đối tượng và nhiệm vụ khác.","Rahayu và cộng sự nghiên cứu kể lại câu chuyện có giàn giáo hỗ trợ với học sinh lớp 8 ở Indonesia, trong đó nhóm thực nghiệm vượt nhóm đối chứng.","Pankeaw và Roungda khảo sát hoạt động nói có video hỗ trợ với học sinh THCS ở Thái Lan và ghi nhận sự tiến bộ.","Nguyen và AlSaqqaf thử nghiệm mô-đun dựa trên giàn giáo hỗ trợ với sinh viên đại học học tiếng Anh chuyên ngành tại Việt Nam và thu được kết quả tích cực.","Tất cả các nghiên cứu này đều cho người học điểm tựa có cấu trúc và nhiều cơ hội nói hơn.","Tuy nhiên, diễn lại truyện, nhiệm vụ video và tiếng Anh chuyên ngành bậc đại học khác với các câu trả lời ngắn của học sinh lớp 6.","Vì vậy, các nghiên cứu này cho em cơ sở để thử nghiệm quy trình.","Nhưng không chứng minh trước rằng nó sẽ hiệu quả ở lớp em."]},{"n":6,"title":"Local relevance and the gap","start":253,"end":305,"anchors":["Macalister & Thao: Grade 5","Nguyen: small talk","Narrow gap, narrow claim"],"conn":"Yet","lines":["Vietnamese studies also inform this format.","Macalister and Thao examined coursebook-adapted storytelling with Grade 5 learners and reported stronger oral production.","Nguyen studied small-talk warm-ups with Grade Nine students and found a higher post-test mean, but without a true pre-test or random assignment.","Both show that practical changes can fit school lessons, yet neither answers my question.","The gap identified in my proposal is a controlled study of a short sentence-frame routine for Vietnamese Grade Six learners that measures complete-sentence answers.","My contribution is narrow: a comparison class, a clear rubric, and double scoring with one blind rater.","I do not claim that no related research exists."],"vi":" Các nghiên cứu tại Việt Nam cũng gợi mở cho hình thức này. Macalister và Thao khảo sát hoạt động kể chuyện điều chỉnh từ sách giáo khoa và ghi nhận khả năng nói tốt hơn. Nguyen nghiên cứu phần khởi động trò chuyện ngắn với học sinh lớp 9 và thấy điểm trung bình hậu kiểm cao hơn, nhưng không có tiền kiểm thực sự hay phân nhóm ngẫu nhiên. Cả hai cho thấy những điều chỉnh thiết thực có thể phù hợp với tiết học phổ thông, nhưng chưa nghiên cứu nào trả lời đúng câu hỏi của em. Khoảng trống được xác định trong đề cương của em là một nghiên cứu có đối chứng về quy trình khung câu ngắn cho học sinh lớp 6 Việt Nam nhằm đo câu trả lời hoàn chỉnh. Đóng góp của em khá hẹp: có lớp đối chứng, thang chấm rõ ràng và chấm đôi với một người chấm mù lớp. Em không khẳng định rằng chưa từng có nghiên cứu liên quan nào.","line_vis":["Các nghiên cứu tại Việt Nam cũng gợi mở cho hình thức này.","Macalister và Thao khảo sát hoạt động kể chuyện điều chỉnh từ sách giáo khoa và ghi nhận khả năng nói tốt hơn.","Nguyen nghiên cứu phần khởi động trò chuyện ngắn với học sinh lớp 9 và thấy điểm trung bình hậu kiểm cao hơn, nhưng không có tiền kiểm thực sự hay phân nhóm ngẫu nhiên.","Cả hai cho thấy những điều chỉnh thiết thực có thể phù hợp với tiết học phổ thông, nhưng chưa nghiên cứu nào trả lời đúng câu hỏi của em.","Khoảng trống được xác định trong đề cương của em là một nghiên cứu có đối chứng về quy trình khung câu ngắn cho học sinh lớp 6 Việt Nam nhằm đo câu trả lời hoàn chỉnh.","Đóng góp của em khá hẹp: có lớp đối chứng, thang chấm rõ ràng và chấm đôi với một người chấm mù lớp.","Em không khẳng định rằng chưa từng có nghiên cứu liên quan nào."]},{"n":7,"title":"Two intact classes, one comparison","start":305,"end":372,"anchors":["Two intact classes, N≈90","Lots decide the routine","One class per condition"],"conn":"Still","lines":["I will use a quasi-experimental pre-test and post-test design at one lower-secondary school in Lam Dong.","The participants are two intact Grade Six classes that I teach, about forty-five students each, ninety in total.","I will draw lots to decide which class receives the routine, so students stay in their existing classes.","Both classes take the pre-test, study the same topics for ten weeks, and take a parallel post-test.","During the ten-minute opening, the experimental class uses sentence frames, while the comparison class does the usual textbook warm-up.","The same teacher, topics and opening time make the comparison fairer.","Still, with only one class per condition, I cannot tell how much of any difference comes from the class itself.","This is the main limitation, and I will come back to it at the end."],"vi":" Em sẽ dùng thiết kế bán thực nghiệm tiền kiểm và hậu kiểm tại một trường THCS ở Lâm Đồng. Người tham gia là hai lớp 6 nguyên vẹn do em trực tiếp dạy, mỗi lớp khoảng 45 học sinh , tổng cộng 90 em . Em sẽ bốc thăm để chọn lớp nào áp dụng quy trình, nên học sinh vẫn giữ nguyên lớp học hiện tại. Cả hai lớp làm bài tiền kiểm, học cùng các chủ đề trong 10 tuần rồi làm bài hậu kiểm tương đương. Trong 10 phút đầu tiết, lớp thực nghiệm dùng khung câu còn lớp đối chứng khởi động theo sách giáo khoa như thường lệ. Cùng giáo viên, cùng chủ đề và cùng thời lượng mở đầu giúp phép so sánh công bằng hơn. Dù vậy, với chỉ một lớp cho mỗi điều kiện, em không thể tách bạch phần khác biệt nào đến từ bản thân lớp học. Đây là hạn chế chính và em sẽ quay lại điểm này ở phần cuối.","line_vis":["Em sẽ dùng thiết kế bán thực nghiệm tiền kiểm và hậu kiểm tại một trường THCS ở Lâm Đồng.","Người tham gia là hai lớp 6 nguyên vẹn do em trực tiếp dạy, mỗi lớp khoảng 45 học sinh , tổng cộng 90 em .","Em sẽ bốc thăm để chọn lớp nào áp dụng quy trình, nên học sinh vẫn giữ nguyên lớp học hiện tại.","Cả hai lớp làm bài tiền kiểm, học cùng các chủ đề trong 10 tuần rồi làm bài hậu kiểm tương đương.","Trong 10 phút đầu tiết, lớp thực nghiệm dùng khung câu còn lớp đối chứng khởi động theo sách giáo khoa như thường lệ.","Cùng giáo viên, cùng chủ đề và cùng thời lượng mở đầu giúp phép so sánh công bằng hơn.","Dù vậy, với chỉ một lớp cho mỗi điều kiện, em không thể tách bạch phần khác biệt nào đến từ bản thân lớp học.","Đây là hạn chế chính và em sẽ quay lại điểm này ở phần cuối."]},{"n":8,"title":"Inside the 10-minute routine","start":372,"end":453,"anchors":["Model, pairs, individuals","30 sessions, 10 weeks","Full, partial, no frames"],"conn":"Because","lines":["In minutes one and two, I model the question and frame.","In minutes three to six, students practise in pairs with frame cards.","In minutes seven to nine, I question five or six students individually, plus one-minute feedback.","The routine runs three times weekly for ten weeks, totaling thirty sessions.","Full frames appear in weeks one to four, partial prompts in five to seven, and no frames in eight to ten (intervention weeks, not the full calendar).","The comparison class does its usual warm-up; a checklist records implementation.","Pair practice gives learners opportunities to use the frame before the individual answers.","As the prompts become shorter, they have to supply more of the sentence themselves.","By the final intervention weeks, they answer without visible frames.","This matters because the oral tests also provide no frames.","The checklist and teaching log will help me describe how the planned routine was carried out, including any missed lessons that need to be made up."],"vi":" Trong phút 1 và 2, em làm mẫu câu hỏi và khung câu. Trong phút 3 đến 6, học sinh luyện theo cặp với thẻ khung câu. Trong phút 7 đến 9, em gọi hỏi cá nhân năm hoặc sáu em, kèm một phút phản hồi. Quy trình chạy 3 buổi mỗi tuần trong 10 tuần , tổng cộng 30 buổi . Khung đầy đủ xuất hiện ở tuần 1–4, gợi ý rút gọn ở tuần 5–7 và bỏ khung ở tuần 8–10 (tính theo tuần can thiệp, không phải toàn bộ lịch dự án). Lớp đối chứng khởi động như thường lệ; một bảng kiểm ghi nhận việc triển khai. Luyện theo cặp tạo cơ hội cho học sinh dùng khung trước khi trả lời cá nhân. Khi gợi ý ngắn dần, các em phải tự tạo nhiều phần câu hơn. Đến các tuần can thiệp cuối, các em trả lời mà không nhìn khung. Điều này quan trọng vì bài kiểm tra nói cũng không cung cấp khung. Bảng kiểm và nhật ký giảng dạy sẽ giúp em mô tả quá trình thực hiện thực tế, kể cả các tiết nghỉ cần dạy bù.","line_vis":["Trong phút 1 và 2, em làm mẫu câu hỏi và khung câu.","Trong phút 3 đến 6, học sinh luyện theo cặp với thẻ khung câu.","Trong phút 7 đến 9, em gọi hỏi cá nhân năm hoặc sáu em, kèm một phút phản hồi.","Quy trình chạy 3 buổi mỗi tuần trong 10 tuần , tổng cộng 30 buổi .","Khung đầy đủ xuất hiện ở tuần 1–4, gợi ý rút gọn ở tuần 5–7 và bỏ khung ở tuần 8–10 (tính theo tuần can thiệp, không phải toàn bộ lịch dự án).","Lớp đối chứng khởi động như thường lệ; một bảng kiểm ghi nhận việc triển khai.","Luyện theo cặp tạo cơ hội cho học sinh dùng khung trước khi trả lời cá nhân.","Khi gợi ý ngắn dần, các em phải tự tạo nhiều phần câu hơn.","Đến các tuần can thiệp cuối, các em trả lời mà không nhìn khung.","Điều này quan trọng vì bài kiểm tra nói cũng không cung cấp khung.","Bảng kiểm và nhật ký giảng dạy sẽ giúp em mô tả quá trình thực hiện thực tế, kể cả các tiết nghỉ cần dạy bù."]},{"n":9,"title":"What exactly will be measured?","start":453,"end":536,"anchors":["Ten-item oral test","Rubric 0–3, AS-unit","Pilot: no results yet"],"conn":"Next","lines":["The outcome is complete-sentence production on a ten-item oral test that I developed.","Students answer without frames, with Form A before and Form B after.","Both classes are told in Vietnamese to answer in a complete sentence, so the scores show prompted ability rather than spontaneous speech.","Each answer gets zero to three points.","Zero is a one-word answer, like “Football.” One is a phrase, like “Play football.” Two is a clause with errors, like “I plays football at break.” Three is a correct full sentence, like “I play football at break time.” The total is thirty.","To build the rubric, I first used the AS-unit from Foster and colleagues, two thousand, to separate a phrase from a clause.","Next, two or three English teachers will comment on the questions and descriptors.","Then I will pilot the test with about ten Grade Six students outside the two classes.","I have no pilot results yet, so I do not claim that the rubric is already validated."],"vi":" Kết quả đo là khả năng tạo câu hoàn chỉnh qua bài kiểm tra nói 10 câu do em tự soạn. Học sinh trả lời không có khung, dùng Đề A ở đầu kỳ và Đề B ở cuối kỳ. Cả hai lớp đều được dặn bằng tiếng Việt phải trả lời bằng câu hoàn chỉnh, nên điểm số phản ánh năng lực khi được nhắc yêu cầu chứ không phải lời nói tự phát. Mỗi câu trả lời được chấm từ 0 đến 3 điểm . 0 điểm là đáp một từ như “Football.” 1 điểm là cụm từ như “Play football.” 2 điểm là mệnh đề còn lỗi như “I plays football at break.” 3 điểm là câu hoàn chỉnh đúng ngữ pháp như “I play football at break time.” Tổng điểm là 30 . Để xây dựng thang chấm, trước tiên em dùng đơn vị AS-unit của Foster và cộng sự (2000) để tách biệt cụm từ và mệnh đề. Tiếp theo, hai hoặc ba giáo viên Tiếng Anh sẽ góp ý về câu hỏi và mô tả mức điểm. Sau đó em sẽ chạy thử bài kiểm tra với khoảng 10 học sinh lớp 6 ngoài hai lớp nghiên cứu. Em chưa có kết quả pilot nên chưa khẳng định thang chấm đã được thẩm định xong.","line_vis":["Kết quả đo là khả năng tạo câu hoàn chỉnh qua bài kiểm tra nói 10 câu do em tự soạn.","Học sinh trả lời không có khung, dùng Đề A ở đầu kỳ và Đề B ở cuối kỳ.","Cả hai lớp đều được dặn bằng tiếng Việt phải trả lời bằng câu hoàn chỉnh, nên điểm số phản ánh năng lực khi được nhắc yêu cầu chứ không phải lời nói tự phát.","Mỗi câu trả lời được chấm từ 0 đến 3 điểm .","0 điểm là đáp một từ như “Football.” 1 điểm là cụm từ như “Play football.” 2 điểm là mệnh đề còn lỗi như “I plays football at break.” 3 điểm là câu hoàn chỉnh đúng ngữ pháp như “I play football at break time.” Tổng điểm là 30 .","Để xây dựng thang chấm, trước tiên em dùng đơn vị AS-unit của Foster và cộng sự (2000) để tách biệt cụm từ và mệnh đề.","Tiếp theo, hai hoặc ba giáo viên Tiếng Anh sẽ góp ý về câu hỏi và mô tả mức điểm.","Sau đó em sẽ chạy thử bài kiểm tra với khoảng 10 học sinh lớp 6 ngoài hai lớp nghiên cứu.","Em chưa có kết quả pilot nên chưa khẳng định thang chấm đã được thẩm định xong."]},{"n":10,"title":"From recordings to cautious conclusions","start":536,"end":613,"anchors":["Blind to class only","ICC ≥ .75 target","ANCOVA, class effect remains"],"conn":"Still","lines":["All recordings get anonymous codes, and a colleague and I score them independently.","My colleague is blind to class only, because Form A and Form B have different questions.","I teach both classes, so I may recognize some voices.","To check agreement, I will compute a two-way random, absolute-agreement ICC, with a target of point seven five, following Koo and Li, twenty sixteen.","If it is lower, we will discuss the descriptors, practise on pilot recordings, and score again independently.","Rater agreement is only one part of checking this measure.","In JASP, I will run ANCOVA on the mean of the two raters’ totals, with class as the factor and the pre-test as the covariate.","I will check normality, equal variances, linearity and equal slopes, and use a robust alternative if needed.","I will report partial eta-squared as the effect size.","Still, ANCOVA cannot separate the class effect from the effect of the routine."],"vi":" Tất cả bản ghi âm đều được gắn mã ẩn danh, rồi một đồng nghiệp và em chấm độc lập. Đồng nghiệp chỉ mù thông tin lớp vì Đề A và Đề B có câu hỏi khác nhau. Em dạy cả hai lớp nên có thể nhận ra một số giọng học sinh. Để kiểm tra độ đồng thuận, em sẽ tính hệ số ICC mô hình two-way random, absolute-agreement với ngưỡng mục tiêu 0.75 theo Koo và Li (2016). Nếu thấp hơn, hai người sẽ thảo luận lại mô tả mức điểm, luyện chấm trên bản ghi pilot rồi chấm lại độc lập. Độ đồng thuận giữa hai người chấm chỉ là một phần của việc kiểm tra công cụ đo này. Trên phần mềm JASP, em sẽ chạy ANCOVA trên điểm trung bình tổng của hai người chấm, với lớp là yếu tố so sánh và điểm tiền kiểm là biến đồng biến. Em sẽ kiểm tra phân phối chuẩn, phương sai đồng nhất, tính tuyến tính và độ dốc hồi quy tương đồng, đồng thời dùng phương pháp thay thế bền vững nếu cần. Em sẽ báo cáo partial eta-squared làm độ lớn hiệu ứng. Dù vậy, ANCOVA vẫn không thể tách riêng hiệu ứng lớp học khỏi tác động của quy trình.","line_vis":["Tất cả bản ghi âm đều được gắn mã ẩn danh, rồi một đồng nghiệp và em chấm độc lập.","Đồng nghiệp chỉ mù thông tin lớp vì Đề A và Đề B có câu hỏi khác nhau.","Em dạy cả hai lớp nên có thể nhận ra một số giọng học sinh.","Để kiểm tra độ đồng thuận, em sẽ tính hệ số ICC mô hình two-way random, absolute-agreement với ngưỡng mục tiêu 0.75 theo Koo và Li (2016).","Nếu thấp hơn, hai người sẽ thảo luận lại mô tả mức điểm, luyện chấm trên bản ghi pilot rồi chấm lại độc lập.","Độ đồng thuận giữa hai người chấm chỉ là một phần của việc kiểm tra công cụ đo này.","Trên phần mềm JASP, em sẽ chạy ANCOVA trên điểm trung bình tổng của hai người chấm, với lớp là yếu tố so sánh và điểm tiền kiểm là biến đồng biến.","Em sẽ kiểm tra phân phối chuẩn, phương sai đồng nhất, tính tuyến tính và độ dốc hồi quy tương đồng, đồng thời dùng phương pháp thay thế bền vững nếu cần.","Em sẽ báo cáo partial eta-squared làm độ lớn hiệu ứng.","Dù vậy, ANCOVA vẫn không thể tách riêng hiệu ứng lớp học khỏi tác động của quy trình."]},{"n":11,"title":"Implementation","start":613,"end":657,"anchors":["19 weeks from 15 February","Pre-test week 3","685,000 VND, JASP free"],"conn":"Missed","lines":["The Gantt chart shows the nineteen-week plan starting February fifteenth, twenty twenty-seven, after Tet, subject to the school calendar.","Weeks one and two cover preparation and pilot; week three is the pre-test.","The ten-week intervention runs in weeks four to thirteen, post-test in week fourteen, double scoring in fifteen to sixteen, and analysis and writing in seventeen to nineteen.","Missed lessons will be made up to complete thirty sessions.","The unquoted self-funded budget is six hundred eighty-five thousand Vietnamese dong, using frame cards, a phone, and free JASP."],"vi":" Biểu đồ Gantt cho thấy kế hoạch 19 tuần bắt đầu từ ngày 15/02/2027 sau Tết, tùy thuộc lịch nhà trường. Tuần 1 và 2 dành cho chuẩn bị và chạy thử pilot; tuần 3 là tiền kiểm. Giai đoạn can thiệp 10 tuần diễn ra từ tuần 4 đến 13, hậu kiểm ở tuần 14, chấm đôi ở tuần 15–16, phân tích và viết báo cáo ở tuần 17–19. Các tiết bị nghỉ sẽ được dạy bù để đủ 30 buổi . Ngân sách dự kiến tự túc chưa kèm báo giá là 685.000 đồng , gồm thẻ khung câu, điện thoại ghi âm và phần mềm JASP miễn phí.","line_vis":["Biểu đồ Gantt cho thấy kế hoạch 19 tuần bắt đầu từ ngày 15/02/2027 sau Tết, tùy thuộc lịch nhà trường.","Tuần 1 và 2 dành cho chuẩn bị và chạy thử pilot; tuần 3 là tiền kiểm.","Giai đoạn can thiệp 10 tuần diễn ra từ tuần 4 đến 13, hậu kiểm ở tuần 14, chấm đôi ở tuần 15–16, phân tích và viết báo cáo ở tuần 17–19.","Các tiết bị nghỉ sẽ được dạy bù để đủ 30 buổi .","Ngân sách dự kiến tự túc chưa kèm báo giá là 685.000 đồng , gồm thẻ khung câu, điện thoại ghi âm và phần mềm JASP miễn phí."]},{"n":12,"title":"Expected results and practical value","start":657,"end":700,"anchors":["Moderate gain expected","No numbers, no claims","Report honestly either way"],"conn":"If","lines":["I expect the experimental class to show a moderate gain in complete-sentence answers, with smaller improvement in accuracy.","Having no results yet, I cannot give numerical effects or claim success.","Positive results may suggest a short routine is useful in similar classrooms.","The routine needs no special equipment, though a phone records tests.","Planned outputs are a research report and reusable laminated frame cards for colleagues.","If no clear difference appears, I will report it honestly to help teachers reconsider the routine, support, or test sensitivity."],"vi":" Em kỳ vọng lớp thực nghiệm sẽ tăng vừa phải ở số câu trả lời hoàn chỉnh, còn độ chính xác cải thiện ít hơn. Vì chưa có dữ liệu, em không thể đưa ra con số hiệu ứng hay khẳng định thành công. Kết quả tích cực có thể gợi ý rằng một quy trình ngắn hữu ích cho các lớp học tương tự. Quy trình không cần thiết bị đặc biệt, dù việc kiểm tra cần điện thoại để ghi âm. Sản phẩm dự kiến gồm báo cáo nghiên cứu và bộ thẻ khung câu ép nhựa dùng lại được cho đồng nghiệp. Nếu không thấy khác biệt rõ, em sẽ báo cáo trung thực để giúp giáo viên xem xét lại quy trình, mức hỗ trợ hoặc độ nhạy của bài kiểm tra.","line_vis":["Em kỳ vọng lớp thực nghiệm sẽ tăng vừa phải ở số câu trả lời hoàn chỉnh, còn độ chính xác cải thiện ít hơn.","Vì chưa có dữ liệu, em không thể đưa ra con số hiệu ứng hay khẳng định thành công.","Kết quả tích cực có thể gợi ý rằng một quy trình ngắn hữu ích cho các lớp học tương tự.","Quy trình không cần thiết bị đặc biệt, dù việc kiểm tra cần điện thoại để ghi âm.","Sản phẩm dự kiến gồm báo cáo nghiên cứu và bộ thẻ khung câu ép nhựa dùng lại được cho đồng nghiệp.","Nếu không thấy khác biệt rõ, em sẽ báo cáo trung thực để giúp giáo viên xem xét lại quy trình, mức hỗ trợ hoặc độ nhạy của bài kiểm tra."]},{"n":13,"title":"Limits, safeguards and ethics","start":700,"end":746,"anchors":["One class per condition","Consent and assent","Data deleted after one year"],"conn":"Ethical","lines":["The main limitation is having one class per condition; differences may reflect the class, intervention, or both.","ANCOVA cannot remove this, so causal claims stay limited, and one school limits generalization.","The pilot, parallel forms, second rater, and teaching log reduce other risks, not the class confound.","Ethical safeguards include principal permission, parent consent, and student assent for pilot and main study.","Participation is voluntary; scores never affect grades.","Data stays on a password-protected laptop, never online, and is deleted one year after submission.","The comparison class receives the routine afterward."],"vi":" Hạn chế chính là mỗi điều kiện chỉ có một lớp; khác biệt có thể phản ánh đặc điểm lớp, tác động can thiệp hoặc cả hai. ANCOVA không loại bỏ được điều này nên suy luận nhân quả phải giữ mức thận trọng, và phạm vi một trường cũng giới hạn khả năng khái quát. Pilot, hai đề tương đương, người chấm thứ hai và nhật ký giảng dạy giúp giảm các nguy cơ khác, nhưng không giải quyết được nhiễu do lớp. Các biện pháp đạo đức gồm xin phép hiệu trưởng, đồng thuận của phụ huynh và đồng ý tự nguyện của học sinh cho cả pilot và nghiên cứu chính. Việc tham gia hoàn toàn tự nguyện; điểm số không bao giờ ảnh hưởng điểm trên lớp. Dữ liệu lưu trên máy tính có mật khẩu, không đưa lên mạng và sẽ xóa sau một năm kể từ khi nộp bài. Lớp đối chứng sẽ được học quy trình này sau khi kết thúc nghiên cứu.","line_vis":["Hạn chế chính là mỗi điều kiện chỉ có một lớp; khác biệt có thể phản ánh đặc điểm lớp, tác động can thiệp hoặc cả hai.","ANCOVA không loại bỏ được điều này nên suy luận nhân quả phải giữ mức thận trọng, và phạm vi một trường cũng giới hạn khả năng khái quát.","Pilot, hai đề tương đương, người chấm thứ hai và nhật ký giảng dạy giúp giảm các nguy cơ khác, nhưng không giải quyết được nhiễu do lớp.","Các biện pháp đạo đức gồm xin phép hiệu trưởng, đồng thuận của phụ huynh và đồng ý tự nguyện của học sinh cho cả pilot và nghiên cứu chính.","Việc tham gia hoàn toàn tự nguyện; điểm số không bao giờ ảnh hưởng điểm trên lớp.","Dữ liệu lưu trên máy tính có mật khẩu, không đưa lên mạng và sẽ xóa sau một năm kể từ khi nộp bài.","Lớp đối chứng sẽ được học quy trình này sau khi kết thúc nghiên cứu."]},{"n":14,"title":"A small routine, a focused question","start":746,"end":776,"anchors":["One word → sentences","Main limit: class effect","Welcome questions"],"conn":"Thank","lines":["In my classroom, learners often understand a question but reply with one word.","I will test a ten-minute sentence-frame routine using two intact Grade Six classes, parallel oral tests, and a clear rubric.","Its main limit is overlapping class and intervention effects, requiring careful interpretation.","Thank you for listening.","I welcome questions on the design, rubric, or practical plan."],"vi":" Trong lớp học của em, học sinh thường hiểu câu hỏi nhưng chỉ đáp một từ. Em sẽ thử nghiệm quy trình khung câu 10 phút với hai lớp 6 nguyên vẹn, bài kiểm tra nói tương đương và thang chấm rõ ràng. Hạn chế chính của nghiên cứu là sự chồng lấn giữa hiệu ứng lớp học và tác động can thiệp, đòi hỏi diễn giải thận trọng. Cảm ơn thầy và mọi người đã lắng nghe. Em rất mong nhận được câu hỏi về thiết kế, thang chấm hoặc kế hoạch triển khai.","line_vis":["Trong lớp học của em, học sinh thường hiểu câu hỏi nhưng chỉ đáp một từ.","Em sẽ thử nghiệm quy trình khung câu 10 phút với hai lớp 6 nguyên vẹn, bài kiểm tra nói tương đương và thang chấm rõ ràng.","Hạn chế chính của nghiên cứu là sự chồng lấn giữa hiệu ứng lớp học và tác động can thiệp, đòi hỏi diễn giải thận trọng.","Cảm ơn thầy và mọi người đã lắng nghe.","Em rất mong nhận được câu hỏi về thiết kế, thang chấm hoặc kế hoạch triển khai."]}],"pronounce":[{"term":"ANCOVA","say":"an-KOH-vuh","ipa":"/æŋˈkəʊvə/","note":"Đọc cả từ, không đánh vần."},{"term":"ICC","say":"I – C – C","ipa":"","note":"Đánh vần từng chữ, chậm."},{"term":"AS-unit","say":"A – S unit","ipa":"/eɪ es ˈjuːnɪt/","note":"Hai chữ cái rồi “unit”."},{"term":"quasi-experimental","say":"KWAY-zai ik-sper-i-MEN-tl","ipa":"/ˌkweɪzaɪ ɪkˌsperɪˈmentl/","note":"Nhấn âm MEN."},{"term":"covariate","say":"koh-VAIR-ee-ut","ipa":"/kəʊˈveəriət/","note":"Biến đồng biến (điểm pre-test)."},{"term":"scaffolding","say":"SKAF-ul-ding","ipa":"/ˈskæfəldɪŋ/","note":"Giàn giáo hỗ trợ rồi rút dần."},{"term":"reliability","say":"ri-lai-uh-BIL-uh-tee","ipa":"/rɪˌlaɪəˈbɪləti/","note":"Nhấn âm BIL."},{"term":"hypothesis","say":"hai-POTH-uh-sis","ipa":"/haɪˈpɒθəsɪs/","note":"Nhấn âm POTH."},{"term":"implementation","say":"im-pli-men-TAY-shun","ipa":"/ˌɪmplɪmenˈteɪʃn/","note":"Nhấn âm TAY."},{"term":"Foster","say":"FOS-tuh","ipa":"/ˈfɒstər/","note":"Foster et al. (2000) — AS-unit."},{"term":"Koo and Li","say":"Koo and Lee","ipa":"/kuː ænd liː/","note":"Koo & Li (2016) — ICC ≥ .75."},{"term":"Rahayu","say":"rah-HAH-yoo","ipa":"/rɑːˈhɑːjuː/","note":"Lớp 8 Indonesia, p = .002."},{"term":"Pankeaw","say":"pan-KEO","ipa":"/pænˈkeʊ/","note":"Pankeaw & Roungda (2026), Thái Lan."},{"term":"AlSaqqaf","say":"al-SAK-af","ipa":"/ælˈsækæf/","note":"Nguyen & AlSaqqaf (2023), SV VN."},{"term":"DeKeyser","say":"duh-KAI-zer","ipa":"/dəˈkaɪzər/","note":"Skill Acquisition Theory."},{"term":"Swain","say":"SWAYN","ipa":"/sweɪn/","note":"Output Hypothesis."},{"term":"JASP","say":"jasp","ipa":"/dʒæsp/","note":"Đọc liền 1 âm tiết, phần mềm miễn phí."}],"pacing":["Nói chậm hơn bình thường một chút. Hết mỗi câu, thở ra và nhìn thầy một nhịp.","Con số và tên tác giả: đọc chậm, dừng nửa giây sau mỗi con số.","Run tay thì đặt tay lên bàn, nhìn cụm neo thay vì đọc nguyên câu.","Quên chữ: nói lại cụm neo trên slide, rồi đi tiếp. Không cần xin lỗi."],"clarify":[{"en":"Sorry, could you say that again, please?","vi":"Xin lỗi thầy, thầy có thể nói lại câu đó được không ạ?"},{"en":"Do you mean the design, the scoring, or the analysis?","vi":"Ý thầy là phần thiết kế, phần chấm điểm hay phần phân tích ạ?"},{"en":"Let me check I understand: are you asking about the class effect?","vi":"Em xin xác nhận lại: thầy đang hỏi về hiệu ứng lớp học phải không ạ? (thay cụm cuối cho đúng ý)"}],"topics":[{"id":"design","name":"Design","vi":"Thiết kế","color":"#C9B6EA"},{"id":"routine","name":"Routine","vi":"Quy trình","color":"#A9D8B8"},{"id":"tasks","name":"Tasks","vi":"Bài đo","color":"#F5D77E"},{"id":"scoring","name":"Scoring","vi":"Chấm điểm","color":"#EFB8A4"},{"id":"analysis","name":"Analysis","vi":"Phân tích","color":"#9CC7F0"},{"id":"limits","name":"Limits","vi":"Hạn chế","color":"#F0A5B8"},{"id":"plan","name":"Plan","vi":"Kế hoạch","color":"#B8D9D3"}],"cards":[{"id":"d1","topic":"design","short":"Quasi design","q":"Why did you choose a quasi-experimental design?","l1":"I chose it because two intact classes are realistic in a public school timetable.","l2":"intact classes · comparison class · pre-test/post-test","l3":"2 classes · N ≈ 90 · same 10 minutes · lots drawn","kw":["quasi","quasi-experimental","experimental design","intact","true experiment","ban thuc nghiem","thiet ke","design","pre-test","post-test"],"aliases":["why not a true experiment","pragmatic design","non-random groups","intact groups","thiet ke ban thuc nghiem","khong chon mau ngau nhien","why this design","chosen design"]},{"id":"d2","topic":"design","short":"No randomizing","q":"Why not randomize individual students?","l1":"Fixed homeroom timetables make regrouping individual students impossible.","l2":"homeroom timetable · assigned by lot · not individual randomization","l3":"2 intact classes · about 45 students each · age 11","kw":["randomize","randomise","random","individual","ngau nhien","boc tham","lots","homeroom","assignment"],"aliases":["coin toss","coin flip","shuffle the kids","assign each child separately","which class gets","allocated","random assignment","xep ngau nhien","hai lop do","those two classes","follow the draw","keep the classes intact","arbitrary"]},{"id":"d3","topic":"design","short":"Fair to comparison","q":"Is the comparison class disadvantaged?","l1":"No, they use the same 10 minutes, and they receive the routine afterward.","l2":"textbook warm-up · same topics · delayed treatment","l3":"10 minutes · frame cards given after the post-test","kw":["comparison class","control group","disadvantage","disadvantaged","delayed treatment","fair","unfair","doi chung","thiet thoi","benefit","miss out"],"aliases":["other class get","textbook group","still get the cards","what do they get","withholding treatment","lop doi chung co thiet","nhom kia duoc gi","fairness to the control"]},{"id":"d4","topic":"design","short":"Teacher bias","q":"You teach both classes. How do you avoid bias?","l1":"That is a real risk, so I put safeguards in place.","l2":"anonymized codes · blind second rater · daily checklist","l3":"same teacher, topics, time · I may recognize voices","kw":["bias","biased","both classes","teach both","thien vi","day ca hai","same teacher","objective","objectivity","recognize","recognise","your own students"],"aliases":["researcher bias","dual role","both teacher and researcher","expectancy effect","cham diem cho hoc sinh cua chinh em","hoc sinh cua minh","recognize a pupil voice","nguoi ngoai tin","giao vien kiem nha nghien cuu"]},{"id":"x3","topic":"design","short":"Vì sao lớp 6","q":"Why Grade 6 instead of Grade 7 or 8?","l1":"Grade 6 are my own beginner learners who often answer familiar questions with one word.","l2":"classroom problem · Global Success 6 · age about 11","l3":"Macalister & Thao (Grade 5) · Rahayu (Grade 8) · narrow Grade 6 gap","kw":["grade 6","grade six","grade 7","grade 8","grade seven","grade eight","lop 6","lop 7","lop 8","why grade"],"aliases":["why grade six","cleaner speaking data","why not grade 7","why not grade 8","vi sao chon lop 6","tai sao lop 6","khong chon lop 7","older students"]},{"id":"r1","topic":"routine","short":"10 weeks, 30 sessions","q":"Why 10 weeks, 30 sessions?","l1":"Three lessons a week give exactly thirty ten-minute sessions.","l2":"fading scaffolding · weeks 1–4 full · 5–7 partial · 8–10 none","l3":"3 lessons × 10 weeks = 30 · earlier studies: 3–8 sessions to 12–16 weeks","kw":["10 weeks","ten weeks","30 sessions","thirty","duration","how long","why 10","10 tuan","bao lau","thoi luong","sessions","long enough","short"],"aliases":["dosage","enough to change","muoi phut","ba muoi buoi","thirty sessions","how much practice","length of intervention","take the cards away","du de thay doi","vi sao 30 buoi","why ten minutes"]},{"id":"r2","topic":"routine","short":"Why frames help","q":"Why might sentence frames help? Which theories?","l1":"Three theories guide it, and I say so with caution because success is uncertain.","l2":"scaffolding · Output Hypothesis · Skill Acquisition Theory","l3":"Swain (1985) · model → practise → answer → no frames","kw":["theory","theories","scaffolding","swain","output hypothesis","skill acquisition","why might","ly thuyet","gian giao","framework","theoretical","why would the routine"],"aliases":["teaching theory","scripted starters","independent talk","theoretical basis","notice the grammar","longer answer make a learner","khung cau co tac dung","co so ly thuyet","why would starters help","what justifies this routine"]},{"id":"r3","topic":"routine","short":"Inside 10 minutes","q":"What exactly happens in the 10 minutes?","l1":"It is a short routine at the start of every English lesson.","l2":"model · pair practice · individual answers","l3":"min 1–2 model · min 3–6 pairs · min 7–9 individual + 1 min feedback","kw":["routine","10 minutes","ten minutes","sentence frame","sentence-frame","frame cards","what exactly happens","what happens in the","pair","quy trinh","khung cau","10 phut","activity","procedure"],"aliases":["first minute of a lesson","walk me through","typical lesson","four phases","talking in pairs","where the feedback fits","mot buoi dien ra","10 phut dau gio","what a child hears and does","how much of that time","spend talking"]},{"id":"x4","topic":"routine","short":"Học vẹt hay nói thật","q":"Isn't this just memorizing scripts instead of real speaking?","l1":"Frames give temporary support, and I fade them out on purpose before the test.","l2":"full → partial → no frames · prompted answers · not spontaneous speech","l3":"Weeks 1–4 full · 5–7 partial · 8–10 none · oral tests have no frames","kw":["memorize","memorise","memorization","memorized","memorised","rote","drill","drilling","hoc vet","hoc thuoc","script","scripts","parrot"],"aliases":["nhac lai cau mau","biet noi that","drilling memorised scripts","memorized scripts","just repeating","take the cards away","without visible frames","khong phai hoc vet","real communication"]},{"id":"t1","topic":"tasks","short":"Sentences, not fluency","q":"Why measure complete sentences, not fluency?","l1":"Because the measure must match the classroom problem and the treatment.","l2":"alignment · subject–verb clause · beginners","l3":"0–3 rubric · “Football” → a complete clause","kw":["fluency","fluent","complete sentence","complete-sentence","why only","tron cau","troi chay","outcome","overall speaking","accuracy"],"aliases":["outcome sounds narrow","too narrow","hardly proof they can speak","speaks faster","count full answers","construct match","validity of your outcome","do cai nay co hep","vi sao do cau hoan chinh","full answers instead"]},{"id":"t2","topic":"tasks","short":"Vietnamese instruction","q":"Why give the instruction in Vietnamese?","l1":"So students clearly understand the task.","l2":"prompted ability · complete sentence · same for both classes","l3":"Em hãy trả lời bằng một câu hoàn chỉnh · not spontaneous speech","kw":["vietnamese instruction","in vietnamese","instruction","instructions","tieng viet","huong dan","prompted","spontaneous","language of instruction","l1"],"aliases":["sounds like a hint","make it easier","dung tieng viet khi giao de","giup hoc sinh lam bai de","told to use a whole sentence","hasnt been told","using l1","giao de bang tieng viet","prompted vs spontaneous","co ho tro qua khong"]},{"id":"t3","topic":"tasks","short":"Test items","q":"How were the test questions built?","l1":"Ten oral questions matched to Global Success 6 units.","l2":"Form A and Form B · parallel forms · pilot","l3":"10 items · 0–30 total · pilot ≈ 10 students · Q10 → Unit 12 Robots","kw":["test items","oral test","form a","form b","parallel","ten questions","10 questions","ten prompts","global success","unit 12","robots","bai kiem tra","de kiem tra","test questions","pilot","instrument"],"aliases":["tuong duong do kho","bo de kiem tra","hai bo de","ba bo de","choose the ten prompts","equivalent versions","where did the questions come from","item development","de duoc xay dung","comparable difficulty"]},{"id":"x6","topic":"tasks","short":"Quy đổi CEFR / điểm sách","q":"How do 0–3 scores relate to CEFR or textbook grades?","l1":"They do not map to CEFR; I built a focused rubric matched to Global Success 6.","l2":"0–3 AS-unit rubric · 10 items · never affects school grades","l3":"0–30 total · Foster et al. (2000) · no CEFR claim in this proposal","kw":["cefr","khung nang luc","a1","a2","b1","textbook mark","textbook score","school grade","quy doi","diem sach"],"aliases":["diem sach giao khoa","tuong duong trinh do","khop diem sach","map to cefr","international standard","compare to grades","diem 0-3 cua em tuong duong"]},{"id":"s1","topic":"scoring","short":"Complete sentence?","q":"What do you mean by a complete-sentence answer?","l1":"A spoken reply with a subject–verb clause.","l2":"AS-unit · clause · 0–3 rubric","l3":"Foster et al. (2000) · 1 = “Play football” · 2 = “I plays football at break”","kw":["complete-sentence answer","complete sentence answers","mean by","define","definition","subject-verb","clause","dinh nghia","cau hoan chinh","what do you mean","what counts"],"aliases":["earn two points","get two points","score of 2","score of 1","good answer","the nao la cau day du","tieu chi cham","two points on one","counts as a sentence","unit of analysis"]},{"id":"s2","topic":"scoring","short":"Own rubric, AS-unit","q":"Why build your own rubric? Why the AS-unit?","l1":"Existing rubrics do not directly measure complete-sentence answers.","l2":"self-developed · AS-unit · pilot","l3":"Foster et al. (2000), p. 365 · scores 0–2 completeness · 3 accuracy","kw":["rubric","as-unit","as unit","own rubric","0-3","0 to 3","thang cham","foster","validity","valid","existing rubric","analysis of speech","scale","descriptor","descriptors"],"aliases":["tu lam thang cham","thang cua nguoi khac","thang co san","why your own scale","self-made rubric","existing instruments","build your rubric around","foster 2000","ielts rubric","cambridge rubric"]},{"id":"s3","topic":"scoring","short":"Blind raters, ICC","q":"How blind are the raters? What if ICC is low?","l1":"My colleague is blind to class only, and I will say so honestly.","l2":"anonymous codes · two raters · ICC ≥ .75","l3":"Koo & Li (2016) · below .75: discuss, practise, rescore independently","kw":["blind","blinded","rater","raters","icc","inter-rater","reliability","agreement","koo","cham mu","nguoi cham","do tin cay","second rater","scoring","cham diem","reliable"],"aliases":["below point seven five","below .75","two scorers agree","may rui","calling the scoring blind","colleague know which class","colleague tell which test","raters disagree","hai nguoi cham","thien vi hay may rui","rater reliability","blind seems generous"]},{"id":"a1","topic":"analysis","short":"ANCOVA vs t-test","q":"Why ANCOVA instead of an independent t-test?","l1":"Intact classes may start at different levels, so I adjust for the pre-test.","l2":"ANCOVA · covariate · partial eta-squared","l3":"JASP · 4 assumptions · class = factor, pre-test = covariate","kw":["ancova","t-test","t test","covariate","covariance","statistic","statistics","statistical","jasp","assumption","assumptions","eta","levene","phan tich","bien dong bien","kiem dinh","analysis","effect size"],"aliases":["never start equal","already stronger","starting scores","baseline differences","unequal starting points","comparing the two post-test means","adjusting for the pre-test","diem dau vao khac nhau","hieu chinh theo bai kiem tra dau","initial gap","first oral test or the second","adjust for starting"]},{"id":"a2","topic":"analysis","short":"Class effect","q":"How do you control the class effect?","l1":"Honestly, I cannot eliminate the class effect.","l2":"confounded · one class per condition · limited causal claims","l3":"ANCOVA cannot remove it · lots · same teacher, 10 min, topics · fidelity log","kw":["class effect","confound","confounded","confounding","hieu ung lop","nhieu","control the","one class","cluster","causal","cause","nhan qua"],"aliases":["livelier group","livelier class","stronger class in experimental","group-level differences","cannot isolate","cannot fix","khong sua duoc","khac biet von co","class-level noise","simply be a livelier"]},{"id":"a3","topic":"analysis","short":"No significance","q":"What if there is no significant difference?","l1":"I would report it transparently.","l2":"p > .05 is not equivalence · item-level shifts · teaching log","l3":"0–30 scale · test sensitivity · longer practice","kw":["no significant","not significant","non-significant","nonsignificant","p value","p-value","p > .05","p>.05","significant","khong co y nghia","y nghia thong ke","null","no difference","no effect"],"aliases":["numbers show nothing","project wasted","finish close together","nothing changes","no improvement","null result","ket qua am tinh","khong co khac biet","absence of effect","read that result"]},{"id":"l1","topic":"limits","short":"Main limitations","q":"What are the main limitations?","l1":"There are three main limitations.","l2":"one class per condition · one school · I may recognize voices","l3":"ANCOVA cannot solve the class confound · N ≈ 90 · Lam Dong","kw":["limitation","limitations","limit","weakness","weaknesses","han che","weak point","drawback","shortcoming","sample size","small sample","too small","only one school","only 90"],"aliases":["diem yeu lon nhat","could undermine","threats to validity","summarise the limitations","summarize the limitations","single-school setting","flag the single-school","diem yeu cua de tai"]},{"id":"l2","topic":"limits","short":"Generalizable?","q":"How generalizable are your findings?","l1":"Statistical generalization is limited, and I will not overclaim.","l2":"two classes · one school · rich description","l3":"N ≈ 90 · Lam Dong · teachers in similar classes judge for themselves","kw":["generalize","generalise","generalizable","generalization","generalisation","khai quat","population","other schools","all vietnamese","representative","apply to","sample","larger sample","more classes","more schools"],"aliases":["beyond lam dong","thin basis","which other teachers","use your findings","external validity","beyond your school","transferability","ap dung cho noi khac","learn something from two classes"]},{"id":"l3","topic":"limits","short":"Ethics, age 11","q":"How do you handle ethics with 11-year-old students?","l1":"Participants are protected at every step.","l2":"principal permission · parent consent · student assent","l3":"10 pilot students included · scores never affect grades · data deleted one year after submission","kw":["ethic","ethics","ethical","consent","assent","permission","privacy","dao duc","phu huynh","parents","children","11-year","voluntary","confidential","withdraw"],"aliases":["11 tuoi","eleven years old","ap luc khi bi ghi am","child says no","parent signs","who gets to say yes","before a child voice is recorded","protecting minors","wellbeing","safeguarding","bao ve hoc sinh","dong y chua","feel pressured","stress"]},{"id":"x5","topic":"limits","short":"Định lượng / phỏng vấn","q":"Why no interviews? What is your theoretical contribution?","l1":"I ask one quantitative question, and my contribution stays narrow and practical.","l2":"one focused outcome · comparison class · double scoring","l3":"No results yet · no broad theory claim · qualitative interviews are outside this study","kw":["interview","interviews","qualitative","mixed method","mixed methods","mixed-methods","phong van","dinh tinh","contribution","dong gop"],"aliases":["add to theory","theoretical contribution","dong gop ly thuyet","how they feel","how it felt","why not interview","khong dung phong van","why quantitative","just interview the students"]},{"id":"x1","topic":"plan","short":"Tết & buổi học bị mất","q":"What if Tet or school events cause missed lessons?","l1":"The 19-week plan starts after Tet on 15 February 2027, and missed lessons will be made up.","l2":"after Tet · subject to school calendar · teaching log","l3":"Weeks 4–13 intervention · 30 sessions target · pre-test in week 3","kw":["tet","holiday","holidays","missed lesson","missed lessons","make up","make-up","rainy","schedule","timeline","gantt","19 weeks","nineteen weeks","buoi hoc","nghi tet","day bu","lich truong"],"aliases":["cut lessons","mat may buoi","tuan le hay kiem tra","19 tuan con dung","postpone","cancellations","school events","after tet","february 15","february fifteenth"]},{"id":"x2","topic":"plan","short":"Ngân sách 685.000 VND","q":"What does the 685,000 VND budget cover?","l1":"It is a small, unquoted self-funded budget for basic classroom materials.","l2":"frame cards · a phone for recording · free JASP","l3":"685,000 VND total · no special equipment · no external funding","kw":["budget","cost","money","vnd","dong","685","685000","685,000","ngan sach","chi phi","kinh phi","pay for","equipment","self-funded"],"aliases":["six hundred eighty-five","six hundred eighty five","what does that pay for","recording equipment fails","funding","thiet bi","mua gi","tu chi tra"]}],"limits":{"total":900,"warn":720,"red":840}}</script>
+<script type="application/json" id="st-data">{"slides":[{"n":1,"title":"From one word to a full sentence","start":0,"end":42,"anchors":["Good morning, teacher","One word → full sentence","Planned: no results yet"],"conn":"Today","lines":["Good morning, teacher and everyone.","I am Bui Nguyen Thao Hong, a lower-secondary English teacher and postgraduate student.","Today, I present my research proposal on a sentence-frame speaking routine for Grade Six students.","My main question is whether a short routine helps students move from one-word replies to complete spoken sentences.","The study is planned, and I have no research results yet.","I will cover the classroom problem, literature, research question, method, implementation plan, expected results, and limitations.","I welcome your questions afterward."],"vi":" Chào buổi sáng thầy và cả lớp. Em là Bùi Nguyễn Thảo Hồng, giáo viên Tiếng Anh THCS và học viên cao học. Hôm nay em trình bày đề cương nghiên cứu về quy trình luyện nói dùng khung câu cho học sinh lớp 6. Câu hỏi chính của em là liệu một quy trình ngắn có giúp học sinh chuyển từ lối đáp một từ sang nói câu hoàn chỉnh hay không. Nghiên cứu này mới ở bước lập kế hoạch nên em chưa có kết quả thực nghiệm. Em sẽ lần lượt trình bày vấn đề lớp học, tổng quan tài liệu, câu hỏi nghiên cứu, phương pháp, kế hoạch triển khai, kết quả dự kiến và các hạn chế. Rất mong nhận được câu hỏi của thầy và mọi người sau phần trình bày.","line_vis":["Chào buổi sáng thầy và cả lớp.","Em là Bùi Nguyễn Thảo Hồng, giáo viên Tiếng Anh THCS và học viên cao học.","Hôm nay em trình bày đề cương nghiên cứu về quy trình luyện nói dùng khung câu cho học sinh lớp 6.","Câu hỏi chính của em là liệu một quy trình ngắn có giúp học sinh chuyển từ lối đáp một từ sang nói câu hoàn chỉnh hay không.","Nghiên cứu này mới ở bước lập kế hoạch nên em chưa có kết quả thực nghiệm.","Em sẽ lần lượt trình bày vấn đề lớp học, tổng quan tài liệu, câu hỏi nghiên cứu, phương pháp, kế hoạch triển khai, kết quả dự kiến và các hạn chế.","Rất mong nhận được câu hỏi của thầy và mọi người sau phần trình bày."]},{"n":2,"title":"The classroom problem","start":42,"end":82,"anchors":["“Football.” not a sentence","Large classes, anxiety","Small, practical change"],"conn":"Therefore","lines":["Imagine asking a student, “What do you do at break time?” They answer, “Football.” The meaning is clear, but it is not a complete sentence.","Think about what support this student needs.","In my classroom, many learners understand familiar oral questions but reply with one word or a short phrase.","Large classes limit speaking turns, and speaking anxiety reduces participation.","Therefore, I focus on a small, practical change inside normal lessons: giving learners repeated, supported turns to produce full answers."],"vi":" Hãy hình dung khi ta hỏi một học sinh: “What do you do at break time?” và em ấy đáp: “Football.” Ý nghĩa thì rõ, nhưng đó chưa phải một câu hoàn chỉnh. Hãy nghĩ xem học sinh này cần được hỗ trợ điều gì. Trong lớp em dạy, nhiều em hiểu được câu hỏi quen thuộc nhưng chỉ đáp bằng một từ hoặc một cụm ngắn. Sĩ số lớp đông làm giảm lượt nói, còn tâm lý lo âu khi nói khiến các em ngại tham gia. Vì vậy, em tập trung vào một thay đổi nhỏ, thiết thực ngay trong giờ học bình thường: tạo cho học sinh các lượt nói lặp lại và có điểm tựa để tạo câu trả lời đầy đủ.","line_vis":["Hãy hình dung khi ta hỏi một học sinh: “What do you do at break time?” và em ấy đáp: “Football.” Ý nghĩa thì rõ, nhưng đó chưa phải một câu hoàn chỉnh.","Hãy nghĩ xem học sinh này cần được hỗ trợ điều gì.","Trong lớp em dạy, nhiều em hiểu được câu hỏi quen thuộc nhưng chỉ đáp bằng một từ hoặc một cụm ngắn.","Sĩ số lớp đông làm giảm lượt nói, còn tâm lý lo âu khi nói khiến các em ngại tham gia.","Vì vậy, em tập trung vào một thay đổi nhỏ, thiết thực ngay trong giờ học bình thường: tạo cho học sinh các lượt nói lặp lại và có điểm tựa để tạo câu trả lời đầy đủ."]},{"n":3,"title":"Purpose, question and hypothesis","start":82,"end":134,"anchors":["Ten-minute frame routine","One quantitative question","Expectations, not findings"],"conn":"Because","lines":["My purpose is to test whether a ten-minute sentence-frame routine helps Grade Six students answer in complete sentences.","My research question asks what effect this routine has when it is used at the start of every English lesson for ten weeks.","I use one quantitative question because the study has one focused outcome: complete-sentence answers.","I hypothesize that the experimental class will score higher than the comparison class on the post-test after controlling for pre-test scores.","I expect a moderate gain in complete sentences, though accuracy may improve less, because longer answers are not always accurate at first.","These are expectations, not findings."],"vi":" Mục đích của em là kiểm chứng xem quy trình khung câu 10 phút có giúp học sinh lớp 6 trả lời bằng câu hoàn chỉnh hay không. Câu hỏi nghiên cứu đặt ra là quy trình này có tác động gì khi được áp dụng ở đầu mỗi tiết Tiếng Anh trong 10 tuần . Em dùng một câu hỏi định lượng vì nghiên cứu tập trung vào một kết quả đầu ra rõ ràng: câu trả lời hoàn chỉnh. Em đặt giả thuyết rằng lớp thực nghiệm sẽ đạt điểm cao hơn lớp đối chứng ở bài hậu kiểm sau khi kiểm soát điểm tiền kiểm. Em kỳ vọng mức tăng vừa phải ở số câu hoàn chỉnh, dù độ chính xác có thể tăng ít hơn vì câu dài hơn ban đầu thường chưa chuẩn ngay. Đây là những kỳ vọng dự kiến chứ chưa phải kết quả nghiên cứu.","line_vis":["Mục đích của em là kiểm chứng xem quy trình khung câu 10 phút có giúp học sinh lớp 6 trả lời bằng câu hoàn chỉnh hay không.","Câu hỏi nghiên cứu đặt ra là quy trình này có tác động gì khi được áp dụng ở đầu mỗi tiết Tiếng Anh trong 10 tuần .","Em dùng một câu hỏi định lượng vì nghiên cứu tập trung vào một kết quả đầu ra rõ ràng: câu trả lời hoàn chỉnh.","Em đặt giả thuyết rằng lớp thực nghiệm sẽ đạt điểm cao hơn lớp đối chứng ở bài hậu kiểm sau khi kiểm soát điểm tiền kiểm.","Em kỳ vọng mức tăng vừa phải ở số câu hoàn chỉnh, dù độ chính xác có thể tăng ít hơn vì câu dài hơn ban đầu thường chưa chuẩn ngay.","Đây là những kỳ vọng dự kiến chứ chưa phải kết quả nghiên cứu."]},{"n":4,"title":"Why might the routine help?","start":134,"end":197,"anchors":["Scaffolding, then fade","Swain: Output Hypothesis","Skill Acquisition: automatic"],"conn":"Together","lines":["Three theories guide this routine.","First, scaffolding gives temporary support that decreases as learners become independent.","Here, I model a frame, guide practice, and gradually remove it.","Second, Swain’s Output Hypothesis suggests producing language may push learners to move from meaning to grammar, since full answers require more choices than one word.","Third, Skill Acquisition Theory suggests repeated practice makes production faster and more automatic.","Together, they explain the sequence: model, practise, answer, and work without frames.","These theories support testing the routine, although success is uncertain.","In the routine, support changes.","Learners first see a complete model, then receive less help, and finally answer without a frame.","This sequence also connects the classroom activity with the test, where frames are absent."],"vi":" Ba lý thuyết dẫn dắt quy trình này. Thứ nhất, scaffolding (hỗ trợ từng bước) cung cấp điểm tựa tạm thời rồi giảm dần khi học sinh tự làm được. Ở đây, em làm mẫu khung câu, hướng dẫn luyện tập rồi rút dần khung. Thứ hai, Giả thuyết Đầu ra của Swain cho rằng việc tạo ngôn ngữ có thể thúc người học chuyển từ chú ý nghĩa sang chú ý ngữ pháp, vì trả lời đủ câu đòi hỏi nhiều lựa chọn ngôn ngữ hơn một từ. Thứ ba, Lý thuyết Hình thành Kỹ năng cho rằng luyện tập lặp lại giúp việc nói nhanh và tự động hơn. Kết hợp lại, ba lý thuyết giải thích trình tự: làm mẫu, luyện tập, trả lời và tự nói không cần khung. Các lý thuyết này ủng hộ việc thử nghiệm quy trình, dù kết quả thành công vẫn chưa chắc chắn. Trong quy trình, mức hỗ trợ thay đổi theo thời gian. Ban đầu học sinh thấy khung mẫu đầy đủ, sau đó nhận ít gợi ý hơn và cuối cùng tự trả lời không có khung. Trình tự này cũng nối hoạt động trên lớp với bài kiểm tra, nơi không có khung câu.","line_vis":["Ba lý thuyết dẫn dắt quy trình này.","Thứ nhất, scaffolding (hỗ trợ từng bước) cung cấp điểm tựa tạm thời rồi giảm dần khi học sinh tự làm được.","Ở đây, em làm mẫu khung câu, hướng dẫn luyện tập rồi rút dần khung.","Thứ hai, Giả thuyết Đầu ra của Swain cho rằng việc tạo ngôn ngữ có thể thúc người học chuyển từ chú ý nghĩa sang chú ý ngữ pháp, vì trả lời đủ câu đòi hỏi nhiều lựa chọn ngôn ngữ hơn một từ.","Thứ ba, Lý thuyết Hình thành Kỹ năng cho rằng luyện tập lặp lại giúp việc nói nhanh và tự động hơn.","Kết hợp lại, ba lý thuyết giải thích trình tự: làm mẫu, luyện tập, trả lời và tự nói không cần khung.","Các lý thuyết này ủng hộ việc thử nghiệm quy trình, dù kết quả thành công vẫn chưa chắc chắn.","Trong quy trình, mức hỗ trợ thay đổi theo thời gian.","Ban đầu học sinh thấy khung mẫu đầy đủ, sau đó nhận ít gợi ý hơn và cuối cùng tự trả lời không có khung.","Trình tự này cũng nối hoạt động trên lớp với bài kiểm tra, nơi không có khung câu."]},{"n":5,"title":"What earlier studies suggest","start":197,"end":253,"anchors":["Three studies, same help","Different learners, tasks","Reason to test only"],"conn":"However","lines":["Earlier studies support structured speaking help, though with different learners and tasks.","Rahayu and colleagues studied scaffolded story reenactment with Grade Eight students in Indonesia, where the experimental group outperformed the comparison group.","Pankeaw and Roungda examined video-supported speaking with lower-secondary learners in Thailand and reported improvement.","Nguyen and AlSaqqaf tested a scaffolding-based module with Vietnamese university ESP learners and found positive results.","All of them gave learners structured help and more chances to speak.","However, story reenactment, video tasks and university ESP are different from short Grade Six answers.","So these studies give me a reason to test the routine.","They do not show that it will work in my classes."],"vi":" Các nghiên cứu trước ủng hộ việc hỗ trợ nói có cấu trúc, dù thực hiện với đối tượng và nhiệm vụ khác. Rahayu và cộng sự nghiên cứu kể lại câu chuyện có giàn giáo hỗ trợ với học sinh lớp 8 ở Indonesia, trong đó nhóm thực nghiệm vượt nhóm đối chứng. Pankeaw và Roungda khảo sát hoạt động nói có video hỗ trợ với học sinh THCS ở Thái Lan và ghi nhận sự tiến bộ. Nguyen và AlSaqqaf thử nghiệm mô-đun dựa trên giàn giáo hỗ trợ với sinh viên đại học học tiếng Anh chuyên ngành tại Việt Nam và thu được kết quả tích cực. Tất cả các nghiên cứu này đều cho người học điểm tựa có cấu trúc và nhiều cơ hội nói hơn. Tuy nhiên, diễn lại truyện, nhiệm vụ video và tiếng Anh chuyên ngành bậc đại học khác với các câu trả lời ngắn của học sinh lớp 6. Vì vậy, các nghiên cứu này cho em cơ sở để thử nghiệm quy trình, nhưng không chứng minh trước rằng nó sẽ hiệu quả ở lớp em.","line_vis":["Các nghiên cứu trước ủng hộ việc hỗ trợ nói có cấu trúc, dù thực hiện với đối tượng và nhiệm vụ khác.","Rahayu và cộng sự nghiên cứu kể lại câu chuyện có giàn giáo hỗ trợ với học sinh lớp 8 ở Indonesia, trong đó nhóm thực nghiệm vượt nhóm đối chứng.","Pankeaw và Roungda khảo sát hoạt động nói có video hỗ trợ với học sinh THCS ở Thái Lan và ghi nhận sự tiến bộ.","Nguyen và AlSaqqaf thử nghiệm mô-đun dựa trên giàn giáo hỗ trợ với sinh viên đại học học tiếng Anh chuyên ngành tại Việt Nam và thu được kết quả tích cực.","Tất cả các nghiên cứu này đều cho người học điểm tựa có cấu trúc và nhiều cơ hội nói hơn.","Tuy nhiên, diễn lại truyện, nhiệm vụ video và tiếng Anh chuyên ngành bậc đại học khác với các câu trả lời ngắn của học sinh lớp 6.","Vì vậy, các nghiên cứu này cho em cơ sở để thử nghiệm quy trình.","Nhưng không chứng minh trước rằng nó sẽ hiệu quả ở lớp em."]},{"n":6,"title":"Local relevance and the gap","start":253,"end":305,"anchors":["Macalister & Thao: Grade 5","Nguyen: small talk","Narrow gap, narrow claim"],"conn":"Yet","lines":["Vietnamese studies also inform this format.","Macalister and Thao examined coursebook-adapted storytelling with Grade 5 learners and reported stronger oral production.","Nguyen studied small-talk warm-ups with Grade Nine students and found a higher post-test mean, but without a true pre-test or random assignment.","Both show that practical changes can fit school lessons, yet neither answers my question.","The gap identified in my proposal is a controlled study of a short sentence-frame routine for Vietnamese Grade Six learners that measures complete-sentence answers.","My contribution is narrow: a comparison class, a clear rubric, and double scoring with one blind rater.","I do not claim that no related research exists."],"vi":" Các nghiên cứu tại Việt Nam cũng gợi mở cho hình thức này. Macalister và Thao khảo sát hoạt động kể chuyện điều chỉnh từ sách giáo khoa và ghi nhận khả năng nói tốt hơn. Nguyen nghiên cứu phần khởi động trò chuyện ngắn với học sinh lớp 9 và thấy điểm trung bình hậu kiểm cao hơn, nhưng không có tiền kiểm thực sự hay phân nhóm ngẫu nhiên. Cả hai cho thấy những điều chỉnh thiết thực có thể phù hợp với tiết học phổ thông, nhưng chưa nghiên cứu nào trả lời đúng câu hỏi của em. Khoảng trống được xác định trong đề cương của em là một nghiên cứu có đối chứng về quy trình khung câu ngắn cho học sinh lớp 6 Việt Nam nhằm đo câu trả lời hoàn chỉnh. Đóng góp của em khá hẹp: có lớp đối chứng, thang chấm rõ ràng và chấm đôi với một người chấm mù lớp. Em không khẳng định rằng chưa từng có nghiên cứu liên quan nào.","line_vis":["Các nghiên cứu tại Việt Nam cũng gợi mở cho hình thức này.","Macalister và Thao khảo sát hoạt động kể chuyện điều chỉnh từ sách giáo khoa và ghi nhận khả năng nói tốt hơn.","Nguyen nghiên cứu phần khởi động trò chuyện ngắn với học sinh lớp 9 và thấy điểm trung bình hậu kiểm cao hơn, nhưng không có tiền kiểm thực sự hay phân nhóm ngẫu nhiên.","Cả hai cho thấy những điều chỉnh thiết thực có thể phù hợp với tiết học phổ thông, nhưng chưa nghiên cứu nào trả lời đúng câu hỏi của em.","Khoảng trống được xác định trong đề cương của em là một nghiên cứu có đối chứng về quy trình khung câu ngắn cho học sinh lớp 6 Việt Nam nhằm đo câu trả lời hoàn chỉnh.","Đóng góp của em khá hẹp: có lớp đối chứng, thang chấm rõ ràng và chấm đôi với một người chấm mù lớp.","Em không khẳng định rằng chưa từng có nghiên cứu liên quan nào."]},{"n":7,"title":"Two intact classes, one comparison","start":305,"end":372,"anchors":["Two intact classes, N≈90","Lots decide the routine","One class per condition"],"conn":"Still","lines":["I will use a quasi-experimental pre-test and post-test design at one lower-secondary school in Lam Dong.","The participants are two intact Grade Six classes that I teach, about forty-five students each, ninety in total.","I will draw lots to decide which class receives the routine, so students stay in their existing classes.","Both classes take the pre-test, study the same topics for ten weeks, and take a parallel post-test.","During the ten-minute opening, the experimental class uses sentence frames, while the comparison class does the usual textbook warm-up.","The same teacher, topics and opening time make the comparison fairer.","Still, with only one class per condition, I cannot tell how much of any difference comes from the class itself.","This is the main limitation, and I will come back to it at the end."],"vi":" Em sẽ dùng thiết kế bán thực nghiệm tiền kiểm và hậu kiểm tại một trường THCS ở Lâm Đồng. Người tham gia là hai lớp 6 nguyên vẹn do em trực tiếp dạy, mỗi lớp khoảng 45 học sinh , tổng cộng 90 em . Em sẽ bốc thăm để chọn lớp nào áp dụng quy trình, nên học sinh vẫn giữ nguyên lớp học hiện tại. Cả hai lớp làm bài tiền kiểm, học cùng các chủ đề trong 10 tuần rồi làm bài hậu kiểm tương đương. Trong 10 phút đầu tiết, lớp thực nghiệm dùng khung câu còn lớp đối chứng khởi động theo sách giáo khoa như thường lệ. Cùng giáo viên, cùng chủ đề và cùng thời lượng mở đầu giúp phép so sánh công bằng hơn. Dù vậy, với chỉ một lớp cho mỗi điều kiện, em không thể tách bạch phần khác biệt nào đến từ bản thân lớp học. Đây là hạn chế chính và em sẽ quay lại điểm này ở phần cuối.","line_vis":["Em sẽ dùng thiết kế bán thực nghiệm tiền kiểm và hậu kiểm tại một trường THCS ở Lâm Đồng.","Người tham gia là hai lớp 6 nguyên vẹn do em trực tiếp dạy, mỗi lớp khoảng 45 học sinh , tổng cộng 90 em .","Em sẽ bốc thăm để chọn lớp nào áp dụng quy trình, nên học sinh vẫn giữ nguyên lớp học hiện tại.","Cả hai lớp làm bài tiền kiểm, học cùng các chủ đề trong 10 tuần rồi làm bài hậu kiểm tương đương.","Trong 10 phút đầu tiết, lớp thực nghiệm dùng khung câu còn lớp đối chứng khởi động theo sách giáo khoa như thường lệ.","Cùng giáo viên, cùng chủ đề và cùng thời lượng mở đầu giúp phép so sánh công bằng hơn.","Dù vậy, với chỉ một lớp cho mỗi điều kiện, em không thể tách bạch phần khác biệt nào đến từ bản thân lớp học.","Đây là hạn chế chính và em sẽ quay lại điểm này ở phần cuối."]},{"n":8,"title":"Inside the 10-minute routine","start":372,"end":453,"anchors":["Model, pairs, individuals","30 sessions, 10 weeks","Full, partial, no frames"],"conn":"Because","lines":["In minutes one and two, I model the question and frame.","In minutes three to six, students practise in pairs with frame cards.","In minutes seven to nine, I question five or six students individually, plus one-minute feedback.","The routine runs three times weekly for ten weeks, totaling thirty sessions.","Full frames appear in weeks one to four, partial prompts in five to seven, and no frames in eight to ten (intervention weeks, not the full calendar).","The comparison class does its usual warm-up; a checklist records implementation.","Pair practice gives learners opportunities to use the frame before the individual answers.","As the prompts become shorter, they have to supply more of the sentence themselves.","By the final intervention weeks, they answer without visible frames.","This matters because the oral tests also provide no frames.","The checklist and teaching log will help me describe how the planned routine was carried out, including any missed lessons that need to be made up."],"vi":" Trong phút 1 và 2, em làm mẫu câu hỏi và khung câu. Trong phút 3 đến 6, học sinh luyện theo cặp với thẻ khung câu. Trong phút 7 đến 9, em gọi hỏi cá nhân năm hoặc sáu em, kèm một phút phản hồi. Quy trình chạy 3 buổi mỗi tuần trong 10 tuần , tổng cộng 30 buổi . Khung đầy đủ xuất hiện ở tuần 1–4, gợi ý rút gọn ở tuần 5–7 và bỏ khung ở tuần 8–10 (tính theo tuần can thiệp, không phải toàn bộ lịch dự án). Lớp đối chứng khởi động như thường lệ; một bảng kiểm ghi nhận việc triển khai. Luyện theo cặp tạo cơ hội cho học sinh dùng khung trước khi trả lời cá nhân. Khi gợi ý ngắn dần, các em phải tự tạo nhiều phần câu hơn. Đến các tuần can thiệp cuối, các em trả lời mà không nhìn khung. Điều này quan trọng vì bài kiểm tra nói cũng không cung cấp khung. Bảng kiểm và nhật ký giảng dạy sẽ giúp em mô tả quá trình thực hiện thực tế, kể cả các tiết nghỉ cần dạy bù.","line_vis":["Trong phút 1 và 2, em làm mẫu câu hỏi và khung câu.","Trong phút 3 đến 6, học sinh luyện theo cặp với thẻ khung câu.","Trong phút 7 đến 9, em gọi hỏi cá nhân năm hoặc sáu em, kèm một phút phản hồi.","Quy trình chạy 3 buổi mỗi tuần trong 10 tuần , tổng cộng 30 buổi .","Khung đầy đủ xuất hiện ở tuần 1–4, gợi ý rút gọn ở tuần 5–7 và bỏ khung ở tuần 8–10 (tính theo tuần can thiệp, không phải toàn bộ lịch dự án).","Lớp đối chứng khởi động như thường lệ; một bảng kiểm ghi nhận việc triển khai.","Luyện theo cặp tạo cơ hội cho học sinh dùng khung trước khi trả lời cá nhân.","Khi gợi ý ngắn dần, các em phải tự tạo nhiều phần câu hơn.","Đến các tuần can thiệp cuối, các em trả lời mà không nhìn khung.","Điều này quan trọng vì bài kiểm tra nói cũng không cung cấp khung.","Bảng kiểm và nhật ký giảng dạy sẽ giúp em mô tả quá trình thực hiện thực tế, kể cả các tiết nghỉ cần dạy bù."]},{"n":9,"title":"What exactly will be measured?","start":453,"end":536,"anchors":["Ten-item oral test","Rubric 0–3, AS-unit","Pilot: no results yet"],"conn":"Next","lines":["The outcome is complete-sentence production on a ten-item oral test that I developed.","Students answer without frames, with Form A before and Form B after.","Both classes are told in Vietnamese to answer in a complete sentence, so the scores show prompted ability rather than spontaneous speech.","Each answer gets zero to three points.","Zero is a one-word answer, like “Football.” One is a phrase, like “Play football.” Two is a clause with errors, like “I plays football at break.” Three is a correct full sentence, like “I play football at break time.” The total is thirty.","To build the rubric, I first used the AS-unit from Foster and colleagues, two thousand, to separate a phrase from a clause.","Next, two or three English teachers will comment on the questions and descriptors.","Then I will pilot the test with about ten Grade Six students outside the two classes.","I have no pilot results yet, so I do not claim that the rubric is already validated."],"vi":" Kết quả đo là khả năng tạo câu hoàn chỉnh qua bài kiểm tra nói 10 câu do em tự soạn. Học sinh trả lời không có khung, dùng Đề A ở đầu kỳ và Đề B ở cuối kỳ. Cả hai lớp đều được dặn bằng tiếng Việt phải trả lời bằng câu hoàn chỉnh, nên điểm số phản ánh năng lực khi được nhắc yêu cầu chứ không phải lời nói tự phát. Mỗi câu trả lời được chấm từ 0 đến 3 điểm . 0 điểm là đáp một từ như “Football.” 1 điểm là cụm từ như “Play football.” 2 điểm là mệnh đề còn lỗi như “I plays football at break.” 3 điểm là câu hoàn chỉnh đúng ngữ pháp như “I play football at break time.” Tổng điểm là 30 . Để xây dựng thang chấm, trước tiên em dùng đơn vị AS-unit của Foster và cộng sự (2000) để tách biệt cụm từ và mệnh đề. Tiếp theo, hai hoặc ba giáo viên Tiếng Anh sẽ góp ý về câu hỏi và mô tả mức điểm. Sau đó em sẽ chạy thử bài kiểm tra với khoảng 10 học sinh lớp 6 ngoài hai lớp nghiên cứu. Em chưa có kết quả pilot nên chưa khẳng định thang chấm đã được thẩm định xong.","line_vis":["Kết quả đo là khả năng tạo câu hoàn chỉnh qua bài kiểm tra nói 10 câu do em tự soạn.","Học sinh trả lời không có khung, dùng Đề A ở đầu kỳ và Đề B ở cuối kỳ.","Cả hai lớp đều được dặn bằng tiếng Việt phải trả lời bằng câu hoàn chỉnh, nên điểm số phản ánh năng lực khi được nhắc yêu cầu chứ không phải lời nói tự phát.","Mỗi câu trả lời được chấm từ 0 đến 3 điểm .","0 điểm là đáp một từ như “Football.” 1 điểm là cụm từ như “Play football.” 2 điểm là mệnh đề còn lỗi như “I plays football at break.” 3 điểm là câu hoàn chỉnh đúng ngữ pháp như “I play football at break time.” Tổng điểm là 30 .","Để xây dựng thang chấm, trước tiên em dùng đơn vị AS-unit của Foster và cộng sự (2000) để tách biệt cụm từ và mệnh đề.","Tiếp theo, hai hoặc ba giáo viên Tiếng Anh sẽ góp ý về câu hỏi và mô tả mức điểm.","Sau đó em sẽ chạy thử bài kiểm tra với khoảng 10 học sinh lớp 6 ngoài hai lớp nghiên cứu.","Em chưa có kết quả pilot nên chưa khẳng định thang chấm đã được thẩm định xong."]},{"n":10,"title":"From recordings to cautious conclusions","start":536,"end":613,"anchors":["Blind to class only","ICC ≥ .75 target","ANCOVA, class effect remains"],"conn":"Still","lines":["All recordings get anonymous codes, and a colleague and I score them independently.","My colleague is blind to class only, because Form A and Form B have different questions.","I teach both classes, so I may recognize some voices.","To check agreement, I will compute a two-way random, absolute-agreement ICC, with a target of point seven five, following Koo and Li, twenty sixteen.","If it is lower, we will discuss the descriptors, practise on pilot recordings, and score again independently.","Rater agreement is only one part of checking this measure.","In JASP, I will run ANCOVA on the mean of the two raters’ totals, with class as the factor and the pre-test as the covariate.","I will check normality, equal variances, linearity and equal slopes, and use a robust alternative if needed.","I will report partial eta-squared as the effect size.","Still, ANCOVA cannot separate the class effect from the effect of the routine."],"vi":" Tất cả bản ghi âm đều được gắn mã ẩn danh, rồi một đồng nghiệp và em chấm độc lập. Đồng nghiệp chỉ mù thông tin lớp vì Đề A và Đề B có câu hỏi khác nhau. Em dạy cả hai lớp nên có thể nhận ra một số giọng học sinh. Để kiểm tra độ đồng thuận, em sẽ tính hệ số ICC mô hình two-way random, absolute-agreement với ngưỡng mục tiêu 0.75 theo Koo và Li (2016). Nếu thấp hơn, hai người sẽ thảo luận lại mô tả mức điểm, luyện chấm trên bản ghi pilot rồi chấm lại độc lập. Độ đồng thuận giữa hai người chấm chỉ là một phần của việc kiểm tra công cụ đo này. Trên phần mềm JASP, em sẽ chạy ANCOVA trên điểm trung bình tổng của hai người chấm, với lớp là yếu tố so sánh và điểm tiền kiểm là biến đồng biến. Em sẽ kiểm tra phân phối chuẩn, phương sai đồng nhất, tính tuyến tính và độ dốc hồi quy tương đồng, đồng thời dùng phương pháp thay thế bền vững nếu cần. Em sẽ báo cáo partial eta-squared làm độ lớn hiệu ứng. Dù vậy, ANCOVA vẫn không thể tách riêng hiệu ứng lớp học khỏi tác động của quy trình.","line_vis":["Tất cả bản ghi âm đều được gắn mã ẩn danh, rồi một đồng nghiệp và em chấm độc lập.","Đồng nghiệp chỉ mù thông tin lớp vì Đề A và Đề B có câu hỏi khác nhau.","Em dạy cả hai lớp nên có thể nhận ra một số giọng học sinh.","Để kiểm tra độ đồng thuận, em sẽ tính hệ số ICC mô hình two-way random, absolute-agreement với ngưỡng mục tiêu 0.75 theo Koo và Li (2016).","Nếu thấp hơn, hai người sẽ thảo luận lại mô tả mức điểm, luyện chấm trên bản ghi pilot rồi chấm lại độc lập.","Độ đồng thuận giữa hai người chấm chỉ là một phần của việc kiểm tra công cụ đo này.","Trên phần mềm JASP, em sẽ chạy ANCOVA trên điểm trung bình tổng của hai người chấm, với lớp là yếu tố so sánh và điểm tiền kiểm là biến đồng biến.","Em sẽ kiểm tra phân phối chuẩn, phương sai đồng nhất, tính tuyến tính và độ dốc hồi quy tương đồng, đồng thời dùng phương pháp thay thế bền vững nếu cần.","Em sẽ báo cáo partial eta-squared làm độ lớn hiệu ứng.","Dù vậy, ANCOVA vẫn không thể tách riêng hiệu ứng lớp học khỏi tác động của quy trình."]},{"n":11,"title":"Implementation","start":613,"end":657,"anchors":["19 weeks from 15 February","Pre-test week 3","685,000 VND, JASP free"],"conn":"Missed","lines":["The Gantt chart shows the nineteen-week plan starting February fifteenth, twenty twenty-seven, after Tet, subject to the school calendar.","Weeks one and two cover preparation and pilot; week three is the pre-test.","The ten-week intervention runs in weeks four to thirteen, post-test in week fourteen, double scoring in fifteen to sixteen, and analysis and writing in seventeen to nineteen.","Missed lessons will be made up to complete thirty sessions.","The unquoted self-funded budget is six hundred eighty-five thousand Vietnamese dong, using frame cards, a phone, and free JASP."],"vi":" Biểu đồ Gantt cho thấy kế hoạch 19 tuần bắt đầu từ ngày 15/02/2027 sau Tết, tùy thuộc lịch nhà trường. Tuần 1 và 2 dành cho chuẩn bị và chạy thử pilot; tuần 3 là tiền kiểm. Giai đoạn can thiệp 10 tuần diễn ra từ tuần 4 đến 13, hậu kiểm ở tuần 14, chấm đôi ở tuần 15–16, phân tích và viết báo cáo ở tuần 17–19. Các tiết bị nghỉ sẽ được dạy bù để đủ 30 buổi . Ngân sách dự kiến tự túc chưa kèm báo giá là 685.000 đồng , gồm thẻ khung câu, điện thoại ghi âm và phần mềm JASP miễn phí.","line_vis":["Biểu đồ Gantt cho thấy kế hoạch 19 tuần bắt đầu từ ngày 15/02/2027 sau Tết, tùy thuộc lịch nhà trường.","Tuần 1 và 2 dành cho chuẩn bị và chạy thử pilot; tuần 3 là tiền kiểm.","Giai đoạn can thiệp 10 tuần diễn ra từ tuần 4 đến 13, hậu kiểm ở tuần 14, chấm đôi ở tuần 15–16, phân tích và viết báo cáo ở tuần 17–19.","Các tiết bị nghỉ sẽ được dạy bù để đủ 30 buổi .","Ngân sách dự kiến tự túc chưa kèm báo giá là 685.000 đồng , gồm thẻ khung câu, điện thoại ghi âm và phần mềm JASP miễn phí."]},{"n":12,"title":"Expected results and practical value","start":657,"end":700,"anchors":["Moderate gain expected","No numbers, no claims","Report honestly either way"],"conn":"If","lines":["I expect the experimental class to show a moderate gain in complete-sentence answers, with smaller improvement in accuracy.","Having no results yet, I cannot give numerical effects or claim success.","Positive results may suggest a short routine is useful in similar classrooms.","The routine needs no special equipment, though a phone records tests.","Planned outputs are a research report and reusable laminated frame cards for colleagues.","If no clear difference appears, I will report it honestly to help teachers reconsider the routine, support, or test sensitivity."],"vi":" Em kỳ vọng lớp thực nghiệm sẽ tăng vừa phải ở số câu trả lời hoàn chỉnh, còn độ chính xác cải thiện ít hơn. Vì chưa có dữ liệu, em không thể đưa ra con số hiệu ứng hay khẳng định thành công. Kết quả tích cực có thể gợi ý rằng một quy trình ngắn hữu ích cho các lớp học tương tự. Quy trình không cần thiết bị đặc biệt, dù việc kiểm tra cần điện thoại để ghi âm. Sản phẩm dự kiến gồm báo cáo nghiên cứu và bộ thẻ khung câu ép nhựa dùng lại được cho đồng nghiệp. Nếu không thấy khác biệt rõ, em sẽ báo cáo trung thực để giúp giáo viên xem xét lại quy trình, mức hỗ trợ hoặc độ nhạy của bài kiểm tra.","line_vis":["Em kỳ vọng lớp thực nghiệm sẽ tăng vừa phải ở số câu trả lời hoàn chỉnh, còn độ chính xác cải thiện ít hơn.","Vì chưa có dữ liệu, em không thể đưa ra con số hiệu ứng hay khẳng định thành công.","Kết quả tích cực có thể gợi ý rằng một quy trình ngắn hữu ích cho các lớp học tương tự.","Quy trình không cần thiết bị đặc biệt, dù việc kiểm tra cần điện thoại để ghi âm.","Sản phẩm dự kiến gồm báo cáo nghiên cứu và bộ thẻ khung câu ép nhựa dùng lại được cho đồng nghiệp.","Nếu không thấy khác biệt rõ, em sẽ báo cáo trung thực để giúp giáo viên xem xét lại quy trình, mức hỗ trợ hoặc độ nhạy của bài kiểm tra."]},{"n":13,"title":"Limits, safeguards and ethics","start":700,"end":746,"anchors":["One class per condition","Consent and assent","Data deleted after one year"],"conn":"Ethical","lines":["The main limitation is having one class per condition; differences may reflect the class, intervention, or both.","ANCOVA cannot remove this, so causal claims stay limited, and one school limits generalization.","The pilot, parallel forms, second rater, and teaching log reduce other risks, not the class confound.","Ethical safeguards include principal permission, parent consent, and student assent for pilot and main study.","Participation is voluntary; scores never affect grades.","Data stays on a password-protected laptop, never online, and is deleted one year after submission.","The comparison class receives the routine afterward."],"vi":" Hạn chế chính là mỗi điều kiện chỉ có một lớp; khác biệt có thể phản ánh đặc điểm lớp, tác động can thiệp hoặc cả hai. ANCOVA không loại bỏ được điều này nên suy luận nhân quả phải giữ mức thận trọng, và phạm vi một trường cũng giới hạn khả năng khái quát. Pilot, hai đề tương đương, người chấm thứ hai và nhật ký giảng dạy giúp giảm các nguy cơ khác, nhưng không giải quyết được nhiễu do lớp. Các biện pháp đạo đức gồm xin phép hiệu trưởng, đồng thuận của phụ huynh và đồng ý tự nguyện của học sinh cho cả pilot và nghiên cứu chính. Việc tham gia hoàn toàn tự nguyện; điểm số không bao giờ ảnh hưởng điểm trên lớp. Dữ liệu lưu trên máy tính có mật khẩu, không đưa lên mạng và sẽ xóa sau một năm kể từ khi nộp bài. Lớp đối chứng sẽ được học quy trình này sau khi kết thúc nghiên cứu.","line_vis":["Hạn chế chính là mỗi điều kiện chỉ có một lớp; khác biệt có thể phản ánh đặc điểm lớp, tác động can thiệp hoặc cả hai.","ANCOVA không loại bỏ được điều này nên suy luận nhân quả phải giữ mức thận trọng, và phạm vi một trường cũng giới hạn khả năng khái quát.","Pilot, hai đề tương đương, người chấm thứ hai và nhật ký giảng dạy giúp giảm các nguy cơ khác, nhưng không giải quyết được nhiễu do lớp.","Các biện pháp đạo đức gồm xin phép hiệu trưởng, đồng thuận của phụ huynh và đồng ý tự nguyện của học sinh cho cả pilot và nghiên cứu chính.","Việc tham gia hoàn toàn tự nguyện; điểm số không bao giờ ảnh hưởng điểm trên lớp.","Dữ liệu lưu trên máy tính có mật khẩu, không đưa lên mạng và sẽ xóa sau một năm kể từ khi nộp bài.","Lớp đối chứng sẽ được học quy trình này sau khi kết thúc nghiên cứu."]},{"n":14,"title":"A small routine, a focused question","start":746,"end":776,"anchors":["One word → sentences","Main limit: class effect","Welcome questions"],"conn":"Thank","lines":["In my classroom, learners often understand a question but reply with one word.","I will test a ten-minute sentence-frame routine using two intact Grade Six classes, parallel oral tests, and a clear rubric.","Its main limit is overlapping class and intervention effects, requiring careful interpretation.","Thank you for listening.","I welcome questions on the design, rubric, or practical plan."],"vi":" Trong lớp học của em, học sinh thường hiểu câu hỏi nhưng chỉ đáp một từ. Em sẽ thử nghiệm quy trình khung câu 10 phút với hai lớp 6 nguyên vẹn, bài kiểm tra nói tương đương và thang chấm rõ ràng. Hạn chế chính của nghiên cứu là sự chồng lấn giữa hiệu ứng lớp học và tác động can thiệp, đòi hỏi diễn giải thận trọng. Cảm ơn thầy và mọi người đã lắng nghe. Em rất mong nhận được câu hỏi về thiết kế, thang chấm hoặc kế hoạch triển khai.","line_vis":["Trong lớp học của em, học sinh thường hiểu câu hỏi nhưng chỉ đáp một từ.","Em sẽ thử nghiệm quy trình khung câu 10 phút với hai lớp 6 nguyên vẹn, bài kiểm tra nói tương đương và thang chấm rõ ràng.","Hạn chế chính của nghiên cứu là sự chồng lấn giữa hiệu ứng lớp học và tác động can thiệp, đòi hỏi diễn giải thận trọng.","Cảm ơn thầy và mọi người đã lắng nghe.","Em rất mong nhận được câu hỏi về thiết kế, thang chấm hoặc kế hoạch triển khai."]}],"pronounce":[{"term":"ANCOVA","say":"an-KOH-vuh","ipa":"/æŋˈkəʊvə/","note":"Đọc cả từ, không đánh vần."},{"term":"ICC","say":"I – C – C","ipa":"","note":"Đánh vần từng chữ, chậm."},{"term":"AS-unit","say":"A – S unit","ipa":"/eɪ es ˈjuːnɪt/","note":"Hai chữ cái rồi “unit”."},{"term":"quasi-experimental","say":"KWAY-zai ik-sper-i-MEN-tl","ipa":"/ˌkweɪzaɪ ɪkˌsperɪˈmentl/","note":"Nhấn âm MEN."},{"term":"covariate","say":"koh-VAIR-ee-ut","ipa":"/kəʊˈveəriət/","note":"Biến đồng biến (điểm pre-test)."},{"term":"scaffolding","say":"SKAF-ul-ding","ipa":"/ˈskæfəldɪŋ/","note":"Giàn giáo hỗ trợ rồi rút dần."},{"term":"reliability","say":"ri-lai-uh-BIL-uh-tee","ipa":"/rɪˌlaɪəˈbɪləti/","note":"Nhấn âm BIL."},{"term":"hypothesis","say":"hai-POTH-uh-sis","ipa":"/haɪˈpɒθəsɪs/","note":"Nhấn âm POTH."},{"term":"implementation","say":"im-pli-men-TAY-shun","ipa":"/ˌɪmplɪmenˈteɪʃn/","note":"Nhấn âm TAY."},{"term":"Foster","say":"FOS-tuh","ipa":"/ˈfɒstər/","note":"Foster et al. (2000) — AS-unit."},{"term":"Koo and Li","say":"Koo and Lee","ipa":"/kuː ænd liː/","note":"Koo & Li (2016) — ICC ≥ .75."},{"term":"Rahayu","say":"rah-HAH-yoo","ipa":"/rɑːˈhɑːjuː/","note":"Lớp 8 Indonesia, p = .002."},{"term":"Pankeaw","say":"pan-KEO","ipa":"/pænˈkeʊ/","note":"Pankeaw & Roungda (2026), Thái Lan."},{"term":"AlSaqqaf","say":"al-SAK-af","ipa":"/ælˈsækæf/","note":"Nguyen & AlSaqqaf (2023), SV VN."},{"term":"DeKeyser","say":"duh-KAI-zer","ipa":"/dəˈkaɪzər/","note":"Skill Acquisition Theory."},{"term":"Swain","say":"SWAYN","ipa":"/sweɪn/","note":"Output Hypothesis."},{"term":"JASP","say":"jasp","ipa":"/dʒæsp/","note":"Đọc liền 1 âm tiết, phần mềm miễn phí."}],"pacing":["Nói chậm hơn bình thường một chút. Hết mỗi câu, thở ra và nhìn thầy một nhịp.","Con số và tên tác giả: đọc chậm, dừng nửa giây sau mỗi con số.","Run tay thì đặt tay lên bàn, nhìn cụm neo thay vì đọc nguyên câu.","Quên chữ: nói lại cụm neo trên slide, rồi đi tiếp. Không cần xin lỗi."],"clarify":[{"en":"Sorry, could you say that again, please?","vi":"Xin lỗi thầy, thầy có thể nói lại câu đó được không ạ?"},{"en":"Do you mean the design, the scoring, or the analysis?","vi":"Ý thầy là phần thiết kế, phần chấm điểm hay phần phân tích ạ?"},{"en":"Let me check I understand: are you asking about the class effect?","vi":"Em xin xác nhận lại: thầy đang hỏi về hiệu ứng lớp học phải không ạ? (thay cụm cuối cho đúng ý)"}],"topics":[{"id":"overview","name":"Overview","vi":"Tổng quan","color":"#E8D5B0"},{"id":"design","name":"Design","vi":"Thiết kế","color":"#C9B6EA"},{"id":"routine","name":"Routine","vi":"Quy trình","color":"#A9D8B8"},{"id":"tasks","name":"Tasks","vi":"Bài đo","color":"#F5D77E"},{"id":"scoring","name":"Scoring","vi":"Chấm điểm","color":"#EFB8A4"},{"id":"analysis","name":"Analysis","vi":"Phân tích","color":"#9CC7F0"},{"id":"limits","name":"Limits","vi":"Hạn chế","color":"#F0A5B8"},{"id":"plan","name":"Plan","vi":"Kế hoạch","color":"#B8D9D3"}],"cards":[{"id":"d1","topic":"design","short":"Quasi design","q":"Why did you choose a quasi-experimental design?","l1":"I chose it because two intact classes are realistic in a public school timetable.","l2":"intact classes · comparison class · pre-test/post-test","l3":"2 classes · N ≈ 90 · same 10 minutes · lots drawn","kw":["quasi","quasi-experimental","experimental design","intact","true experiment","ban thuc nghiem","thiet ke","design","pre-test","post-test"],"aliases":["why not a true experiment","pragmatic design","non-random groups","intact groups","thiet ke ban thuc nghiem","khong chon mau ngau nhien","why this design","chosen design"],"say":[[7,1],[7,3]]},{"id":"d2","topic":"design","short":"No randomizing","q":"Why not randomize individual students?","l1":"Fixed homeroom timetables make regrouping individual students impossible.","l2":"homeroom timetable · assigned by lot · not individual randomization","l3":"2 intact classes · about 45 students each · age 11","kw":["randomize","randomise","random","individual","ngau nhien","boc tham","lots","homeroom","assignment"],"aliases":["coin toss","coin flip","shuffle the kids","assign each child separately","which class gets","allocated","random assignment","xep ngau nhien","hai lop do","those two classes","follow the draw","keep the classes intact","arbitrary"],"say":[[7,2],[7,3]]},{"id":"d3","topic":"design","short":"Fair to comparison","q":"Is the comparison class disadvantaged?","l1":"No, they use the same 10 minutes, and they receive the routine afterward.","l2":"textbook warm-up · same topics · delayed treatment","l3":"10 minutes · frame cards given after the post-test","kw":["comparison class","control group","disadvantage","disadvantaged","delayed treatment","fair","unfair","doi chung","thiet thoi","benefit","miss out"],"aliases":["other class get","textbook group","still get the cards","what do they get","withholding treatment","lop doi chung co thiet","nhom kia duoc gi","fairness to the control"],"say":[[7,5],[13,7]]},{"id":"d4","topic":"design","short":"Teacher bias","q":"You teach both classes. How do you avoid bias?","l1":"That is a real risk, so I put safeguards in place.","l2":"anonymized codes · blind second rater · daily checklist","l3":"same teacher, topics, time · I may recognize voices","kw":["bias","biased","both classes","teach both","thien vi","day ca hai","same teacher","objective","objectivity","recognize","recognise","your own students"],"aliases":["researcher bias","dual role","both teacher and researcher","expectancy effect","cham diem cho hoc sinh cua chinh em","hoc sinh cua minh","recognize a pupil voice","nguoi ngoai tin","giao vien kiem nha nghien cuu"],"say":[[10,3],[10,2]]},{"id":"x3","topic":"design","short":"Vì sao lớp 6","q":"Why Grade 6 instead of Grade 7 or 8?","l1":"Grade 6 are my own beginner learners who often answer familiar questions with one word.","l2":"classroom problem · Global Success 6 · age about 11","l3":"Macalister & Thao (Grade 5) · Rahayu (Grade 8) · narrow Grade 6 gap","kw":["grade 6","grade six","grade 7","grade 8","grade seven","grade eight","lop 6","lop 7","lop 8","why grade"],"aliases":["why grade six","cleaner speaking data","why not grade 7","why not grade 8","vi sao chon lop 6","tai sao lop 6","khong chon lop 7","older students"],"say":[[2,3],[6,5]]},{"id":"r1","topic":"routine","short":"10 weeks, 30 sessions","q":"Why 10 weeks, 30 sessions?","l1":"Three lessons a week give exactly thirty ten-minute sessions.","l2":"fading scaffolding · weeks 1–4 full · 5–7 partial · 8–10 none","l3":"3 lessons × 10 weeks = 30 · earlier studies: 3–8 sessions to 12–16 weeks","kw":["10 weeks","ten weeks","30 sessions","thirty","duration","how long","why 10","10 tuan","bao lau","thoi luong","sessions","long enough","short"],"aliases":["dosage","enough to change","muoi phut","ba muoi buoi","thirty sessions","how much practice","length of intervention","take the cards away","du de thay doi","vi sao 30 buoi","why ten minutes"],"say":[[8,4],[8,5]]},{"id":"r2","topic":"routine","short":"Why frames help","q":"Why might sentence frames help? Which theories?","l1":"Three theories guide it, and I say so with caution because success is uncertain.","l2":"scaffolding · Output Hypothesis · Skill Acquisition Theory","l3":"Swain (1985) · model → practise → answer → no frames","kw":["theory","theories","scaffolding","swain","output hypothesis","skill acquisition","why might","ly thuyet","gian giao","framework","theoretical","why would the routine"],"aliases":["teaching theory","scripted starters","independent talk","theoretical basis","notice the grammar","longer answer make a learner","khung cau co tac dung","co so ly thuyet","why would starters help","what justifies this routine"],"say":[[4,2],[4,4],[4,5]]},{"id":"r3","topic":"routine","short":"Inside 10 minutes","q":"What exactly happens in the 10 minutes?","l1":"It is a short routine at the start of every English lesson.","l2":"model · pair practice · individual answers","l3":"min 1–2 model · min 3–6 pairs · min 7–9 individual + 1 min feedback","kw":["routine","10 minutes","ten minutes","sentence frame","sentence-frame","frame cards","what exactly happens","what happens in the","pair","quy trinh","khung cau","10 phut","activity","procedure"],"aliases":["first minute of a lesson","walk me through","typical lesson","four phases","talking in pairs","where the feedback fits","mot buoi dien ra","10 phut dau gio","what a child hears and does","how much of that time","spend talking"],"say":[[8,1],[8,2],[8,3]]},{"id":"x4","topic":"routine","short":"Học vẹt hay nói thật","q":"Isn't this just memorizing scripts instead of real speaking?","l1":"Frames give temporary support, and I fade them out on purpose before the test.","l2":"full → partial → no frames · prompted answers · not spontaneous speech","l3":"Weeks 1–4 full · 5–7 partial · 8–10 none · oral tests have no frames","kw":["memorize","memorise","memorization","memorized","memorised","rote","drill","drilling","hoc vet","hoc thuoc","script","scripts","parrot"],"aliases":["nhac lai cau mau","biet noi that","drilling memorised scripts","memorized scripts","just repeating","take the cards away","without visible frames","khong phai hoc vet","real communication"],"say":[[4,3],[8,8],[8,10]]},{"id":"t1","topic":"tasks","short":"Sentences, not fluency","q":"Why measure complete sentences, not fluency?","l1":"Because the measure must match the classroom problem and the treatment.","l2":"alignment · subject–verb clause · beginners","l3":"0–3 rubric · “Football” → a complete clause","kw":["fluency","fluent","complete sentence","complete-sentence","why only","tron cau","troi chay","outcome","overall speaking","accuracy"],"aliases":["outcome sounds narrow","too narrow","hardly proof they can speak","speaks faster","count full answers","construct match","validity of your outcome","do cai nay co hep","vi sao do cau hoan chinh","full answers instead"],"say":[[2,3],[9,1]]},{"id":"t2","topic":"tasks","short":"Vietnamese instruction","q":"Why give the instruction in Vietnamese?","l1":"So students clearly understand the task.","l2":"prompted ability · complete sentence · same for both classes","l3":"Em hãy trả lời bằng một câu hoàn chỉnh · not spontaneous speech","kw":["vietnamese instruction","in vietnamese","instruction","instructions","tieng viet","huong dan","prompted","spontaneous","language of instruction","l1"],"aliases":["sounds like a hint","make it easier","dung tieng viet khi giao de","giup hoc sinh lam bai de","told to use a whole sentence","hasnt been told","using l1","giao de bang tieng viet","prompted vs spontaneous","co ho tro qua khong"],"say":[[9,3]]},{"id":"t3","topic":"tasks","short":"Test items","q":"How were the test questions built?","l1":"Ten oral questions matched to Global Success 6 units.","l2":"Form A and Form B · parallel forms · pilot","l3":"10 items · 0–30 total · pilot ≈ 10 students · Q10 → Unit 12 Robots","kw":["test items","oral test","form a","form b","parallel","ten questions","10 questions","ten prompts","global success","unit 12","robots","bai kiem tra","de kiem tra","test questions","pilot","instrument"],"aliases":["tuong duong do kho","bo de kiem tra","hai bo de","ba bo de","choose the ten prompts","equivalent versions","where did the questions come from","item development","de duoc xay dung","comparable difficulty"],"say":[[9,2],[9,7],[9,8]]},{"id":"x6","topic":"tasks","short":"Quy đổi CEFR / điểm sách","q":"How do 0–3 scores relate to CEFR or textbook grades?","l1":"They do not map to CEFR; I built a focused rubric matched to Global Success 6.","l2":"0–3 AS-unit rubric · 10 items · never affects school grades","l3":"0–30 total · Foster et al. (2000) · no CEFR claim in this proposal","kw":["cefr","khung nang luc","a1","a2","b1","textbook mark","textbook score","school grade","quy doi","diem sach"],"aliases":["diem sach giao khoa","tuong duong trinh do","khop diem sach","map to cefr","international standard","compare to grades","diem 0-3 cua em tuong duong"],"say":[[9,4],[9,6]]},{"id":"s1","topic":"scoring","short":"Complete sentence?","q":"What do you mean by a complete-sentence answer?","l1":"A spoken reply with a subject–verb clause.","l2":"AS-unit · clause · 0–3 rubric","l3":"Foster et al. (2000) · 1 = “Play football” · 2 = “I plays football at break”","kw":["complete-sentence answer","complete sentence answers","mean by","define","definition","subject-verb","clause","dinh nghia","cau hoan chinh","what do you mean","what counts"],"aliases":["earn two points","get two points","score of 2","score of 1","good answer","the nao la cau day du","tieu chi cham","two points on one","counts as a sentence","unit of analysis"],"say":[[9,5]]},{"id":"s2","topic":"scoring","short":"Own rubric, AS-unit","q":"Why build your own rubric? Why the AS-unit?","l1":"Existing rubrics do not directly measure complete-sentence answers.","l2":"self-developed · AS-unit · pilot","l3":"Foster et al. (2000), p. 365 · scores 0–2 completeness · 3 accuracy","kw":["rubric","as-unit","as unit","own rubric","0-3","0 to 3","thang cham","foster","validity","valid","existing rubric","analysis of speech","scale","descriptor","descriptors"],"aliases":["tu lam thang cham","thang cua nguoi khac","thang co san","why your own scale","self-made rubric","existing instruments","build your rubric around","foster 2000","ielts rubric","cambridge rubric"],"say":[[9,6],[9,7]]},{"id":"s3","topic":"scoring","short":"Blind raters, ICC","q":"How blind are the raters? What if ICC is low?","l1":"My colleague is blind to class only, and I will say so honestly.","l2":"anonymous codes · two raters · ICC ≥ .75","l3":"Koo & Li (2016) · below .75: discuss, practise, rescore independently","kw":["blind","blinded","rater","raters","icc","inter-rater","reliability","agreement","koo","cham mu","nguoi cham","do tin cay","second rater","scoring","cham diem","reliable"],"aliases":["below point seven five","below .75","two scorers agree","may rui","calling the scoring blind","colleague know which class","colleague tell which test","raters disagree","hai nguoi cham","thien vi hay may rui","rater reliability","blind seems generous"],"say":[[10,2],[10,4],[10,5]]},{"id":"a1","topic":"analysis","short":"ANCOVA vs t-test","q":"Why ANCOVA instead of an independent t-test?","l1":"Intact classes may start at different levels, so I adjust for the pre-test.","l2":"ANCOVA · covariate · partial eta-squared","l3":"JASP · 4 assumptions · class = factor, pre-test = covariate","kw":["ancova","t-test","t test","covariate","covariance","statistic","statistics","statistical","jasp","assumption","assumptions","eta","levene","phan tich","bien dong bien","kiem dinh","analysis","effect size"],"aliases":["never start equal","already stronger","starting scores","baseline differences","unequal starting points","comparing the two post-test means","adjusting for the pre-test","diem dau vao khac nhau","hieu chinh theo bai kiem tra dau","initial gap","first oral test or the second","adjust for starting"],"say":[[10,7],[10,9]]},{"id":"a2","topic":"analysis","short":"Class effect","q":"How do you control the class effect?","l1":"Honestly, I cannot eliminate the class effect.","l2":"confounded · one class per condition · limited causal claims","l3":"ANCOVA cannot remove it · lots · same teacher, 10 min, topics · fidelity log","kw":["class effect","confound","confounded","confounding","hieu ung lop","nhieu","control the","one class","cluster","causal","cause","nhan qua"],"aliases":["livelier group","livelier class","stronger class in experimental","group-level differences","cannot isolate","cannot fix","khong sua duoc","khac biet von co","class-level noise","simply be a livelier"],"say":[[7,7],[13,2]]},{"id":"a3","topic":"analysis","short":"No significance","q":"What if there is no significant difference?","l1":"I would report it transparently.","l2":"p > .05 is not equivalence · item-level shifts · teaching log","l3":"0–30 scale · test sensitivity · longer practice","kw":["no significant","not significant","non-significant","nonsignificant","p value","p-value","p > .05","p>.05","significant","khong co y nghia","y nghia thong ke","null","no difference","no effect"],"aliases":["numbers show nothing","project wasted","finish close together","nothing changes","no improvement","null result","ket qua am tinh","khong co khac biet","absence of effect","read that result"],"say":[[12,6]]},{"id":"l1","topic":"limits","short":"Main limitations","q":"What are the main limitations?","l1":"There are three main limitations.","l2":"one class per condition · one school · I may recognize voices","l3":"ANCOVA cannot solve the class confound · N ≈ 90 · Lam Dong","kw":["limitation","limitations","limit","weakness","weaknesses","han che","weak point","drawback","shortcoming","sample size","small sample","too small","only one school","only 90"],"aliases":["diem yeu lon nhat","could undermine","threats to validity","summarise the limitations","summarize the limitations","single-school setting","flag the single-school","diem yeu cua de tai"],"say":[[13,1],[13,2]]},{"id":"l2","topic":"limits","short":"Generalizable?","q":"How generalizable are your findings?","l1":"Statistical generalization is limited, and I will not overclaim.","l2":"two classes · one school · rich description","l3":"N ≈ 90 · Lam Dong · teachers in similar classes judge for themselves","kw":["generalize","generalise","generalizable","generalization","generalisation","khai quat","population","other schools","all vietnamese","representative","apply to","sample","larger sample","more classes","more schools"],"aliases":["beyond lam dong","thin basis","which other teachers","use your findings","external validity","beyond your school","transferability","ap dung cho noi khac","learn something from two classes"],"say":[[13,2],[12,3]]},{"id":"l3","topic":"limits","short":"Ethics, age 11","q":"How do you handle ethics with 11-year-old students?","l1":"Participants are protected at every step.","l2":"principal permission · parent consent · student assent","l3":"10 pilot students included · scores never affect grades · data deleted one year after submission","kw":["ethic","ethics","ethical","consent","assent","permission","privacy","dao duc","phu huynh","parents","children","11-year","voluntary","confidential","withdraw"],"aliases":["11 tuoi","eleven years old","ap luc khi bi ghi am","child says no","parent signs","who gets to say yes","before a child voice is recorded","protecting minors","wellbeing","safeguarding","bao ve hoc sinh","dong y chua","feel pressured","stress"],"say":[[13,4],[13,5],[13,6]]},{"id":"x5","topic":"limits","short":"Định lượng / phỏng vấn","q":"Why no interviews? What is your theoretical contribution?","l1":"I ask one quantitative question, and my contribution stays narrow and practical.","l2":"one focused outcome · comparison class · double scoring","l3":"No results yet · no broad theory claim · qualitative interviews are outside this study","kw":["interview","interviews","qualitative","mixed method","mixed methods","mixed-methods","phong van","dinh tinh","contribution","dong gop"],"aliases":["add to theory","theoretical contribution","dong gop ly thuyet","how they feel","how it felt","why not interview","khong dung phong van","why quantitative","just interview the students"],"say":[[3,3],[6,6]]},{"id":"x1","topic":"plan","short":"Tết & buổi học bị mất","q":"What if Tet or school events cause missed lessons?","l1":"The 19-week plan starts after Tet on 15 February 2027, and missed lessons will be made up.","l2":"after Tet · subject to school calendar · teaching log","l3":"Weeks 4–13 intervention · 30 sessions target · pre-test in week 3","kw":["tet","holiday","holidays","missed lesson","missed lessons","make up","make-up","rainy","schedule","timeline","gantt","19 weeks","nineteen weeks","buoi hoc","nghi tet","day bu","lich truong"],"aliases":["cut lessons","mat may buoi","tuan le hay kiem tra","19 tuan con dung","postpone","cancellations","school events","after tet","february 15","february fifteenth"],"say":[[11,1],[11,4]]},{"id":"x2","topic":"plan","short":"Ngân sách 685.000 VND","q":"What does the 685,000 VND budget cover?","l1":"It is a small, unquoted self-funded budget for basic classroom materials.","l2":"frame cards · a phone for recording · free JASP","l3":"685,000 VND total · no special equipment · no external funding","kw":["budget","cost","money","vnd","dong","685","685000","685,000","ngan sach","chi phi","kinh phi","pay for","equipment","self-funded"],"aliases":["six hundred eighty-five","six hundred eighty five","what does that pay for","recording equipment fails","funding","thiet bi","mua gi","tu chi tra"],"say":[[11,5]]},{"id":"o1","topic":"overview","short":"Tóm tắt đề cương","q":"Can you summarize your proposal?","l1":"I will test whether a ten-minute sentence-frame routine helps Grade Six students answer in complete sentences.","l2":"two intact classes · ten weeks · pre-test and post-test","l3":"about 90 students · ANCOVA · no results yet","kw":["summarize","overview"],"aliases":["sum up","tom tat"],"say":[[14,1],[14,2],[14,3]]},{"id":"o2","topic":"overview","short":"Câu hỏi nghiên cứu","q":"What is your research question?","l1":"I ask what effect this routine has on complete-sentence answers.","l2":"one quantitative question · one focused outcome · Grade Six","l3":"ten minutes · every English lesson · ten weeks","kw":["research question"],"aliases":["aim of your study","purpose of your study","cau hoi nghien cuu","muc dich nghien cuu"],"say":[[3,1],[3,2],[3,3]]},{"id":"o3","topic":"overview","short":"Giả thuyết, kỳ vọng","q":"What results do you expect?","l1":"I expect a moderate gain in complete sentences, and these are expectations, not findings.","l2":"experimental class higher · controlling for pre-test · accuracy may improve less","l3":"no results yet","kw":["hypothesis","hypothesize"],"aliases":["expected results","gia thuyet","ket qua du kien"],"say":[[3,4],[3,5],[3,6]]},{"id":"o4","topic":"overview","short":"Khoảng trống, điểm mới","q":"What is the research gap? What is new here?","l1":"The gap is a controlled study of a short sentence-frame routine for Vietnamese Grade Six learners.","l2":"comparison class · clear rubric · double scoring","l3":"narrow contribution · I do not claim no related research exists","kw":["research gap"],"aliases":["khoang trong","diem moi"],"say":[[6,5],[6,6],[6,7]]},{"id":"o5","topic":"overview","short":"Người tham gia","q":"Who are your participants?","l1":"They are two intact Grade Six classes that I teach at one lower-secondary school in Lam Dong.","l2":"experimental class · comparison class · chosen by lot","l3":"about 45 students each · about 90 in total","kw":["participants","sample size"],"aliases":["doi tuong nghien cuu","co mau"],"say":[[7,2],[7,3]]},{"id":"o6","topic":"overview","short":"Nghiên cứu trước","q":"What did previous studies find?","l1":"Earlier studies support structured speaking help, though with different learners and tasks.","l2":"story reenactment · video tasks · scaffolding-based module","l3":"Rahayu · Pankeaw and Roungda · Nguyen and AlSaqqaf · Macalister and Thao","kw":["previous studies","literature review"],"aliases":["nghien cuu truoc"],"say":[[5,2],[5,6],[5,7]]},{"id":"o7","topic":"overview","short":"Thử nghiệm trước (pilot)","q":"How will you pilot the test?","l1":"I will pilot the test with about ten Grade Six students outside the two classes.","l2":"teacher comments first · then the pilot · then revise","l3":"about 10 students · weeks one and two · no pilot results yet","kw":["pilot"],"aliases":["thu nghiem truoc"],"say":[[9,7],[9,8],[9,9]]},{"id":"o8","topic":"overview","short":"Các bước phân tích","q":"How will you analyze the data?","l1":"I will run ANCOVA in JASP, with class as the factor and the pre-test as the covariate.","l2":"mean of two raters · check assumptions · robust alternative if needed","l3":"effect size: partial eta-squared","kw":["data analysis"],"aliases":["analyze the data","phan tich du lieu"],"say":[[10,7],[10,8],[10,9]]},{"id":"o9","topic":"overview","short":"Mốc thời gian","q":"What is your timeline?","l1":"It is a nineteen-week plan starting on 15 February 2027, after Tet.","l2":"pilot · pre-test · intervention · post-test · scoring · writing","l3":"pre-test week 3 · intervention weeks 4–13 · post-test week 14","kw":["timeline","gantt"],"aliases":["tien do"],"say":[[11,1],[11,2],[11,3]]},{"id":"o10","topic":"overview","short":"Vì sao chọn đề tài","q":"Why did you choose this topic?","l1":"In my classroom, learners often understand a question but reply with one word.","l2":"familiar questions · one-word replies · few speaking turns","l3":"large classes · speaking anxiety","kw":["motivation"],"aliases":["why this topic","ly do chon de tai"],"say":[[2,3],[2,4],[2,5]]},{"id":"o11","topic":"overview","short":"Ý nghĩa thực tiễn","q":"What are the practical benefits?","l1":"If results are positive, a short routine may be useful in similar classrooms.","l2":"no special equipment · reusable frame cards · research report","l3":"useful to colleagues even if no clear difference appears","kw":["benefits","implications"],"aliases":["y nghia thuc tien","loi ich"],"say":[[12,3],[12,4],[12,5]]}],"limits":{"total":900,"warn":720,"red":840}}</script>
 
 <script type="text/html" id="deck-src"><!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RMAL · Effects of a Sentence-Frame Speaking Routine on Grade 6 Students’ Complete-Sentence Answers</title><style>/* vietnamese */
 @font-face {
@@ -6820,11 +6858,13 @@ function renderHint(){
     '<ul>' + D.pacing.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' +
     '<h4>Tóm tắt tiếng Việt của slide này</h4><p>' + esc(sl.vi) + '</p>';
 }
+function paintSaid(){ const n = wordMask.lastIndexOf(true); $$("#st-now .w").forEach((w, i) => w.classList.toggle("said", i <= n)); }
 function setPos(k, why){
   k = Math.min(NFLAT - 1, Math.max(0, k));
-  if (k === S.pos && why !== "force") return;
+  if (k === S.pos && why !== "force") { if (why !== "voice") trkAnchor(); return; }
   const prevSlide = curSlide();
   S.pos = k; wordMask = []; save();
+  if (why !== "voice") trkAnchor();
   if (curSlide() !== prevSlide) renderSlide(); else renderLine();
   if (typeof autoTimer !== "undefined" && autoTimer) { autoSentStart = Date.now(); autoSentDur = sentTargetMs(S.pos); }
   if (!S.running && elapsedMs() === 0 && k > 0 && why !== "init") { startClock(); toast("Đã tự bấm giờ khi bắt đầu nói"); }
@@ -6909,7 +6949,6 @@ if (viBtn) {
   });
 }
 const autoSaveBtn = $("#st-autosave-btn");
-let autoSaveTimer = null, lastAutoSavedRaw = "";
 if (autoSaveBtn) {
   const syncAs = () => {
     const on = S.autoSaveQa !== false;
@@ -6923,7 +6962,6 @@ if (autoSaveBtn) {
     toast(S.autoSaveQa ? "Đã bật tự lưu câu hỏi/góp ý" : "Đã tắt tự lưu");
   });
 }
-
 
 /* chạm nửa phải tiến / nửa trái lùi */
 $("#st-pane-script").addEventListener("click", e => {
@@ -6954,6 +6992,9 @@ const ASR_PHRASES = [
   [/\bswaynes?\s+output\b/g, "swain output"],
   [/\bpartial\s+eater\s+squared\b/g, "partial eta squared"],
   [/\bkoo\s+and\s+lee\b/g, "koo and li"],
+  [/\b(?:parole\s+show|propose\s+all|pro\s+pose\s+all|purpose\s+all)\b/g, "proposal"],
+  [/\b(?:simulator|sum\s+marie|submarie|some\s+marry|summary)\s+(?=(?:(?:the|your|this|whole)\s+)*(?:proposal|study|research|project))/g, "summarize "],
+  [/\b(can|could|please|to)\s+(you\s+)?summary\b/g, "$1 $2summarize"],
   [/\bpre[\s-]+text\b/g, "pre test"],
   [/\bpost[\s-]+text\b/g, "post test"],
   [/\blam\s+dongue\b/g, "lam dong"],
@@ -6984,175 +7025,130 @@ function stemEn(w){
   if (w.length > 4 && /[^s]s$/.test(w)) w = w.slice(0, -1);
   return w;
 }
-/* trọng số IDF cho 104 câu để lọc nhiễu từ phổ biến (students, rubric, complete sentence) */
-const LINE_DF = Object.create(null);
-FLAT.forEach(f => {
-  const seen = new Set(f.content.map(i => f.tk[i].t));
-  seen.forEach(t => { LINE_DF[t] = (LINE_DF[t] || 0) + 1; });
+/* ---------- bám giọng v2: theo dõi VỊ TRÍ TỪ trong kịch bản ----------
+   - Từ đã dùng để tiến câu thì không được dùng lại (hết cảnh chữ cũ kéo màn hình nhảy ngược).
+   - Đi tiếp trong câu / sang câu kế: nhạy. Nhảy xa: cần cụm từ mới, đúng thứ tự, thắng rõ mọi câu khác.
+   - Nói ngoài kịch bản: đứng yên. */
+const SEQ = [], VOCAB = [], VID = new Map(), TOK_DF = Object.create(null);
+FLAT.forEach((f, k) => {
+  f.q0 = SEQ.length;
+  f.tk.forEach(x => {
+    if (!VID.has(x.t)) { VID.set(x.t, VOCAB.length); VOCAB.push(x.t); }
+    SEQ.push({ t: x.t, v: VID.get(x.t), k, wi: x.wi, stop: STOP.has(x.t) });
+  });
+  f.q1 = SEQ.length - 1;
+  new Set(f.tk.map(x => x.t)).forEach(t => { TOK_DF[t] = (TOK_DF[t] || 0) + 1; });
 });
-function lineIdf(t){
-  const df = LINE_DF[t] || 0;
-  return df ? Math.log((NFLAT + 1) / (df + 0.5)) + 0.6 : 0.4;
+SEQ.forEach(x => { x.w = x.stop ? 0.45 : 0.9 + 0.45 * Math.log((NFLAT + 1) / (TOK_DF[x.t] + 0.5)); });
+const matchCache = new Map();
+function matchVocab(h){
+  let m = matchCache.get(h);
+  if (!m) { m = new Uint8Array(VOCAB.length); for (let i = 0; i < VOCAB.length; i++) if (tokMatch(h, VOCAB[i])) m[i] = 1; matchCache.set(h, m); }
+  return m;
 }
-
-/* ---------- so khớp giọng với kịch bản (nhảy cóc thông minh toàn deck) ---------- */
-function alignContent(f, heard){
-  const idxs = f.content, n = idxs.length;
-  let best = { hits: 0, last: -1, idfSum: 0, contig: 0, span: 0 };
-  const hs = heard.filter(h => !STOP.has(h));
-  if (!hs.length || !n) return { hits: 0, cov: 0, idfCov: 0, idfSum: 0, last: -1, contig: 0, n };
-  const totalIdf = idxs.reduce((a, i) => a + lineIdf(f.tk[i].t), 0) || 1;
-  const maxStart = Math.min(hs.length - 1, Math.max(12, hs.length - 2));
-  for (let st = 0; st <= maxStart; st++) {
-    let j = 0, hits = 0, last = -1, idfSum = 0, prevK = -9, run = 0, maxRun = 0;
-    for (let h = st; h < hs.length; h++) {
-      for (let k = j; k < Math.min(n, j + 5); k++) {
-        const wt = f.tk[idxs[k]].t;
-        if (tokMatch(hs[h], wt)) {
-          hits++; idfSum += lineIdf(wt); last = f.tk[idxs[k]].wi;
-          run = (k === prevK + 1) ? run + 1 : 1;
-          if (run > maxRun) maxRun = run;
-          prevK = k; j = k + 1; break;
-        }
+/* Căn chỉnh cục bộ đúng thứ tự: trả về các đường kết thúc tại từng vị trí kịch bản. */
+function alignPaths(toks, lo, hi, base){
+  const rows = [];
+  for (let i = 0; i < toks.length; i++) {
+    const mv = matchVocab(toks[i]), row = new Map();
+    for (let j = lo; j <= hi; j++) {
+      const x = SEQ[j]; if (!mv[x.v]) continue;
+      let b = null, bs = 0;
+      for (let a = 1; a <= 3 && a <= i; a++) for (let c = 1; c <= 4; c++) {
+        const p = rows[i - a].get(j - c); if (!p) continue;
+        const s = p.sc - 0.5 * Math.max(a - 1, c - 1) - 0.15 * Math.min(a - 1, c - 1);
+        if (s > bs) { bs = s; b = p; }
       }
+      row.set(j, { i: base + i, j, sc: x.w + bs, n: b ? b.n + 1 : 1, nc: (b ? b.nc : 0) + (x.stop ? 0 : 1), j0: b ? b.j0 : j, i0: b ? b.i0 : base + i });
     }
-    if (idfSum > best.idfSum + 0.01 || (Math.abs(idfSum - best.idfSum) <= 0.01 && maxRun > best.contig)) {
-      best = { hits, last, idfSum, contig: maxRun };
-    }
+    rows.push(row);
   }
-  return { hits: best.hits, cov: best.hits / n, idfCov: best.idfSum / totalIdf, idfSum: best.idfSum, last: best.last, contig: best.contig, n };
+  return rows;
 }
-let lastProgress = 0, evCount = 0, lostFlag = false, pendingJump = null, lastJumpAt = 0;
+const trk = { p: -1, used: -1, cut: 0, len: 0, cand: null, tailTm: null };
+let lastProgress = 0, evCount = 0, lostFlag = false;
+function trkAnchor(){            // chị tự chọn câu bằng tay: quên hết chữ cũ, bám từ đầu câu này
+  trk.p = FLAT[S.pos].q0 - 1; trk.used = trk.len - 1; trk.cut = trk.len; trk.cand = null; clearTimeout(trk.tailTm);
+}
+function trkNewSession(){ trk.used = -1; trk.cut = 0; trk.len = 0; trk.cand = null; }
+trkAnchor();
 function flashJump(k){
   const li = $('#st-lines li[data-k="' + k + '"]');
   if (li) { li.classList.remove("jump-hi"); void li.offsetWidth; li.classList.add("jump-hi"); }
 }
-function followVoice(text, opts){
-  const norm = normalizeAsr(text);
-  const toks = tokenize(norm);
-  if (!toks.length) return { action: "no_jump", pos: S.pos, slide: curSlide() + 1 };
+function trkMoveTo(path){
+  const from = S.pos;
+  trk.p = path.j; trk.used = path.i; trk.cand = null;
+  lastProgress = Date.now(); setLost(false); clearTimeout(trk.tailTm);
+  const x = SEQ[path.j], f = FLAT[x.k];
+  const atEnd = path.j >= f.q1 && x.k < NFLAT - 1;
+  setPos(atEnd ? x.k + 1 : x.k, "voice");
+  if (!atEnd) {
+    const mask = f.words.map((_, i) => i <= x.wi);
+    if (mask.lastIndexOf(true) !== wordMask.lastIndexOf(true)) { wordMask = mask; paintSaid(); }
+    // Còn 1–2 từ cuối mà máy nghe hụt: chị ngừng 0,9 giây thì tự sang câu kế
+    if (f.q1 - path.j <= 2 && x.k < NFLAT - 1) trk.tailTm = setTimeout(() => {
+      if (trk.p === path.j && S.pos === x.k) { trk.p = f.q1; setPos(x.k + 1, "voice"); }
+    }, 900);
+  }
+  return from;
+}
+function feedScript(toks, isFinal){
+  const res = act => ({ action: act, pos: S.pos, slide: curSlide() + 1 });
+  trk.len = toks.length;
+  if (trk.used > toks.length - 1) trk.used = toks.length - 1;
+  if (trk.used >= toks.length - 1) return res("stay");
   evCount++;
-  const now = (opts && opts.now) || Date.now();
-  const forceEval = !!(opts && opts.instant);
-  // Chặn nhiễu 1 từ hoặc cụm quá ngắn vô nghĩa
-  const contentToks = toks.filter(h => !STOP.has(h));
-  if (!contentToks.length) return { action: "no_jump", pos: S.pos, slide: curSlide() + 1 };
-
-  // Xét nhiều cửa sổ trượt ưu tiên phần CUỐI câu nói (xử lý lẫn đuôi câu trước & mở đầu trùng Slide 2/14)
-  const windows = [];
-  if (opts && opts.latest) {
-    const lt = tokenize(normalizeAsr(opts.latest));
-    if (lt.length >= 2) windows.push({ t: lt.slice(-26), weight: 1.1 });
-  }
-  [10, 18, 32].forEach(w => {
-    if (toks.length > 0) windows.push({ t: toks.slice(-w), weight: w === 10 ? 1.06 : w === 18 ? 1.03 : 1.0 });
-  });
-  // Loại bỏ cửa sổ trùng hoàn toàn
-  const uniqWins = [];
-  const seenW = new Set();
-  for (const win of windows) {
-    const key = win.t.join(" ");
-    if (!seenW.has(key)) { seenW.add(key); uniqWins.push(win); }
-  }
-
-  // Điểm khớp cho toàn bộ 104 câu
   const cur = S.pos;
-  const cand = [];
-  for (let k = 0; k < NFLAT; k++) {
-    let best = null;
-    for (const win of uniqWins) {
-      const r = alignContent(FLAT[k], win.t);
-      // Nếu window nhỏ có tỉ lệ khớp cuối đoạn cực cao (v4: cuối đoạn nói câu Slide 14 dù đầu giống Slide 2)
-      const tailBonus = (win.t.length <= 18 && r.hits >= 3) ? 1.15 : 1.0;
-      const sc = (r.idfSum * (0.62 + 0.55 * r.idfCov) + r.contig * 2.2) * win.weight * tailBonus;
-      if (!best || sc > best.sc) best = { k, sc, r, wLen: win.t.length };
-    }
-    if (best && best.r.hits >= 1) cand.push(best);
-  }
-  cand.sort((a, b) => b.sc - a.sc);
-  if (!cand.length) return { action: "no_jump", pos: S.pos, slide: curSlide() + 1 };
-
-  const curEntry = cand.find(x => x.k === cur);
-  const top = cand[0];
-  const r = top.r;
-  const dist = top.k - cur;
-  const adist = Math.abs(dist);
-  const prevSlide = curSlide();
-
-  // Tier 0: Đang ở đúng câu hiện tại -> tô chữ đã đọc và tự tiến khi gần hết câu
-  if (top.k === cur || (curEntry && curEntry.r.hits >= 2 && curEntry.sc >= top.sc * 0.9)) {
-    const ce = curEntry || top;
-    const f = FLAT[cur];
-    const lastIdx = ce.r.last;
-    const had = wordMask.lastIndexOf(true);
-    if (lastIdx > had) {
-      wordMask = f.words.map((_, i) => i <= lastIdx);
-      renderLine();
-    }
-    lastProgress = now; setLost(false); pendingJump = null;
-    const lastContentWord = f.tk[f.content[f.content.length - 1]].wi;
-    const done = ce.r.cov >= 0.8 || (lastIdx >= lastContentWord && ce.r.hits >= 2 && ce.r.cov >= 0.6);
-    if (done && cur < NFLAT - 1) {
-      setPos(cur + 1);
-      lastJumpAt = now;
-      return { action: "advance", pos: S.pos, slide: curSlide() + 1 };
-    }
-    return { action: "stay", pos: cur, slide: curSlide() + 1 };
-  }
-
-  // Ngưỡng bảo vệ: tuyệt đối không nhảy bằng 1 từ rời rạc (students, rubric, ...)
-  const minUnique = r.hits >= 2 && (r.idfSum >= 4.2 || r.contig >= 2);
-  if (!minUnique) return { action: "no_jump", pos: cur, slide: curSlide() + 1 };
-
-  let allowJump = false;
-  let needConfirm = false;
-  if (dist === 1) {
-    // Tier 1: sang ngay câu kế / mở đầu slide kế
-    allowJump = (r.hits >= 2 && (r.cov >= 0.35 || r.contig >= 2 || r.idfSum >= 6.0));
-  } else if (dist >= 2 && dist <= 18) {
-    // Tier 2: nhảy cóc trong cùng slide hoặc bỏ trọn 1 slide khi thiếu giờ
-    allowJump = (r.hits >= 3 && (r.cov >= 0.35 || r.idfSum >= 8.5 || r.contig >= 2));
-  } else {
-    // Tier 3: nhảy xa (>= 2 slide) hoặc lùi lại câu phía trước
-    if (r.hits >= 4 && (r.cov >= 0.42 || r.idfSum >= 12 || r.contig >= 3)) allowJump = true;
-    else if (r.hits >= 3 && r.idfSum >= 9.0 && r.contig >= 2) needConfirm = true;
-  }
-
-  if (needConfirm && !forceEval) {
-    if (pendingJump && pendingJump.k === top.k && now - pendingJump.ts < 8000) {
-      allowJump = true; pendingJump = null;
-    } else {
-      pendingJump = { k: top.k, ts: now };
-      return { action: "pending", pos: cur, slide: curSlide() + 1, cand: top.k };
+  /* 1) đi tiếp: câu hiện tại + câu kế */
+  const lo = Math.max(0, Math.min(FLAT[cur].q0, trk.p)), hi = FLAT[Math.min(NFLAT - 1, cur + 1)].q1;
+  const tb = Math.max(trk.cut = Math.min(trk.cut, trk.used + 1), trk.used - 6, toks.length - 18);
+  let fw = null;
+  alignPaths(toks.slice(tb), lo, hi, tb).forEach(row => row.forEach(p => {
+    if (p.i <= trk.used) return;
+    if (p.j <= trk.p) return;                       // đọc lại chỗ đã đọc: đứng yên
+    const d = p.j - trk.p, startsNext = p.j0 === FLAT[Math.min(NFLAT - 1, cur + 1)].q0;
+    const ok = (d === 1 && (p.nc >= 1 || p.n >= 2)) || (d <= 3 && (!SEQ[p.j].stop || p.n >= 3))
+      || (d <= 9 && p.n >= 2 && p.nc >= 1 && p.sc >= 2.4) || (startsNext && p.n >= 2 && p.nc >= 1 && p.sc >= 2.4)
+      || (p.n >= 3 && p.nc >= 2 && p.sc >= 4);
+    if (!ok) return;
+    const v = p.sc - 0.04 * d + 0.12 * p.i;
+    if (!fw || v > fw.v) fw = { p, v, d };
+  }));
+  /* 2) nhảy: chỉ dùng từ MỚI, chưa dùng để tiến câu */
+  let jump = null;
+  const fb = Math.max(trk.used + 1, toks.length - 14);
+  if (toks.length - fb >= 3) {
+    const byLine = new Map(), curS = FLAT[cur].s;
+    alignPaths(toks.slice(fb), 0, SEQ.length - 1, fb).forEach(row => row.forEach(p => {
+      if (toks.length - 1 - p.i > 3) return;
+      const k = SEQ[p.j].k;
+      const ds = FLAT[k].s - curS;
+      const v = p.sc - 0.55 * (toks.length - 1 - p.i) + (p.j0 === FLAT[SEQ[p.j0].k].q0 ? 0.6 : 0)
+        + (ds === 0 ? 0.9 : ds === 1 ? 0.4 : Math.abs(ds) > 2 ? -0.6 : 0) - (k < cur ? 0.6 : 0);
+      const o = byLine.get(k); if (!o || v > o.v) byLine.set(k, { p, v, k, ds });
+    }));
+    const L = [...byLine.values()].sort((a, b) => b.v - a.v), t = L[0];
+    if (t) {
+      const rival = L.find(x => Math.abs(x.p.j - t.p.j) > 12);
+      const near = t.ds === 0 && t.k > cur;
+      const enough = near ? (t.p.n >= 3 && t.p.nc >= 2 && t.v >= 5.2) : (t.p.n >= 4 && t.p.nc >= 2 && t.v >= 7.2);
+      if (t.k !== cur && enough && (!rival || t.v - rival.v >= 1.0)) jump = t;
     }
   }
-  if (!allowJump) return { action: "no_jump", pos: cur, slide: curSlide() + 1 };
-
-  // Đang ở 1 câu rất giống đích nhưng có debouncing sau khi vừa nhảy
-  if (!forceEval && adist >= 2 && now - lastJumpAt < 750) {
-    return { action: "debounced", pos: cur, slide: curSlide() + 1 };
+  if (fw && !(jump && jump.v > fw.p.sc + (fw.d > 3 ? 1.5 : 3))) {
+    const before = S.pos; trkMoveTo(fw.p);
+    return res(S.pos === before ? "stay" : "advance");
   }
-
-  // Thực hiện nhảy
-  setPos(top.k);
-  const f = FLAT[top.k];
-  const lastIdx = r.last;
-  if (lastIdx >= 0) {
-    wordMask = f.words.map((_, i) => i <= lastIdx);
-    renderLine();
+  if (jump) {
+    const again = trk.cand && Math.abs(trk.cand.k - jump.k) <= 1 && Date.now() - trk.cand.ts < 6000 && trk.cand.len !== toks.length;
+    if (!isFinal && !again && jump.v < 9.5) { trk.cand = { k: jump.k, ts: Date.now(), len: toks.length }; return res("pending"); }
+    trk.cut = jump.p.i0;
+    const from = trkMoveTo(jump.p), d = S.pos - from;
+    if (Math.abs(d) >= 2) { const f = FLAT[S.pos]; toast((d > 0 ? "Tới" : "Lùi về") + " Slide " + SL[f.s].n + " · câu " + (f.i + 1)); flashJump(S.pos); }
+    return res(d > 0 ? "jump_forward" : "jump_back");
   }
-  lastProgress = now; lastJumpAt = now; pendingJump = null; setLost(false);
-  const act = dist === 1 ? "advance" : dist > 1 ? "jump_forward" : "jump_back";
-  if (adist >= 2) {
-    const label = dist > 0 ? "Đã nhảy tới" : "Lùi về";
-    toast(label + " Slide " + SL[f.s].n + " · câu " + (f.i + 1));
-    flashJump(top.k);
-  }
-  const lastContentWord = f.tk[f.content[f.content.length - 1]].wi;
-  if (act === "advance" && (r.cov >= 0.8 || (lastIdx >= lastContentWord && r.hits >= 2 && r.cov >= 0.6)) && S.pos < NFLAT - 1) {
-    setPos(S.pos + 1);
-  }
-  return { action: act, pos: S.pos, slide: curSlide() + 1, targetLine: f.i, prevSlide: prevSlide + 1 };
+  return res("no_jump");
 }
 function setLost(v){
   if (v === lostFlag) return; lostFlag = v;
@@ -7165,7 +7161,7 @@ setInterval(() => {
 
 /* ====================== MIC (dùng chung, chặn vòng lặp file://) ====================== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const mic = { rec: null, want: false, state: "off", mode: null, lang: "en-US", startTm: null, errStreak: 0, bootFails: 0, everStarted: false, restarts: [], base: "", lastJumpLen: 0 };
+const mic = { rec: null, want: false, state: "off", mode: null, lang: "en-US", startTm: null, errStreak: 0, bootFails: 0, everStarted: false, restarts: [], fin: [] };
 function micMsgFor(st){
   if (st === "off") return "Bấm Mic để thử nghe giọng. Không bật cũng không sao.";
   if (st === "starting") return "Đang xin mic… nếu trình duyệt hỏi, bấm Cho phép.";
@@ -7199,7 +7195,6 @@ function micStart(mode){
   if (mic.want) micStop("switch");
   mic.want = true; mic.mode = mode; mic.errStreak = 0; mic.bootFails = 0; mic.everStarted = false; mic.restarts = [];
   mic.lang = mode === "qa" ? ($("#st-lang .on")?.dataset.lang || "en-US") : "en-US";
-  mic.base = mode === "qa" ? $("#st-q-input").value.trim() : "";
   if (navigator.standalone) toast("Đang mở từ icon màn hình chính: mic có thể im lặng. Nên mở bằng Safari thường.");
   micBoot();
 }
@@ -7216,7 +7211,7 @@ function micBoot(){
   setMic("starting");
   let rec;
   try { rec = new SR(); } catch(e) { setMic("error", "Không tạo được bộ nghe: " + (e && e.message || e)); mic.want = false; return; }
-  mic.rec = rec;
+  mic.rec = rec; mic.fin = []; trkNewSession(); qz.sess++;
   rec.lang = mic.lang; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
   clearTimeout(mic.startTm);
   mic.startTm = setTimeout(() => {
@@ -7229,18 +7224,28 @@ function micBoot(){
   rec.onstart = () => { clearTimeout(mic.startTm); if (mic.want) { mic.everStarted = true; mic.bootFails = 0; setMic("listening"); lastProgress = Date.now(); evCount = 0; } };
   rec.onresult = ev => {
     mic.errStreak = 0;
-    let full = "", latest = "";
+    const list = [];
     for (let i = 0; i < ev.results.length; i++) {
-      const seg = ev.results[i][0].transcript;
-      full += seg + " ";
-      if (i >= Math.max(0, ev.results.length - 2)) latest += seg + " ";
+      const text = ev.results[i][0].transcript;
+      // Chrome Android có lúc gửi lại cả câu cũ kèm chữ mới: giữ bản dài nhất
+      const pv = list[list.length - 1];
+      if (pv && pv.text.trim().length > 8 && text.trim().toLowerCase().startsWith(pv.text.trim().toLowerCase())) { pv.text = ""; }
+      list.push({ text, final: ev.results[i].isFinal });
     }
-    full = full.trim(); latest = latest.trim();
-    $("#st-heard").textContent = full.length > 110 ? "…" + full.slice(-110) : full;
-    if (mic.mode === "script") followVoice(full, { latest });
-    else if (mic.mode === "qa") {
-      $("#st-q-input").value = (mic.base ? mic.base + " " : "") + full;
-      clearTimeout(qaTm); qaTm = setTimeout(analyze, 1100);
+    const live = list.slice(-3).map(r => r.text.trim()).join(" ").trim();
+    $("#st-heard").textContent = live.length > 110 ? "…" + live.slice(-110) : live;
+    if (mic.mode === "script") {
+      const toks = [];
+      list.forEach((r, i) => {
+        if (!r.final || !r.text) { toks.push(...tokenize(normalizeAsr(r.text))); return; }
+        const c = mic.fin[i]; if (!c || c.s !== r.text) mic.fin[i] = { s: r.text, t: tokenize(normalizeAsr(r.text)) };
+        toks.push(...mic.fin[i].t);
+      });
+      feedScript(toks, list[list.length - 1].final);
+    } else if (mic.mode === "qa") {
+      const lt = (list[list.length - 1] || { text: "" }).text.trim();
+      $("#st-q-live").textContent = lt.length > 160 ? "…" + lt.slice(-160) : lt;
+      feedQa(list);
     }
   };
   rec.onerror = ev => {
@@ -7283,7 +7288,7 @@ $("#st-mic").onclick = () => {
   micStart(curTab === "qa" ? "qa" : "script");
 };
 $("#st-q-mic").onclick = () => {
-  if ((mic.state === "listening" || mic.state === "starting") && mic.mode === "qa") { micStop(); analyze(); return; }
+  if ((mic.state === "listening" || mic.state === "starting") && mic.mode === "qa") { micStop(); return; }
   micStart("qa");
 };
 $$("#st-lang button").forEach(b => b.onclick = () => {
@@ -7314,7 +7319,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 const TOPIC = Object.fromEntries(D.topics.map(t => [t.id, t]));
 const CARD = Object.fromEntries(D.cards.map(c => [c.id, c]));
 const byTopic = id => D.cards.filter(c => c.topic === id);
-let cvTopic = null, cvIdx = 0, qaTm = null, lastAnalysis = null;
+let cvTopic = null, cvIdx = 0;
 
 function showQa(view){
   $("#st-qa-home").hidden = view !== "home";
@@ -7355,7 +7360,7 @@ $("#st-unclear").onclick = openClarify;
 $("#st-cv-unclear").onclick = openClarify;
 $("#st-clar-x").onclick = () => { $("#st-clar").hidden = true; };
 
-/* --- phân loại câu hỏi / góp ý + gợi ý thẻ ngữ nghĩa offline (ASR-safe, 25 thẻ) --- */
+/* --- phân loại câu hỏi / góp ý + gợi ý thẻ ngữ nghĩa offline (ASR-safe) --- */
 const Q_WH = /^(what|why|how|when|where|which|who|whose|whom|can|could|would|do|does|did|is|are|was|were|will|have|has|should|may|might|shall|isn't|aren't|don't|doesn't|didn't|won't|wouldn't|couldn't|shouldn't)\b/;
 const Q_CUES = ["what if","can you","could you","would you","do you","did you","have you","how do","how did","how can","how would","how much","how many","why did","why do","why not","why is","why grade","what is","what are","what do","what does","what can","what will","what would","which score","which other","which parts","may i ask","i wonder","tell me","explain","clarify","what about","is it","are you","is there","are there","is this","isn't this","does this","couldn't you","wouldn't","walk me through","tai sao","vi sao","nhu the nao","lam sao","la gi","co phai","co the","bao nhieu","khi nao","o dau","the nao","sao em","thi sao","neu nhu","giai thich","khong a","chua a","duoc khong","co nen","co dung","phai khong","hay khong","ai la","sao lai","con dung duoc khong","liet ke giup"];
 const G_CUES = ["i suggest","i would suggest","i'd suggest","i'd bring","i'd flag","i'd add","i'd move","i'd recommend","you might","you could","you should","you may want","maybe","perhaps","consider","it would be better","it would be good","i recommend","i think you","i think it","it might be","good idea","nice","well done","interesting","one thing","my comment","feedback","be careful","pay attention","make sure","a good point","it is better","it's better","remember to","don't forget","too many","too much","not enough","i'm not sure","not sure","sounds like","seems a thin","seems generous","seems narrow","seems weak","worries me","worried","i'm worried","isn't this just","just drilling","just memorizing","just repeating","i like","i liked","i appreciate","good job","excellent","em nen","em co the","goi y","de xuat","nen ","hay thu","luu y","can than","nhan xet","y kien","tot nhat","tham khao","em can","can phai","phan nay hay","hay lam","chua tot","chua ro","can bo sung","can sua","bo sung","dieu chinh","thay vi","nen them","nen bo","khen","cam on","co thay"];
@@ -7391,6 +7396,17 @@ const OOS_RULES = [
 
 // Cụm ngữ nghĩa mở rộng (đặc biệt các câu hỏi vòng không hề có từ khóa thẻ)
 const INTENT_BOOSTS = [
+  { id: "o1", re: /\b(summari[sz]e(?!.{0,25}(limitation|finding|result|method|theor|literature|previous))|sum\s+up|overview|in\s+(a\s+few|one|two|three)\s+(sentences?|words|minutes?)|(tell|describe|introduce).{0,14}(your|the|this)\s+(study|proposal|research|project)|what\s+is\s+(your|this|the)\s+(study|proposal|research|project)\s+about|main\s+idea|tom\s+tat|noi\s+ngan\s+gon)\b/, sc: 5.0, why: "tóm tắt đề cương" },
+  { id: "o2", re: /\b(research\s+questions?|(aims?|purposes?|goals?|objectives?)\s+(of|for|in)\b|your\s+(main\s+)?(aim|purpose|goal|objective)|(want|trying|hope)\s+to\s+(find\s+out|know|achieve)|cau\s+hoi\s+nghien\s+cuu|muc\s+dich|muc\s+tieu\s+nghien\s+cuu)\b/, sc: 4.9, why: "câu hỏi / mục đích nghiên cứu" },
+  { id: "o3", re: /\b((?<!output\s)(?<!acquisition\s)hypothes(is|es|ize)|expect(ed)?.{0,18}(results?|outcomes?|findings?|find|happen)|(results?|outcomes?|findings?).{0,12}expect|what\s+do\s+you\s+expect|predict|gia\s+thuyet|ket\s+qua\s+du\s+kien|mong\s+doi)\b/, sc: 4.9, why: "giả thuyết / kỳ vọng" },
+  { id: "o4", re: /\b((research|literature)\s+gap|the\s+gap|what\s+gap|what\s+is\s+new|what's\s+new|novelty|original(ity)?|different\s+from\s+(the\s+)?(previous|other|earlier|existing)|khoang\s+trong|diem\s+moi)\b/, sc: 4.9, why: "khoảng trống nghiên cứu" },
+  { id: "o5", re: /\b((who|how\s+many).{0,16}(participants?|students|pupils|learners)|your\s+participants|sample(\s+size)?|co\s+mau|doi\s+tuong\s+nghien\s+cuu|bao\s+nhieu\s+(hoc\s+sinh|em))\b/, sc: 4.7, why: "người tham gia" },
+  { id: "o6", re: /\b((previous|earlier|prior|related|past|other)\s+(studies|study|research|works?)|literature\s+review|nghien\s+cuu\s+truoc|tong\s+quan\s+tai\s+lieu)\b/, sc: 4.4, why: "nghiên cứu trước" },
+  { id: "o7", re: /\b(pilot(ed|ing)?|try\s+out\s+the\s+test|thu\s+nghiem\s+truoc)\b/, sc: 4.6, why: "pilot" },
+  { id: "o8", re: /\b(analy[sz](e|ing).{0,20}(data|scores?|results?)|data\s+analysis|statistical\s+(tests?|analysis|procedures?|methods?)|assumptions?|effect\s+size|phan\s+tich\s+du\s+lieu)\b/, sc: 4.7, why: "các bước phân tích" },
+  { id: "o9", re: /\b(time\s?line|gantt|schedule|when\s+(will|do|are)\s+you.{0,12}(start|begin|collect|finish)|tien\s+do|moc\s+thoi\s+gian)\b/, sc: 4.7, why: "mốc thời gian" },
+  { id: "o10", re: /\b((choose|chose|pick|select).{0,10}(topic|title|problem)|motivat(ed|ion|es)|inspired|why\s+(this|your)\s+topic|interested\s+in\s+this|ly\s+do\s+chon\s+de\s+tai|chon\s+de\s+tai)\b/, sc: 4.9, why: "lý do chọn đề tài" },
+  { id: "o11", re: /\b(significance\s+of|benefits?|practical\s+(value|implications?|significance)|implications?|who\s+(will|can|would)\s+benefit|y\s+nghia|loi\s+ich)\b/, sc: 4.7, why: "ý nghĩa thực tiễn" },
   { id: "a1", re: /\b(never\s+start\s+equal|not\s+just\s+who\s+was\s+already\s+stronger|already\s+stronger|(better|stronger|higher|ahead).{0,35}before\s+(you\s+)?(even\s+)?(begin|start)|starting\s+scores?|unequal\s+starting|baseline\s+(gap|difference|imbalance)|adjust(ing)?\s+for\s+(their\s+)?(starting|pre|first)|compar(e|ing)\s+the\s+two\s+post[- ]?test|first\s+oral\s+test\s+or\s+the\s+second|diem\s+dau\s+vao\s+khac|khong\s+ngang.{0,25}(dau|trinh\s+do)|chenh\s+lech.{0,20}(ban\s+dau|dau\s+vao)|hieu\s+chinh)\b/, sc: 5.0, why: "điểm đầu vào / ANCOVA" },
   { id: "a2", re: /\b(livelier\s+(group|class)|stronger\s+class\s+in\s+experimental|coin\s+flip.{0,35}stronger|actually\s+fix|cannot\s+remove|separate\s+the\s+class|isolate\s+the\s+intervention|claim\s+causal|each\s+condition\s+has\s+one|one\s+class\s+per\s+condition|khong\s+sua\s+duoc|hieu\s+ung\s+lop)\b/, sc: 4.9, why: "hiệu ứng lớp / confound" },
   { id: "a3", re: /\b(numbers?\s+show\s+nothing|project\s+wasted|finish\s+close\s+together|read\s+that\s+result|nothing\s+changes|no\s+(statistically\s+)?(significant|reliable|clear|meaningful|real)\s+(improvement|gain|difference|effect|change)|null\s+result|khong\s+co\s+khac\s+biet|ket\s+qua\s+am\s+tinh)\b/, sc: 5.0, why: "kết quả không khác biệt" },
@@ -7418,7 +7434,7 @@ const INTENT_BOOSTS = [
   { id: "x6", re: /\b(cefr|european\s+framework|khung\s+nang\s+luc|diem\s+sach\s+giao\s+khoa|tuong\s+duong\s+trinh\s+do|map\s+to\s+cefr|correspond\s+to\s+a[12]|textbook\s+(mark|score|grade))\b/, sc: 4.9, why: "CEFR / điểm sách" },
 ];
 
-// Xây chỉ mục văn bản đầy đủ cho 25 thẻ (phục vụ BM25/TF-IDF offline)
+// Xây chỉ mục văn bản đầy đủ cho các thẻ (phục vụ BM25/TF-IDF offline)
 const CARD_IDX = D.cards.map(c => {
   const fullTxt = [c.q, c.l1, c.l2, c.l3, (c.kw || []).join(" "), (c.aliases || []).join(" ")].join(" ");
   const norm = normalizeAsr(fullTxt);
@@ -7448,15 +7464,6 @@ function classify(raw){
   else if (q > 0 && q >= g) { label = "q"; conf = 0.48; }
   else if (q === 0 && words.length >= 4) { label = "g"; conf = 0.42; }
   return { label, conf, q, g };
-}
-function qType(raw){
-  const n = " " + normalizeAsr(raw) + " ";
-  if (/\b(what if)\b| neu | thi sao/.test(n)) return "Dạng NẾU…: trả lời thẳng tình huống xấu, rồi nói cách xử lý minh bạch.";
-  if (/\b(limitation|limitations|weakness)\b|han che|diem yeu/.test(n)) return "Dạng HẠN CHẾ: nêu đúng 3 ý, không né, không xin lỗi.";
-  if (/\b(why|vi sao|tai sao)\b|sao em/.test(n)) return "Dạng VÌ SAO: nêu lý do thực tế trước, rồi nhận giới hạn.";
-  if (/\bhow\b|lam sao|nhu the nao/.test(n)) return "Dạng LÀM SAO: nói theo bước 1–2–3, kèm cách kiểm soát.";
-  if (/what do you mean|define|dinh nghia|la gi|explain|giai thich/.test(n)) return "Dạng ĐỊNH NGHĨA: một câu định nghĩa, một ví dụ ngắn.";
-  return "Trả lời thẳng một câu, thêm một lý do, rồi nhìn thầy.";
 }
 function analyzeQueryOos(raw){
   const n = " " + normalizeAsr(raw).replace(/[^a-z0-9.\->< ]+/g, " ").replace(/\s+/g, " ") + " ";
@@ -7515,83 +7522,271 @@ function suggestCards(raw){
   }).filter(x => x.sc >= 2.2).sort((a, b) => b.sc - a.sc);
   return scored.slice(0, 3);
 }
-const LAB = { q: ["CÂU HỎI", "q"], g: ["GÓP Ý", "g"], m: ["GÓP Ý DẠNG CÂU HỎI", "m"], u: ["CHƯA RÕ", "u"] };
-function renderInlineCard(item, labelPrefix){
-  const c = item.c, tc = TOPIC[c.topic].color;
-  const whyHtml = item.why ? '<span class="st-ic-why">' + esc(item.why) + '</span>' : "";
-  return '<div class="st-inline-card" style="--tc:' + tc + '">'
-    + '<p class="st-ic-q"><b>' + esc(labelPrefix) + ' · ' + TOPIC[c.topic].name + ':</b> ' + esc(c.q) + whyHtml + '</p>'
-    + '<div class="st-ic-row"><span class="st-ic-n">1</span><span>' + esc(c.l1) + '</span></div>'
-    + '<div class="st-ic-row"><span class="st-ic-n">2</span><span>' + esc(c.l2) + '</span></div>'
-    + '<div class="st-ic-row"><span class="st-ic-n">3</span><span>' + esc(c.l3) + '</span></div>'
-    + '</div>';
-}
-function analyze(){
-  clearTimeout(qaTm);
-  const raw = $("#st-q-input").value.trim();
-  const box = $("#st-result");
-  if (!raw) { box.hidden = true; lastAnalysis = null; return; }
-  const cl = classify(raw), sug = suggestCards(raw), oos = analyzeQueryOos(raw);
-  lastAnalysis = { raw, cl, sug, oos };
-  const [lt, lc] = LAB[cl.label];
-  const confTxt = oos ? "ngoài dữ kiện đề xuất" : (cl.label === "u" ? "máy chưa chắc, chị tự quyết" : "độ chắc ~" + Math.round(cl.conf * 100) + "%");
-  let h = '<div class="st-res-head"><span class="st-chip ' + lc + '">' + lt + '</span><span class="st-conf">' + confTxt + '</span></div>';
-  const wantNoteType = cl.label === "g" || cl.label === "m" ? "g" : "q";
-  if (cl.label === "q" || cl.label === "m") h += '<p class="st-hint-line">' + esc(qType(raw)) + '</p>';
-  if (cl.label === "g" || cl.label === "m") {
-    h += '<div class="st-reply"><p>Thank you, that is a helpful point.</p><p>If I understand correctly, you suggest …</p><p>I will consider it and revise the Proposal before 18 January.</p></div>'
-      + '<p class="st-hint-line" style="color:var(--st-mut)">Cảm ơn, nhắc lại ý, hẹn sửa Proposal. Không cần tranh luận trên bục.</p>';
-  }
-  if (cl.label === "u" && !oos && !sug.length) h += '<p class="st-hint-line">Chưa đủ dấu hiệu là câu hỏi hay góp ý. Bấm “Chưa rõ câu hỏi” để xin thầy nhắc lại.</p>';
+/* ---------- hàng đợi câu hỏi v2: tách từng câu, trả lời lần lượt ----------
+   chunk = một mẩu máy nghe trả về (hoặc chữ chị gõ). Mỗi lần có chữ mới, toàn bộ danh sách
+   câu được dựng lại từ các chunk; trạng thái chị đã bấm (xong, đổi thẻ, đã lưu) giữ theo khoá. */
+const qz = { chunks: [], seq: 0, items: [], st: Object.create(null), focus: null, pin: false, tm: null, sess: 0 };
+const QG = 1500;                                   // ngắt trên 1,5 giây coi như hết ý
+const W_START = /^(what|what's|why|how|how's|when|where|which|who|whose)$/;
+const W_SECOND = /^(is|are|was|were|do|does|did|will|would|can|could|should|if|about|made|makes|kind|type|many|much|long|exactly|not|have|has|happens|happened|other|theory|theories|statistical|test|tests|you|the|your|grade|ten|thirty|ancova|vietnamese|part|parts)$/;
+const AUX = /^(can|could|would|will|do|did|have|are|were)$/;
+const EMBED = /^(me|us|explain|explains|know|wonder|wondering|understand|ask|asking|asked|is|about|reason|reasons|see|sure|of|on|describe|clarify|discuss|say|tell|exactly|and\/or|to|that|matter|in|for|by|with|from|at|the|your|my|a|no|just|or)$/;
+const LINKS = /^(and|so|but|then|also|next|now|okay|ok|well|or|second|secondly|third|thirdly|another|finally)$/;
+const DANGLE = /^(a|an|the|of|to|in|on|at|for|with|from|by|and|or|but|so|because|if|when|why|how|what|which|who|is|are|was|were|do|does|did|can|could|would|will|should|your|my|this|that|these|those|about|between|than|as|you|i|we|they|it|not|very|more)$/;
+const FILLER = /^(ok|okay|um|uh|uhm|erm|ah|oh|hmm|yes|yeah|yep|well|so|right|alright|all right|thank you|thanks|thank you very much|good|hello|hi|now|da|vang|a|u|roi)$/;
+const VI_START = /^(tai sao|vi sao|cau hoi thu|cho (thay|co) hoi|con mot cau|the con|em (hay|co the)|lam sao|lam the nao)\b/;
+const bare = w => stripDia(w).toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/[^a-z0-9'%.]+/g, "").replace(/\.+$/, "");
 
-  if (oos) {
-    h += '<div class="st-oos-box"><b>' + esc(oos.title) + '</b><p>1. ' + esc(oos.l1) + '</p><p>2. ' + esc(oos.l2) + '</p><small>' + esc(oos.vi) + '</small></div>';
-    if (sug.length) {
-      h += '<div class="st-label" style="margin-top:4px">Thẻ ngữ cảnh tham khảo (không trả lời trực tiếp)</div><div class="st-sug">' + sug.slice(0, 2).map(x =>
-        '<button type="button" data-card="' + x.c.id + '" style="--tc:' + TOPIC[x.c.topic].color + '">' + esc(x.c.q) + '<small>' + TOPIC[x.c.topic].name + ' · ' + esc(x.c.l1) + '</small></button>').join("") + '</div>';
-    }
-  } else if (sug.length) {
-    h += renderInlineCard(sug[0], "Gợi ý trả lời ngay");
-    // Nếu có vế thứ 2 rõ ràng (câu hỏi kép): bung sẵn thẻ #2 để chị không bỏ sót!
-    const dual = sug.length > 1 && sug[1].sc >= 4.2 && sug[1].sc >= sug[0].sc * 0.52;
-    if (dual) {
-      h += renderInlineCard(sug[1], "Vế 2 câu hỏi kép");
-    }
-    const rest = dual ? sug.slice(2) : sug.slice(1);
-    if (rest.length) {
-      h += '<div class="st-label" style="margin-top:4px">Hoặc thẻ gần giống</div><div class="st-sug">' + rest.map(x =>
-        '<button type="button" data-card="' + x.c.id + '" style="--tc:' + TOPIC[x.c.topic].color + '">' + esc(x.c.q) + '<small>' + TOPIC[x.c.topic].name + ' · ' + esc(x.c.l1) + '</small></button>').join("") + '</div>';
-    }
-  } else if (cl.label !== "u") {
-    h += '<div class="st-oos-box"><b>Chưa khớp chắc với 25 thẻ</b><p>That is a thoughtful question. Let me note it carefully and address it in the revised proposal before 18 January.</p><small>Chọn chủ đề bên cạnh nếu đoán được ý, hoặc bấm “Chưa rõ câu hỏi” để xin thêm 5 giây.</small></div>';
-  }
-  h += '<div class="st-row"><button type="button" class="st-btn st-primary" data-save="' + wantNoteType + '">Ghi vào ' + (wantNoteType === "g" ? "Góp ý" : "Câu hỏi") + '</button>'
-    + '<button type="button" class="st-btn" data-save="' + (wantNoteType === "g" ? "q" : "g") + '">Ghi vào ' + (wantNoteType === "g" ? "Câu hỏi" : "Góp ý") + '</button>'
-    + '<button type="button" class="st-btn st-unclear-sm" data-clar="1">Chưa rõ câu hỏi</button></div>';
-  box.innerHTML = h; box.hidden = false;
-  clearTimeout(autoSaveTimer);
-  if (S.autoSaveQa !== false && (cl.label === "q" || cl.label === "g" || cl.label === "m") && raw.length >= 12 && raw !== lastAutoSavedRaw) {
-    autoSaveTimer = setTimeout(() => {
-      if ($("#st-q-input").value.trim() === raw && raw !== lastAutoSavedRaw) {
-        lastAutoSavedRaw = raw;
-        addNote(wantNoteType, raw);
+/* Cắt một đoạn nói liền thành từng câu, dựa vào chỗ mở đầu câu hỏi. */
+function splitUtter(text, breaks){
+  const out = [], brk = new Set(breaks || []);
+  let wi = 0;
+  const ws = String(text).trim().split(/\s+/).filter(Boolean).map(w => ({ w, b: bare(w), i: wi++ }));
+  let seg = [];
+  const flush = () => { if (seg.length) out.push(seg.map(x => x.w).join(" ")); seg = []; };
+  ws.forEach((x, i) => {
+    const n1 = (ws[i + 1] || {}).b || "", n2 = (ws[i + 2] || {}).b || "", prev = seg.length ? seg[seg.length - 1] : null;
+    if (prev) {
+      const hard = /[?!]$/.test(prev.w) || (/\.$/.test(prev.w) && !/\d\.$/.test(prev.w)) || (brk.has(i) && !DANGLE.test(prev.b));
+      const lead = LINKS.test(prev.b) ? 1 : 0;
+      const forMe = /^(me|us)$/.test(prev.b) && /^(for|with)$/.test((seg[seg.length - 2] || {}).b || "");   // "... for me | what is ..."
+            // "... and | why ..." -> đưa "and" sang câu sau
+      const body = seg.length - lead, before = lead ? (seg[seg.length - 2] || { b: "" }).b : prev.b;
+      const lw = seg.map(s => W_START.test(s.b)).lastIndexOf(true);
+      const hasWh = lw >= 0 && !seg.slice(lw + 1).some(s => /^(is|are|was|were|do|does|did|will|would|can|could|should)$/.test(s.b));
+      const cond = /^(if|when|since|because|although|while|given|suppose)$/.test(seg[0].b) && !seg.some(s => W_START.test(s.b));
+      const wh = W_START.test(x.b) && W_SECOND.test(n1);
+      const aux = AUX.test(x.b) && /^(you|we|they|it|there)$/.test(n1) && !hasWh && !(seg.length === lead);
+      const vi = VI_START.test([x.b, n1, n2, (ws[i + 3] || {}).b || ""].join(" "));
+      if (hard) flush();
+      else if ((wh || aux || vi) && body >= 3 && !cond && (forMe || !(aux ? /^(if|that|whether|and\/or|reason)$/ : EMBED).test(before))) {
+        const carry = lead ? seg.pop() : null;
+        flush(); if (carry) seg.push(carry);
       }
-    }, 1800);
-  }
+    }
+    seg.push(x);
+  });
+  flush();
+  return out;
 }
+function cleanUtter(t){
+  let s = t.trim(), p;
+  do { p = s; s = s.replace(/^(ok|okay|um|uh|uhm|erm|ah|oh|hmm|yes|yeah|well|alright|right|so|and|then|now|also)[\s,.]+(?=\S+\s+\S+)/i, ""); } while (s !== p);
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+const startsQ = t => { const w = cleanUtter(t).split(/\s+/).map(bare); return (W_START.test(w[0]) || (AUX.test(w[0]) || /^(is|does|should|may|tell|explain)$/.test(w[0])) && w.length > 1) || VI_START.test(w.slice(0, 4).join(" ")); };
+
+/* Chị đang trả lời mà mic còn mở: câu nào trùng lời trong bài / trong thẻ thì bỏ qua. */
+const OWN = new Set();
+const grams = t => { const k = tokenize(normalizeAsr(t)), o = []; for (let i = 0; i + 2 < k.length; i++) o.push(k[i] + " " + k[i+1] + " " + k[i+2]); return o; };
+FLAT.forEach(f => grams(f.en).forEach(g => OWN.add(g)));
+D.cards.forEach(c => [c.l1, c.l2, c.l3].forEach(t => grams(t).forEach(g => OWN.add(g))));
+[ "Thank you, that is a helpful point.", "I will consider it and revise the Proposal before 18 January." ].forEach(t => grams(t).forEach(g => OWN.add(g)));
+OOS_RULES.forEach(r => [r.l1, r.l2].forEach(t => grams(t).forEach(g => OWN.add(g))));
+function isOwnVoice(t){
+  const g = grams(t); if (g.length < 3 || startsQ(t)) return false;
+  return g.filter(x => OWN.has(x)).length / g.length >= 0.5;
+}
+
+/* Không có thẻ khớp: lấy chính câu trong bài chị đã viết ra làm phao. */
+const LINE_ST = FLAT.map(f => new Set(tokenize(normalizeAsr(f.en)).filter(w => !CARD_STOP.has(w) && w.length > 2).map(stemEn)));
+const LST_DF = Object.create(null);
+LINE_ST.forEach(s => s.forEach(t => { LST_DF[t] = (LST_DF[t] || 0) + 1; }));
+function scriptLines(raw){
+  const q = [...new Set(tokenize(normalizeAsr(raw)).filter(w => !CARD_STOP.has(w) && w.length > 2).map(stemEn))];
+  return LINE_ST.map((s, k) => {
+    let sc = 0, n = 0; q.forEach(t => { if (s.has(t)) { n++; sc += Math.log((NFLAT + 1) / (LST_DF[t] + 0.5)); } });
+    return { k, sc, n };
+  }).filter(x => x.n >= 2 && x.sc >= 5).sort((a, b) => b.sc - a.sc).slice(0, 2).sort((a, b) => a.k - b.k).map(x => FLAT[x.k]);
+}
+const stemsOf = t => new Set(tokenize(normalizeAsr(t)).filter(w => !STOP.has(w)).map(stemEn));
+function sameQ(a, b){
+  const A = stemsOf(a), B = stemsOf(b); if (!A.size || !B.size) return false;
+  let n = 0; A.forEach(x => { if (B.has(x)) n++; });
+  return n / Math.min(A.size, B.size) >= 0.8 && n / Math.max(A.size, B.size) >= 0.6;
+}
+function judge(text, ctx){
+  let sug = suggestCards(text), oos = analyzeQueryOos(text);
+  if (!oos && ctx && (!sug.length || sug[0].sc < 3.4)) { const s2 = suggestCards(ctx + " " + text); if (s2.length && (!sug.length || s2[0].sc > sug[0].sc + 1)) sug = s2; }
+  const cl = classify(text);
+  if (cl.label === "g" && cl.conf < 0.5 && sug.length) cl.label = "q";      // không có dấu hiệu góp ý nào, lại khớp thẻ: coi là câu hỏi
+  return { cl, sug, oos };
+}
+/* Dựng lại danh sách câu từ các chunk */
+function buildItems(){
+  const raw = [];
+  qz.chunks.forEach(ch => splitUtter(ch.text, ch.breaks).forEach((t, pi) => {
+    const last = raw[raw.length - 1], gap = last ? (pi ? 0 : ch.t0 - last.t1) : 1e9;
+    const lw = last ? last.text.split(/\s+/) : [], lastOpen = last && (DANGLE.test(bare(lw[lw.length - 1])) || lw.length < 3);
+    const join = last && !pi && !last.typed && !ch.typed && !/[?!.]$/.test(last.text)
+      && ((lastOpen && gap < 4000) || (!startsQ(t) && gap < QG));
+    if (join) { last.text += " " + t; last.t1 = ch.t1; last.live = ch.live; }
+    else raw.push({ key: ch.id + ":" + pi, text: t, t0: ch.t0, t1: ch.t1, live: ch.live, typed: ch.typed });
+  }));
+  const items = []; let ctx = null;
+  raw.forEach((r, ri) => {
+    r.live = r.live && ri === raw.length - 1;
+    const text = cleanUtter(r.text), n = text.split(/\s+/).length;
+    if (!text || FILLER.test(stripDia(text).toLowerCase().replace(/[.,!?]/g, "")) || (!r.typed && isOwnVoice(text))) return;
+    const j = judge(text, ctx && r.t0 - ctx.t1 < 4000 ? ctx.text : ""), top = j.sug[0] ? j.sug[0].sc : 0;
+    const real = r.typed || j.oos || j.cl.label === "q" || j.cl.label === "m" || (j.cl.label === "g" && j.cl.conf >= 0.5) || (n >= 4 && top >= 4.2);
+    if (!real || (n < 3 && !r.typed)) { ctx = { text, t1: r.t1 }; return; }
+    const dup = items.slice(-4).find(x => sameQ(x.text, text));
+    if (dup) {
+      dup.count++; dup.t1 = r.t1; dup.live = r.live;
+      // lần nhắc lại rõ hơn (mở đầu đúng dạng câu hỏi hoặc khớp thẻ tốt hơn) thì thay bản nghe méo
+      const q0 = startsQ(dup.text), q1 = startsQ(text);
+      if (q1 !== q0 ? q1 : top > (dup.sug[0] ? dup.sug[0].sc : 0)) Object.assign(dup, j, { text });
+      ctx = null; return;
+    }
+    items.push({ key: r.key, text, ctx: ctx && r.t0 - ctx.t1 < 4000 ? ctx.text : "", t0: r.t0, t1: r.t1, live: r.live, typed: r.typed, count: 1, ...j });
+    ctx = null;
+  });
+  return items;
+}
+const qst = k => qz.st[k] || (qz.st[k] = {});
+const openItems = () => qz.items.filter(x => !qst(x.key).done);
+function refreshQa(){
+  const old = new Set(qz.items.map(x => x.key));
+  qz.items = buildItems();
+  qz.items.forEach(x => {                         // giữ thẻ đang hiện, tránh đổi qua đổi lại khi máy còn đang nghe
+    const s = qst(x.key), keep = s.card && x.sug.find(y => y.c.id === s.card);
+    if (s.pick) return;
+    if (!(keep && x.sug[0].c.id !== s.card && keep.sc >= x.sug[0].sc * 0.85)) s.card = x.sug[0] ? x.sug[0].c.id : null;
+  });
+  const cur = qz.items.find(x => x.key === qz.focus);
+  const fresh = qz.items.filter(x => !old.has(x.key)).pop();
+  if (!cur) { const o = openItems(); qz.focus = o.length ? o[0].key : (qz.items.length ? qz.items[qz.items.length - 1].key : null); }
+  else if (fresh && fresh !== cur && !qz.pin && (qst(cur.key).done || fresh.typed || fresh.t0 - cur.t1 > 20000)) {
+    qst(cur.key).done = true; qz.focus = fresh.key;   // cách xa trên 20 giây: chị đã trả lời câu trước rồi
+  }
+  renderQueue(); renderFocus(); scheduleSave();
+}
+function scheduleSave(){
+  clearTimeout(qz.tm);
+  qz.tm = setTimeout(() => {
+    if (S.autoSaveQa === false) return;
+    let ch = false;
+    qz.items.forEach(x => {
+      if (Date.now() - x.t1 < 2000 && !x.typed) return;
+      const s = qst(x.key), type = x.cl.label === "g" || x.cl.label === "m" ? "g" : "q";
+      const note = s.note && S.notes.find(n => n.id === s.note);
+      if (note) { if (note.text !== x.text) { note.text = x.text; ch = true; } }
+      else if (!s.note) { s.note = pushNote(type, x.text); ch = true; }
+    });
+    if (ch) { save(); renderNotes(); }
+  }, 2200);
+}
+/* mic đưa chữ vào đây: list = [{text, final}] của phiên nghe hiện tại */
+function feedQa(list){
+  const now = Date.now(), pre = "m" + qz.sess + "-";
+  list.forEach((r, i) => {
+    const id = pre + i; let ch = qz.chunks.find(c => c.id === id);
+    const text = r.text.trim(); if (!text) return;
+    if (!ch) { ch = { id, text: "", t0: now, t1: now, breaks: [] }; qz.chunks.push(ch); }
+    if (ch.text !== text) {
+      const n = ch.text ? ch.text.split(/\s+/).length : 0;
+      if (n && now - ch.t1 > QG && text.split(/\s+/).length > n) ch.breaks.push(n);   // iPhone gộp mọi thứ làm một: tự đánh dấu chỗ ngừng
+      ch.text = text; ch.t1 = now;
+    }
+    ch.live = !r.final;
+  });
+  refreshQa();
+}
+function nextQ(){
+  if (qz.focus) qst(qz.focus).done = true;
+  qz.pin = false;
+  const o = openItems();
+  if (o.length) qz.focus = o[0].key; else toast("Đã xong mọi câu. Đang chờ câu tiếp theo.");
+  renderQueue(); renderFocus();
+}
+const LAB = { q: ["CÂU HỎI", "q"], g: ["GÓP Ý", "g"], m: ["GÓP Ý DẠNG CÂU HỎI", "m"], u: ["CHƯA RÕ", "u"] };
+const setHtml = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+function renderQueue(){
+  const box = $("#st-queue"), n = openItems().length;
+  $("#st-queue-l").textContent = qz.items.length ? "Hàng đợi · còn " + n + " câu chưa trả lời" : "Hàng đợi câu hỏi";
+  setHtml(box, qz.items.length ? qz.items.map((x, i) => {
+    const s = qst(x.key), c = CARD[s.card], on = x.key === qz.focus;
+    const ans = x.oos ? x.oos.l1 : c ? openLine(c, x.text) : x.cl.label === "g" ? "Cảm ơn thầy, nhắc lại ý, hẹn sửa Proposal." : "Chạm để xem gợi ý.";
+    return '<li><button type="button" class="st-qi' + (on ? " on" : "") + (s.done ? " done" : "") + '" data-q="' + x.key + '"' + (on ? ' aria-current="true"' : "") + '><b>' + (s.done ? "✓" : i + 1) + '</b><span>'
+      + esc(x.text) + (x.count > 1 ? ' <em>×' + x.count + '</em>' : "") + (x.live ? ' <em class="lv">đang nghe</em>' : "") + '<small>' + esc(ans) + '</small></span></button></li>';
+  }).join("") : '<li class="st-empty">Thầy hỏi câu nào, câu đó hiện ở đây kèm câu trả lời.</li>');
+}
+/* Một thẻ gộp hai ý (chấm mù / ICC): chọn câu mở theo đúng điều thầy hỏi */
+function openLine(c, text){
+  const n = normalizeAsr(text || "");
+  if (c.id === "s3") {
+    if (/\b(low|lower|below|poor|disagree|not agree|don't agree|do not agree|different scores|thap)\b/.test(n)) return SL[9].lines[4].replace("If it is lower", "If the ICC is lower than point seven five");
+    if (/\b(icc|agree|agreement|reliab\w*|tin cay)\b/.test(n)) return SL[9].lines[3];
+  }
+  return c.l1;
+}
+function answerHtml(c, why, text){
+  const l1 = openLine(c, text), say = (c.say || []).map(r => SL[r[0] - 1].lines[r[1] - 1]).filter(s => s !== l1 && !(l1 !== c.l1 && s === SL[9].lines[4]));
+  return '<div class="st-ans" style="--tc:' + TOPIC[c.topic].color + '"><p class="st-ans-1">' + esc(l1) + '</p>'
+    + '<p class="st-ans-k">' + esc(c.l2) + '</p><p class="st-ans-k n">' + esc(c.l3) + '</p>'
+    + (say.length ? '<div class="st-say"><b>Nói thêm, đúng câu trong bài của chị</b>' + say.map(t => '<p>' + esc(t) + '</p>').join("") + '</div>' : "")
+    + '<small class="st-ans-src">' + esc(TOPIC[c.topic].name + " · " + c.q) + (why ? " · " + esc(why) : "") + '</small></div>';
+}
+function renderFocus(){
+  const box = $("#st-result"), x = qz.items.find(y => y.key === qz.focus);
+  if (!x) { box.hidden = true; box._h = ""; return; }
+  const s = qst(x.key), idx = qz.items.indexOf(x) + 1, [lt, lc] = LAB[x.cl.label === "u" && x.sug.length ? "q" : x.cl.label];
+  const c = CARD[s.card], hit = c && x.sug.find(y => y.c.id === c.id), sc = hit ? hit.sc : 0;
+  const lead = s.pick ? "chị tự chọn thẻ" : x.oos ? "ngoài dữ kiện đề xuất" : !c ? "chưa có thẻ khớp" : sc >= 5 ? "khớp chắc" : sc >= 3.4 ? "khớp khá" : "đoán, chị liếc lại";
+  const left = openItems().filter(y => y.key !== x.key).length;
+  let h = '<div class="st-res-head"><span class="st-chip ' + lc + '">Câu ' + idx + ' · ' + lt + '</span><span class="st-conf">' + lead + '</span><button type="button" class="st-btn st-primary st-nextq" data-next="1">' + (left ? "Xong, câu tiếp (" + left + ") →" : "Trả lời xong ✓") + '</button></div>'
+    + '<p class="st-asked">' + esc(x.text) + '</p>';
+  const isG = x.cl.label === "g" || x.cl.label === "m";
+  if (isG && !s.pick) h += '<div class="st-reply"><p>Thank you, that is a helpful point.</p><p>I will consider it and revise the Proposal before 18 January.</p></div>';
+  if (x.oos && !s.pick) h += '<div class="st-oos-box"><b>' + esc(x.oos.title) + '</b><p>' + esc(x.oos.l1) + '</p><p>' + esc(x.oos.l2) + '</p><small>' + esc(x.oos.vi) + '</small></div>';
+  else if (c) {
+    h += answerHtml(c, hit && hit.why, x.text);
+    const d = !s.pick && x.sug[0] && x.sug[0].c.id === c.id && x.sug[1];
+    if (d && d.sc >= 4.2 && d.sc >= x.sug[0].sc * 0.52) h += '<div class="st-label">Vế 2 của câu hỏi</div>' + answerHtml(d.c, d.why, x.text);
+  } else if (!isG) {
+    const ls = scriptLines(x.text);
+    h += ls.length
+      ? '<div class="st-ans" style="--tc:var(--st-mint)"><div class="st-say first"><b>Chưa có thẻ riêng. Câu gần nhất trong bài của chị</b>' + ls.map(f => '<p>' + esc(f.en) + '</p>').join("") + '</div></div>'
+      : '<div class="st-oos-box"><b>Chưa khớp với thẻ nào</b><p>That is a thoughtful question. Let me note it carefully and address it in the revised proposal before 18 January.</p><small>Chọn chủ đề bên dưới nếu đoán được ý, hoặc bấm “Chưa rõ câu hỏi”.</small></div>';
+  }
+  const alt = x.sug.filter(y => y.c.id !== s.card).slice(0, 2);
+  if (alt.length) h += '<div class="st-alt"><span>Không đúng ý?</span>' + alt.map(y => '<button type="button" class="st-btn st-small" data-pick="' + y.c.id + '">' + esc(y.c.short) + '</button>').join("") + '</div>';
+  h += '<div class="st-row"><button type="button" class="st-btn st-unclear-sm" data-clar="1">Chưa rõ câu hỏi</button></div>';
+  const moved = box.dataset.key !== x.key; box.dataset.key = x.key; box.hidden = false; setHtml(box, h);
+  if (moved) { const home = $("#st-qa-home"); if (getComputedStyle(home).gridTemplateColumns.trim().split(/\s+/).length < 2) home.scrollTop = Math.max(0, box.offsetTop - home.offsetTop - 8); else home.scrollTop = 0; }
+}
+$("#st-queue").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  qz.focus = b.dataset.q; qst(qz.focus).done = false; qz.pin = true; renderQueue(); renderFocus();
+});
 $("#st-result").addEventListener("click", e => {
-  const c = e.target.closest("[data-card]"); if (c) { openCard(c.dataset.card); return; }
-  const s = e.target.closest("[data-save]"); if (s && lastAnalysis) { addNote(s.dataset.save, lastAnalysis.raw); return; }
+  const p = e.target.closest("[data-pick]"); if (p) { const s = qst(qz.focus); s.card = p.dataset.pick; s.pick = true; renderQueue(); renderFocus(); return; }
+  if (e.target.closest("[data-next]")) { nextQ(); return; }
   if (e.target.closest("[data-clar]")) openClarify();
 });
+function analyze(){
+  const i = $("#st-q-input"), text = i.value.trim(); if (!text) return;
+  const now = Date.now(); qz.chunks.push({ id: "t" + (++qz.seq), text, t0: now, t1: now, typed: true });
+  i.value = ""; qz.pin = false; refreshQa();
+}
 $("#st-q-go").onclick = analyze;
-$("#st-q-clear").onclick = () => { $("#st-q-input").value = ""; $("#st-result").hidden = true; lastAnalysis = null; mic.base = ""; };
-$("#st-q-input").addEventListener("input", () => { clearTimeout(qaTm); qaTm = setTimeout(analyze, 700); });
+$("#st-q-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); analyze(); } });
+$("#st-q-clear").onclick = () => {
+  // Phiên nghe đang mở vẫn gửi lại chữ cũ, nên đổi sang phiên mới khi xoá
+  qz.chunks = []; qz.items = []; qz.st = Object.create(null); qz.focus = null; qz.pin = false; clearTimeout(qz.tm);
+  $("#st-q-input").value = ""; $("#st-q-live").textContent = ""; renderQueue(); renderFocus();
+  if (mic.mode === "qa" && mic.want) micStart("qa");
+};
 
 /* ====================== GHI CHÚ ====================== */
+function pushNote(type, text){
+  const id = Date.now() + Math.random().toString(36).slice(2, 6);
+  S.notes.push({ id, t: new Date().toISOString(), type, text }); return id;
+}
 function addNote(type, text){
   text = String(text || "").trim(); if (!text) { toast("Chưa có nội dung để ghi"); return; }
-  S.notes.push({ id: Date.now() + Math.random().toString(36).slice(2, 6), t: new Date().toISOString(), type, text });
+  pushNote(type, text);
   save(); renderNotes(); toast("Đã ghi vào " + (type === "g" ? "Góp ý" : "Câu hỏi"));
 }
 function hhmm(iso){ const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
@@ -7659,7 +7854,7 @@ let prevOverflow = "";
 function openStage(){
   root.hidden = false; root.removeAttribute("aria-hidden");
   prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
-  renderSlide(); renderClock(); renderNotes(); showQa("home");
+  renderSlide(); renderClock(); renderNotes(); renderQueue(); showQa("home");
   setMic("off");
   if (S.wake !== false) wakeOn();
   root.focus({ preventScroll: true });
@@ -7699,10 +7894,11 @@ root.addEventListener("keydown", e => {
     if (k === "ArrowRight") $("#st-cv-next").click();
     else if (k === "ArrowLeft") $("#st-cv-prev").click();
   }
+  else if (curTab === "qa" && (k === "ArrowRight" || k === "ArrowDown")) { e.preventDefault(); nextQ(); }
   if (k === "m" || k === "M") $("#st-mic").click();
 });
 
-window.RMAL_STAGE = { open: openStage, close: closeStage, setPos, state: () => ({ pos: S.pos, slide: curSlide() + 1, line: FLAT[S.pos].i, mic: mic.state, tab: curTab }), _follow: followVoice, _classify: classify, _suggest: suggestCards, _oos: analyzeQueryOos, _norm: normalizeAsr };
+window.RMAL_STAGE = { open: openStage, close: closeStage, setPos, state: () => ({ pos: S.pos, slide: curSlide() + 1, line: FLAT[S.pos].i, mic: mic.state, tab: curTab }), _script: (text, fin) => feedScript(tokenize(normalizeAsr(text)), fin), _split: splitUtter, _qa: () => qz.items.map(x => ({ text: x.text, n: x.count, label: x.cl.label, oos: x.oos && x.oos.id, card: qst(x.key).card, done: !!qst(x.key).done, focus: x.key === qz.focus })), _classify: classify, _suggest: suggestCards, _oos: analyzeQueryOos, _norm: normalizeAsr };
 })();
 
 </script>
