@@ -32,7 +32,7 @@ window.TERMS = [
 ["conv","Convenience sample","Mẫu thuận tiện",[7,13],"Chọn người dễ tiếp cận, không chọn ngẫu nhiên từ mọi trường.","It is a convenience sample because I teach both classes, so I cannot generalize to all schools.","Hai lớp 6 mình đang dạy ở một trường tại Lâm Đồng.",""],
 ]],
 ["Lý thuyết và cách đo", [
-["scaf","Scaffolding","Hỗ trợ rồi rút dần",[4],"Giúp nhiều lúc đầu, bớt dần, tới khi học sinh tự làm được.","Scaffolding means giving support first, then slowly taking it away.","Tuần 1–4 đủ khung “I play ___ at break time.”, tuần 5–7 gợi ý ngắn, tuần 8–10 không có khung. Nguồn: Wood, Bruner và Ross (1976).",""],
+["scaf","Scaffolding","Hỗ trợ rồi rút dần",[4],"Hỗ trợ tạm thời cho phần người học chưa tự làm được, rồi bớt dần.","Scaffolding is temporary help with what learners cannot yet do alone. Then we slowly take it away.","Tuần 1–4 đủ khung “I play ___ at break time.”, tuần 5–7 gợi ý ngắn, tuần 8–10 không có khung. Khái niệm: Wood, Bruner và Ross (1976). Các giai đoạn rút khung: Nguyen và AlSaqqaf (2023).",""],
 ["out","Output Hypothesis","Giả thuyết đầu ra",[4],"Khi phải tự nói ra, người học có thể để ý tới ngữ pháp hơn là chỉ nghe hiểu.","Swain suggests that producing language may push learners to notice grammar.","Em đáp “Football.” thì không cần động từ. Phải nói cả câu mới nhận ra cần “I play”.",""],
 ["skill","Skill Acquisition","Thuyết hình thành kỹ năng",[4],"Luyện đi luyện lại thì làm nhanh hơn và ít phải nghĩ hơn.","With repeated practice, speaking becomes faster and more automatic.","10 phút mỗi tiết, 30 tiết. Nguồn: DeKeyser (2007).",""],
 ["ASU","AS-unit","Analysis of Speech unit",[9],"Đơn vị để cắt lời nói ra mà phân tích: một mệnh đề độc lập, hoặc một phần chưa thành mệnh đề, kèm mệnh đề phụ nếu có.","The AS-unit helps me separate a phrase from a clause when I score speech.","“Play football.” chỉ là cụm, được 1 điểm. “I plays football at break.” đã có chủ ngữ và động từ nên được 2 điểm. Nguồn: Foster et al. (2000).","Mình phỏng theo để đặt ranh giới giữa điểm 1 và 2, không phải thang gốc của họ."],
@@ -65,7 +65,7 @@ window.TERMS_EN = {
   "pilot": ["A small trial run", "Half will take Form A first and half Form B first (counterbalancing), to check that the two forms are equally difficult."],
   "fid": ["Did the teaching follow the plan?", "30 lessons over 10 weeks. Any missed lesson is recorded and made up."],
   "conv": ["Participants who are easy to reach", "Two Grade 6 classes that I teach at one school in Lâm Đồng."],
-  "scaf": ["Support that is gradually removed", "Weeks 1 to 4: the full frame “I play ___ at break time.” Weeks 5 to 7: short cues. Weeks 8 to 10: no frame. (Wood, Bruner & Ross, 1976)"],
+  "scaf": ["Temporary help with what learners cannot yet do alone", "Weeks 1 to 4: the full frame “I play ___ at break time.” Weeks 5 to 7: short cues. Weeks 8 to 10: no frame. The idea is from Wood et al. (1976). The fading stages follow Nguyen and AlSaqqaf (2023)."],
   "out": ["Swain’s Output Hypothesis", "A student who answers “Football.” needs no verb. Saying a full sentence shows the need for “I play”."],
   "skill": ["Skill Acquisition Theory", "10 minutes per lesson for 30 lessons. (DeKeyser, 2007)"],
   "ASU": ["Analysis of Speech unit", "In my rubric, “Play football.” is only a phrase: score 1. “I plays football at break.” has a subject and a verb: score 2. The clause boundary is adapted from Foster et al. (2000)."],
