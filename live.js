@@ -411,8 +411,13 @@ function boot() {
   function hinhSlide() {
     const fr = $("#st-slideimg iframe"); if (!fr || !fr.classList.contains("on")) return;
     const w = fr.contentWindow;
-    if (w !== hinhW) { hinhW = w; hinhP = ""; hinhGui = w.postMessage.bind(w); w.postMessage = (m, o) => { if (!(m && m.rmalStep && projOn())) hinhGui(m, o); }; }
-    const k = projOn() ? P.join() : ""; if (k !== hinhP) { hinhP = k; if (k) hinhGui({ rmalStep: P }, "*"); }
+    if (w !== hinhW) {
+      hinhW = w; hinhP = ""; const goc = w.postMessage.bind(w);
+      // gửi thẳng sự kiện vào khung: Safari/iPad không coi tin nhắn gửi hộ là của trang này, nên khung bỏ qua và đứng ở slide cũ
+      hinhGui = m => w.dispatchEvent(new w.MessageEvent("message", { data: m, source: window }));
+      w.postMessage = (m, o) => { if (m && m.rmalStep) { if (!projOn()) hinhGui(m); } else goc(m, o); };
+    }
+    const k = projOn() ? P.join() : ""; if (k !== hinhP) { hinhP = k; if (k) hinhGui({ rmalStep: P }); }
   }
   const NAMES = { wood1976: "Wood et al. 1976", swain1985: "Swain 1985", dekeyser2007: "DeKeyser 2007", rahayu2026: "Rahayu et al. 2026", pankeaw2026: "Pankeaw & Roungda", nguyen2023: "Nguyen & AlSaqqaf", purba2021: "Purba & Zaki", extra_studies: "Nghiên cứu dự phòng", macalister2025: "Macalister & Thao", nguyen2020: "Nguyen 2020", proposal_gap: "Đề cương 2.3: khoảng trống", sgk6: "SGK Global Success 6", foster2000: "AS-unit: Foster 2000", rubric03: "Thang chấm 0–3", proposal_blind: "Đề cương 3.3: chấm mù", kooli2016: "ICC: Koo & Li 2016" };
   /* nguồn của slide: phím 1, 2, 3… hoặc bấm nút; bấm lại thì đóng */
