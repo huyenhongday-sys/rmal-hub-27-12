@@ -10,7 +10,7 @@ window.TERMS = [
 ["r","r","Effect size r",[5],"Một cách ghi độ lớn ảnh hưởng, từ 0 tới 1. Mốc thường dùng của Cohen: .10 nhỏ, .30 vừa, .50 lớn.","Here, r is an effect size. Point four two is a medium effect by Cohen's guideline.","Nguyen và AlSaqqaf (2023): r = .42, nhóm học scaffolding tăng từ 5.5 lên 6.7.","Mốc của Cohen chỉ để tham khảo."],
 ["d","Cohen’s d","Khoảng cách hai trung bình",[5],"Lấy hiệu hai điểm trung bình chia cho độ lệch chuẩn. Mốc thường dùng: .20 nhỏ, .50 vừa, .80 lớn.","Cohen's d shows the gap between two means in standard deviation units.","Pankeaw và Roungda (2026) báo cáo d lớn, p < .001.",""],
 ["eta","partial η²","Partial eta-squared",[10],"Sau khi tính tới điểm pre-test, việc ở lớp nào giải thích được bao nhiêu phần khác biệt điểm còn lại. Mốc thường dùng: .01 nhỏ, .06 vừa, .14 lớn.","Partial eta-squared shows how much of the remaining difference in post-test scores is linked to the class, after the pre-test is taken into account.","Ví dụ giả định: partial η² = .06 nghĩa là khoảng 6% phần khác biệt còn lại gắn với lớp. Mình đọc con số này sau khi chạy ANCOVA trong JASP.","Mình có một lớp mỗi nhóm nên con số này gồm cả ảnh hưởng của lớp lẫn của routine."],
-["CI","95% CI","Confidence interval, khoảng tin cậy",[10],"Một khoảng giá trị hợp lý cho con số thật. Khoảng hẹp là ước lượng chính xác, khoảng rộng là còn mơ hồ.","A confidence interval gives a range of plausible values for the true result. A narrow range means a more precise estimate.","Mình báo cáo 95% CI cho ICC và cho mức chênh giữa hai lớp. Ví dụ giả định: ICC = .82, 95% CI [.74, .88].",""],
+["CI","95% CI","Confidence interval, khoảng tin cậy",[10],"Một khoảng giá trị hợp lý cho con số thật. Khoảng hẹp là ước lượng chính xác, khoảng rộng là còn mơ hồ.","A confidence interval gives a range of plausible values for the true result. A narrow range means a more precise estimate.","Mình báo cáo 95% CI cho ICC và cho mức chênh giữa hai lớp. Ví dụ giả định: ICC = .82, 95% CI [.77, .87].",""],
 ]],
 ["Phép kiểm trong bài", [
 ["ANCOVA","ANCOVA","Analysis of covariance",[10,13],"So điểm post-test của hai lớp sau khi đã tính tới việc hai lớp xuất phát khác nhau ở pre-test.","ANCOVA compares the two classes on the post-test after adjusting for their pre-test scores.","Ví dụ giả định: lớp 6/1 vào học đã khá hơn 6/2. So thẳng post-test thì không công bằng, ANCOVA chỉnh phần chênh lúc đầu rồi mới so.","ANCOVA không tách được ảnh hưởng của lớp với ảnh hưởng của routine."],
@@ -48,8 +48,8 @@ window.TERMS_EN = {
   "es": ["How large a difference is", "Rahayu et al.: effect size = .42. My study will report partial eta-squared."],
   "r": ["Effect size r", "Nguyen & AlSaqqaf (2023): r = .42. The scaffolding group rose from 5.5 to 6.7."],
   "d": ["Distance between two means", "Pankeaw & Roungda (2026) reported a large d, p < .001."],
-  "eta": ["Partial eta-squared", "Hypothetical example: partial η² = .06 means about 6% of the remaining difference is linked to the class. I will read it after running ANCOVA in JASP."],
-  "CI": ["95% confidence interval", "I will report 95% CIs for the ICC and for the difference between the classes. Hypothetical example: ICC = .82, 95% CI [.74, .88]."],
+  "eta": ["Partial eta-squared", "Hypothetical example: partial η² = .06 means about 6% of the variation left after the pre-test is linked to which class the student is in. I will read it after running ANCOVA in JASP."],
+  "CI": ["95% confidence interval", "I will report 95% CIs for the ICC and for the difference between the classes. Hypothetical example: ICC = .82, 95% CI [.77, .87]."],
   "ANCOVA": ["Analysis of covariance", "Hypothetical example: Class 6/1 starts stronger than 6/2. Comparing post-tests directly would be unfair, so ANCOVA adjusts for the starting gap first."],
   "cov": ["A score used for adjustment", "In my study, the covariate is the pre-test score, measured with Form A."],
   "ICC": ["Intraclass correlation coefficient", "A colleague and I will score about 180 recordings. If the ICC is below .75, we will discuss the descriptors, practise on pilot recordings, and score again independently."],
@@ -68,6 +68,6 @@ window.TERMS_EN = {
   "scaf": ["Support that is gradually removed", "Weeks 1 to 4: the full frame “I play ___ at break time.” Weeks 5 to 7: short cues. Weeks 8 to 10: no frame. (Wood, Bruner & Ross, 1976)"],
   "out": ["Swain’s Output Hypothesis", "A student who answers “Football.” needs no verb. Saying a full sentence shows the need for “I play”."],
   "skill": ["Skill Acquisition Theory", "10 minutes per lesson for 30 lessons. (DeKeyser, 2007)"],
-  "ASU": ["Analysis of Speech unit", "“Play football.” is only a phrase: score 1. “I plays football at break.” has a subject and a verb: score 2. (Foster et al., 2000)"],
+  "ASU": ["Analysis of Speech unit", "In my rubric, “Play football.” is only a phrase: score 1. “I plays football at break.” has a subject and a verb: score 2. The clause boundary is adapted from Foster et al. (2000)."],
   "rub": ["The scale for each answer", "A student with six answers scored 2 or 3 has six complete answers out of ten."]
 };
