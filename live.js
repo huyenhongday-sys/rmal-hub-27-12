@@ -122,6 +122,12 @@ const CSS = `
 .lv-tn-list b{display:inline-block;min-width:18px;margin-right:7px;border-radius:5px;background:#313748;text-align:center}
 .lv-tn-list button[aria-pressed="true"]{background:#F5D77E;color:#251A31}.lv-tn-list button[aria-pressed="true"] b{background:#251A31;color:#F5D77E}
 .lv-tn-card p,.lv-dlg.lv-tn .lv-tn-card p{margin:0 0 6px;color:#EFEBE1;font-size:17px;line-height:1.55}.lv-dlg.lv-tn .lv-tn-card .full{color:#AEB3C4;margin-bottom:12px}.lv-dlg.lv-tn .lv-tn-card .say{color:#F5D77E}
+.lv-pick[open]{width:min(1000px,94vw);max-width:none;max-height:92vh;box-sizing:border-box;padding:18px 20px;overflow:auto}
+.lv-pick-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lv-pick button{padding:5px;border:2px solid #313748;border-radius:11px;background:#252A39;color:#EFEBE1;text-align:left;cursor:pointer}
+.lv-pick button[aria-current="true"]{border-color:#F5D77E}.lv-pick button:focus-visible{outline:3px solid #F5D77E}
+.lv-pick-a{display:block;aspect-ratio:16/9;border-radius:6px;background:#0D0F15 center/cover}
+.lv-pick small{display:block;margin-top:5px;font:500 12.5px/1.3 var(--st-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv-tn-x{grid-column:1/-1;justify-self:end;display:flex;gap:10px;align-items:center}.lv-tn-st{color:#F5D77E;font-size:14px}
 `;
 
@@ -134,7 +140,7 @@ function boot() {
   const bar = document.createElement("div"); bar.className = "lv"; bar.innerHTML =
     '<button type="button" class="st-btn st-small" id="lv-proj">Mở màn chiếu</button><button type="button" class="st-btn st-small" id="lv-phone">Ghép điện thoại</button>'
     + '<div class="lv-seg" role="group" aria-label="Slide trên màn chiếu đi theo"><button type="button" data-m="ban" title="Nói tới đâu ý hiện tới đó. Sang slide mới thì chị bấm.">Giọng + tay</button><button type="button" data-m="auto" title="Cả ý lẫn slide đều tự đi theo lời chị">Theo giọng</button><button type="button" data-m="tay" title="Chỉ đi khi chị bấm">Chỉ bấm tay</button></div>'
-    + '<button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
+    + '<button type="button" class="st-btn st-small" id="lv-chon" title="Nhảy tới slide bất kỳ (phím G)">Chọn slide · G</button><button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
     + '<div class="lv-seg" role="group" aria-label="Bộ nghe giọng chị"><button type="button" data-tai="chrome" title="Mặc định: chữ về nhanh nhất">Nghe: Chrome</button><button type="button" data-tai="parakeet" title="Thử: nghe giọng Việt và thuật ngữ đúng hơn, chữ có thể về chậm hơn">Parakeet (thử)</button></div><span class="lv-now" id="lv-now" role="status"></span>';
   $("#st-root .st-bar").after(bar);
   const evBox = document.createElement("div"); evBox.className = "lv-evs"; evBox.id = "lv-evs"; evBox.setAttribute("aria-label", "Nguồn của slide này, bấm phím số để mở");
@@ -317,6 +323,40 @@ function boot() {
     if (e.code !== "KeyT" || e.repeat || dlg.open || e.target.matches("input,textarea,select")) return;
     e.preventDefault(); e.stopImmediatePropagation(); openTerms();
   }, true);
+  /* ----- chọn slide: phím G hoặc nút; bấm ảnh, hoặc gõ số slide ----- */
+  const cdlg = document.createElement("dialog"); cdlg.className = "lv-dlg lv-pick"; cdlg.setAttribute("aria-label", "Chọn slide"); $("#st-root").append(cdlg);
+  let soGo = "", soTm = 0;
+  const den = i => { clearTimeout(soTm); soGo = ""; cdlg.close(); run({ c: "goto", s: i }); };
+  function openPick() {
+    cdlg.textContent = ""; soGo = "";
+    const here = projOn() ? P[0] : R.state().slide - 1, anh = document.querySelectorAll(".sl-thumb-grid[data-deck-idx]"), G = document.createElement("div"); G.className = "lv-pick-g";
+    SL.forEach((sl, i) => {
+      const b = document.createElement("button"), h = document.createElement("span"), t = document.createElement("small"); b.type = "button"; b.dataset.i = i; if (i === here) b.setAttribute("aria-current", "true");
+      h.className = "lv-pick-a"; if (anh[i]) h.style.backgroundImage = anh[i].style.backgroundImage;
+      t.textContent = (i + 1) + ". " + sl.title; b.append(h, t); b.onclick = () => den(i); G.append(b);
+    });
+    const c = document.createElement("p"); c.textContent = "Bấm vào slide, hoặc gõ số rồi Enter. Esc hay G để đóng."; cdlg.append(G, c); cdlg.showModal(); G.children[here].focus();
+  }
+  cdlg.onclick = e => { if (e.target === cdlg) cdlg.close(); };
+  $("#lv-chon").onclick = openPick;
+  addEventListener("keydown", e => {
+    if (nhuong || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!cdlg.open) {
+      if (e.code !== "KeyG" || e.repeat || document.querySelector("dialog[open]") || e.target.matches("input,textarea,select")) return;
+      e.preventDefault(); e.stopImmediatePropagation(); openPick(); return;
+    }
+    e.stopImmediatePropagation();   // đang chọn slide: phím không đẩy slide hay mở nguồn
+    const so = /^(?:Digit|Numpad)([0-9])$/.exec(e.code || ""), B = [...cdlg.querySelectorAll("[data-i]")], at = Math.max(0, B.indexOf(document.activeElement));
+    const di = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key];
+    if (e.code === "KeyG" || e.key === "Escape") { e.preventDefault(); clearTimeout(soTm); cdlg.close(); }
+    else if (so) {
+      e.preventDefault(); clearTimeout(soTm); soGo = (soGo + so[1]).slice(-2); if (+soGo > N) soGo = so[1];
+      if (+soGo >= 1) { B[+soGo - 1].focus(); if (+soGo * 10 > N) den(+soGo - 1); else soTm = setTimeout(() => den(+soGo - 1), 1200); }   // "1" còn chờ số thứ hai (10–14)
+    }
+    else if (di) { e.preventDefault(); clearTimeout(soTm); soGo = ""; B[Math.max(0, Math.min(B.length - 1, at + di))].focus(); }
+    else if (e.key === "Enter") { e.preventDefault(); den(at); }
+  }, true);
+  cdlg.addEventListener("close", () => { clearTimeout(soTm); soGo = ""; });
   /* ----- ghép điện thoại ----- */
   $("#lv-phone").onclick = async () => {
     const inf = await (await fetch("/info")).json(), L = inf.links;
