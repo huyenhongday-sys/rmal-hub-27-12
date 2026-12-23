@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Màn chiếu</title>
+<link rel="stylesheet" href="fonts.css"><script src="thuat_ngu.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#ink{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
+#black.on{opacity:1}
+#dot{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff2d2d 34%,rgba(255,45,45,.35) 60%,transparent 72%);opacity:0;transition:opacity .15s;pointer-events:none;will-change:transform}
+#dot.on{opacity:1}
+#full{position:fixed;inset:0;display:none;place-items:end center;padding-bottom:5vh;background:none;border:0;width:100%;cursor:pointer}
+#full span{background:#151822;color:#EFEBE1;font:600 18px/1.3 system-ui;padding:14px 22px;border-radius:12px}
+body.nho #full{display:grid}
+#term{position:fixed;inset:0;display:grid;place-items:center;background:rgba(22,14,30,.78);font-size:min(1vw,1.7778vh);pointer-events:none}
+#term[hidden]{display:none}
+#term article{width:76em;max-height:54em;overflow:hidden;background:#F5ECDC;color:#251A31;border-radius:1.6em;box-shadow:0 2em 5em rgba(0,0,0,.45)}
+#term header{background:#3D2352;color:#FBF3E4;padding:1.9em 4em 2em}
+#term h1{margin:0;font:600 6em/1.05 Fraunces,Georgia,serif;color:#F5D77E}
+#term header p{margin:.35em 0 0;font:500 2.4em/1.3 "Bricolage Grotesque",system-ui,sans-serif}
+#term .b{padding:2.2em 4em 2.4em;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+#term .say{margin:0;font:600 2.8em/1.36 Fraunces,Georgia,serif}
+#term h2{margin:1.3em 0 .35em;font-size:1.8em;color:#B0203A}
+#term .ex{margin:0;font-size:2.2em;line-height:1.42}
+</style></head><body>
+<iframe id="f" src="deck.html" title="Slide"></iframe><canvas id="ink"></canvas><div id="term" hidden role="dialog" aria-live="polite"><article><header><h1></h1><p></p></header><div class="b"><p class="say"></p><h2>Example</h2><p class="ex"></p></div></article></div><div id="black"></div><div id="dot"></div>
+<button id="full" type="button"><span>Kéo cửa sổ này sang máy chiếu rồi bấm vào đây để phủ kín màn hình</span></button>
+<script>
+const bc = new BroadcastChannel("rmal"), f = document.getElementById("f"), dot = document.getElementById("dot"), $ = i => document.getElementById(i);
+let up = false, want = null, evs = null, tm = 0, evWas = false, evKey = null, strokes = [], at = -1;
+const box = () => { const w = Math.min(innerWidth, innerHeight * 16 / 9), h = w * 9 / 16; return [(innerWidth - w) / 2, (innerHeight - h) / 2, w, h]; };
+function paint() {                                                   // nét vẽ theo khung slide 16:9, như tia laser
+  const c = $("ink"), g = c.getContext("2d"), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; g.scale(d, d);
+  const [x0, y0, w, h] = box(); g.lineCap = g.lineJoin = "round";
+  for (const s of strokes) {
+    g.globalAlpha = s.t === "hl" ? .42 : 1; g.lineWidth = w * (s.t === "hl" ? .022 : .0042); g.strokeStyle = s.c || (s.t === "hl" ? "#FFE14D" : "#FF4D8D");
+    g.beginPath(); s.pts.forEach((p, i) => g[i ? "lineTo" : "moveTo"](x0 + p[0] * w, y0 + p[1] * h)); g.stroke();
+  }
+}
+const wipe = () => { strokes = []; paint(); };
+const evOpen = () => { try { const m = f.contentDocument.getElementById("evModal"); return !!m && !m.hidden; } catch (e) { return false; } };
+const can = () => { if (!evWas) return null; const d = f.contentDocument, on = i => { const e = d.getElementById(i); return !!e && !e.hidden; }, tabs = d.querySelector(".ev-tabs, #evTabs");   // thẻ này có những nút nào
+  return { s: on("evSpot"), z: on("evZoom"), o: on("evScan"), t: !!tabs && !tabs.hidden }; };
+const say = hello => { evWas = evOpen(); if (!evWas) evKey = null; bc.postMessage({ here: 1, hello, evs, evOpen: evWas, evKey, evCan: can() }); };
+const put = () => { if (up && want) f.contentWindow.postMessage({ rmalStep: want }, "*"); };
+const shut = () => { if (evOpen()) f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); say(); };
+f.onload = () => {
+  up = true; f.contentDocument.documentElement.style.cursor = "none";
+  evs = [...f.contentDocument.querySelectorAll(".slide")].map(s => [...s.querySelectorAll(".ev-btn[data-ev]")].map(b => ({ k: b.dataset.ev, t: (b.textContent.trim() || b.dataset.ev).slice(0, 60) })));
+  put(); say(true); f.contentWindow.addEventListener("keydown", keys, true); bc.postMessage({ who: 1 });
+};
+/* ===== NGUỒN TỰ MỞ THEO LỜI: mở đúng cửa sổ dẫn chứng có sẵn (như phím 1, 2, 3), hết câu tự đóng ===== */
+let noiKey = null;
+function noi(k) {
+  if (!k) {
+    if (noiKey && evOpen() && evKey === noiKey) shut();
+    noiKey = null;
+    return;
+  }
+  noiKey = k;
+  moEv(k);
+}
+const moEv = k => { shut(); wipe(); f.contentWindow.openEvidence(k); evKey = k; say(); };
+function showTerm(k) {
+  const t = (window.TERMS || []).flatMap(x => x[1]).find(x => x[0] === k), en = t && (window.TERMS_EN || {})[k], box = $("term");
+  box.hidden = !en; if (!en) return;
+  [["h1", t[1]], ["header p", en[0]], [".say", t[5]], [".ex", en[1]]].forEach(([q, v]) => box.querySelector(q).textContent = v);
+}
+bc.onmessage = e => {
+  const m = e.data;
+  if ("term" in m) showTerm(m.term);
+  if (m.p) { if (m.p[0] !== at) { at = m.p[0]; wipe(); } want = m.p; put(); $("black").classList.toggle("on", !!m.black); }
+  if ("noi" in m && up) noi(m.noi);
+  if (m.ev && up) { noiKey = null; moEv(m.ev); }
+  if (m.evClose) { noiKey = null; shut(); wipe(); }
+  if (m.evKey && up && evOpen()) { f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: m.evKey, bubbles: true })); say(); }
+  if (m.ink) { let s = strokes.find(x => x.id === m.ink.id); if (!s) { s = { ...m.ink, pts: [] }; strokes.push(s); if (strokes.length > 60) strokes.shift(); } s.pts.push(...m.ink.pts); paint(); }
+  if (m.inkClear) wipe();
+  if (m.who) say(true);
+  if ("laser" in m) {
+    clearTimeout(tm); dot.classList.toggle("on", !!m.laser);
+    if (m.laser) {                                                     // toạ độ theo khung slide 16:9, không theo cửa sổ
+      const w = Math.min(innerWidth, innerHeight * 16 / 9), h = w * 9 / 16;
+      dot.style.transform = `translate(${(innerWidth - w) / 2 + m.laser[0] * w}px,${(innerHeight - h) / 2 + m.laser[1] * h}px) scale(${Math.max(1, w / 1100)})`;
+      tm = setTimeout(() => dot.classList.remove("on"), 2500);
+    }
+  }
+};
+const K = { ArrowRight: "next", PageDown: "next", " ": "next", ArrowLeft: "prev", PageUp: "prev", b: "black", B: "black", ".": "black" };
+function keys(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || !e.isTrusted) return;
+  if (e.key === "f" || e.key === "F") { full(); return; }
+  if (!$("term").hidden && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); bc.postMessage({ cmd: { c: "term", k: null } }); return; }
+  const so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
+  if (so) { e.preventDefault(); e.stopImmediatePropagation(); const x = (evs[at] || [])[so[1] - 1]; if (x && !e.repeat) { noiKey = null; if (evOpen() && evKey === x.k) { shut(); wipe(); } else moEv(x.k); } return; }
+  if (evOpen() && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); noiKey = null; shut(); wipe(); return; }
+  if (evOpen() && can() && can().t && ["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true })); say(); return; }
+  if (K[e.key]) { e.preventDefault(); e.stopImmediatePropagation(); bc.postMessage({ cmd: { c: K[e.key] } }); }
+}
+addEventListener("keydown", keys, true);
+const full = () => document.documentElement.requestFullscreen().catch(() => {});
+$("full").onclick = full;
+const size = () => document.body.classList.toggle("nho", !(document.fullscreenElement || (innerWidth >= screen.width - 2 && innerHeight >= screen.height - 2)));
+addEventListener("resize", () => { size(); paint(); }); document.addEventListener("fullscreenchange", size); setTimeout(size, 700);
+setInterval(() => say(), 1000); setInterval(() => { if (evOpen() !== evWas) say(); }, 200);
+addEventListener("pagehide", () => bc.postMessage({ bye: 1 }));
+if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {});
+</script></body></html>

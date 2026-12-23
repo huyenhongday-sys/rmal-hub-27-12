@@ -1,0 +1,461 @@
+/* Trình chiếu trực tiếp: nạp khi mở qua MO_TRINH_CHIEU.command, hoặc ở trang web trinh-chieu.html (RMAL_WEB: không có máy chủ, nên không có remote iPhone và Parakeet). */
+(() => {
+"use strict";
+const WEB = !!window.RMAL_WEB;
+const post = (u, b) => fetch(u, { method: "POST", body: b === undefined ? "" : b instanceof ArrayBuffer ? b : JSON.stringify(b) });
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ===== Tai nghe ngoài Chrome: Apple (dự phòng) và Parakeet (chị tự bật thử). Hub gọi y như bộ nghe của Chrome. ===== */
+const Native = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ear = { ok: false, pk: false, tai: store.get("rmal_tai") || "chrome", cur: null, hong: () => {} };
+const useEar = local => ear.tai === "parakeet" && ear.pk ? "parakeet" : ear.ok && (ear.tai === "apple" || !local) ? "apple" : "";
+function earMsg(m) {
+  const c = ear.cur; if (!c || m.n !== c.n) return;
+  const e = m.ear, rec = c.rec;
+  if (e.end || e.error) { earOff(c); if (c.eng === "parakeet") ear.hong(); rec.onend && rec.onend(); return; }
+  if (e.t === undefined) return;
+  c.seg[e.id] = Object.assign([{ transcript: e.t, confidence: 1 }], { isFinal: e.f });
+  if (e.t.trim()) rec.onspeechstart && rec.onspeechstart();
+  rec.onresult && rec.onresult({ results: c.seg.filter(Boolean), resultIndex: Math.max(0, c.seg.length - 1) });
+}
+function earOff(c) {
+  if (ear.cur === c) ear.cur = null;
+  c.dead = true; if (c.own) c.stream.getTracks().forEach(t => t.stop());
+  if (c.ctx) c.ctx.close().catch(() => {});
+  if (c.n) post("/ear/stop?n=" + c.n).catch(() => {});
+}
+async function earOn(rec, track, eng) {
+  if (ear.cur) earOff(ear.cur);
+  const c = ear.cur = { rec, eng, seg: [], n: 0, own: !track }, fail = er => { earOff(c); rec.onerror && rec.onerror({ error: er }); rec.onend && rec.onend(); };
+  try { c.stream = track ? new MediaStream([track]) : await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } }); }
+  catch (e) { fail(e.name === "NotFoundError" ? "audio-capture" : "not-allowed"); return; }
+  if (c.dead) { c.own && c.stream.getTracks().forEach(t => t.stop()); return; }
+  try { c.n = (await (await post("/ear/start" + (eng === "parakeet" ? "?e=parakeet" : ""))).json()).n; } catch (e) {}
+  if (!c.n) { if (eng === "parakeet") ear.hong(); fail("network"); return; }
+  if (c.dead) { post("/ear/stop?n=" + c.n); return; }
+  c.ctx = new AudioContext({ sampleRate: 16000 }); c.ctx.resume();
+  const pr = c.ctx.createScriptProcessor(2048, 1, 1); let line = Promise.resolve();
+  pr.onaudioprocess = ev => {
+    if (c.dead) return;
+    const f = ev.inputBuffer.getChannelData(0), o = new Int16Array(f.length);
+    for (let i = 0; i < f.length; i++) o[i] = Math.max(-1, Math.min(1, f[i])) * 32767;
+    line = line.then(() => c.dead || post("/ear/audio?n=" + c.n, o.buffer)).catch(() => {});
+  };
+  c.ctx.createMediaStreamSource(c.stream).connect(pr); pr.connect(c.ctx.destination); c.pr = pr;
+  rec.onstart && rec.onstart();
+}
+/* ===== Mic iPhone: tiếng từ remote về đây thành một đường tiếng, đưa vào bộ nghe thay mic laptop. Mất tiếng thì tự về mic laptop. ===== */
+const pm = { on: false, ctx: null, dest: null, t: 0, last: -1e5, mute: -1e5, doi: () => {} };
+function pmPcm(b64) {
+  const now = performance.now(); if (now - pm.mute < 1500) return;                 // vừa bấm tắt, bỏ mấy mẩu tiếng về trễ
+  pm.last = now;
+  if (!pm.ctx) {
+    pm.ctx = new AudioContext({ sampleRate: 16000 }); pm.dest = pm.ctx.createMediaStreamDestination();
+    const z = pm.ctx.createConstantSource(); z.offset.value = 0; z.connect(pm.dest); z.start();
+  }
+  if (pm.ctx.state !== "running") { pm.ctx.resume().catch(() => {}); return; }     // trang chưa được bấm lần nào: Chrome chưa cho chạy tiếng
+  const raw = atob(b64), n = raw.length >> 1; if (!n) return;
+  const bf = pm.ctx.createBuffer(1, n, 16000), f = bf.getChannelData(0), at = pm.ctx.currentTime;
+  for (let i = 0; i < n; i++) { const v = raw.charCodeAt(2 * i) | raw.charCodeAt(2 * i + 1) << 8; f[i] = (v > 32767 ? v - 65536 : v) / 32768; }
+  if (pm.t < at + .01) pm.t = at + .12;                                            // đệm nhỏ để mạng chập chờn không làm rớt chữ
+  const s = pm.ctx.createBufferSource(); s.buffer = bf; s.connect(pm.dest); s.start(pm.t); pm.t += n / 16000;
+  if (!pm.on) { pm.on = true; pm.doi(true); }
+}
+const pmOff = () => { if (pm.on) { pm.on = false; pm.t = 0; pm.doi(false); } };
+const pmState = () => pm.on ? "on" : performance.now() - pm.last < 1500 && pm.ctx && pm.ctx.state !== "running" ? "ngu" : "";
+setInterval(() => { if (pm.on && performance.now() - pm.last > 3000) { pmOff(); pm.mat && pm.mat(); } }, 500);
+if (Native) {
+  class Tai extends Native {
+    start(track) {
+      if (!track && pm.on) track = pm.dest.stream.getAudioTracks()[0];
+      const eng = this.lang === "en-US" ? useEar(this.processLocally) : "";
+      if (eng) { this._ear = true; earOn(this, track, eng); }
+      else track ? super.start(track) : super.start();
+    }
+    abort() { if (this._ear) { if (ear.cur && ear.cur.rec === this) earOff(ear.cur); } else super.abort(); }
+    stop() { if (this._ear) this.abort(); else super.stop(); }
+  }
+  window.SpeechRecognition = window.webkitSpeechRecognition = Tai;
+}
+
+/* ===== Kênh nối ===== */
+const bc = new BroadcastChannel("rmal"), MA = Math.random().toString(36).slice(2), src = WEB ? { close() {} } : new EventSource("/events/hub?ma=" + MA);
+let nhuong = false, onNhuong = () => {}, phones = 0, onCmd = () => {}, onPhones = () => {};
+src.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (nhuong) return;
+  if (m.nhuong) { nhuong = true; src.close(); onNhuong(); } else if (m.pcm) pmPcm(m.pcm); else if (m.ear) earMsg(m); else if (m.cmd) onCmd(m.cmd); else if (m.phones !== undefined) { phones = m.phones; onPhones(); }
+};
+
+const CSS = `
+.lv{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 10px;background:#0F121A;border-bottom:1px solid var(--st-line);font-size:13px}
+.lv>*{flex:none;white-space:nowrap}
+.lv .st-btn{min-height:30px;padding:0 9px;font-size:12.5px;border-radius:9px}
+.lv .st-btn[data-ok="1"]{background:#24402F;border-color:#3C7A55;color:#BDF0D0}
+.lv-now{margin-left:auto;color:var(--st-mut);text-align:right;font-size:12.5px;padding-left:6px}
+.lv-now b{color:var(--st-ink);font-weight:600}
+.lv-now.wait b{color:var(--st-yellow)}
+.lv-seg{display:flex;background:#0D0F15;border:1px solid var(--st-line);border-radius:9px;padding:2px}
+.lv-seg button{min-height:26px;padding:0 9px;border:0;border-radius:7px;background:none;color:var(--st-mut);font:600 12.5px/1 var(--st-sans);cursor:pointer;white-space:nowrap}
+.lv-seg button[aria-pressed="true"]{background:var(--st-yellow);color:#251A31}
+.lv button:focus-visible{outline:3px solid var(--st-yellow);outline-offset:2px}
+.lv-dlg{border:1px solid var(--st-line);border-radius:18px;background:#1B1F2B;color:#EFEBE1;padding:24px 28px;max-width:min(620px,92vw);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.lv-dlg::backdrop{background:rgba(8,9,13,.72)}
+.lv-dlg h2{font:600 26px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#EFEBE1}
+.lv-qr{display:flex;gap:22px;align-items:flex-start}
+.lv-qr svg{width:230px;height:230px;background:#fff;border-radius:12px;flex:none}
+.lv-qr ol{margin:0;padding-left:20px}.lv-qr li{margin:0 0 8px}
+.lv-net{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.lv-dlg .st-btn{border:1px solid #313748;background:#252A39;color:#EFEBE1;border-radius:12px;min-height:42px;padding:0 16px;font:600 15px/1 inherit;cursor:pointer}
+.lv-dlg .st-btn[aria-pressed="true"]{background:#F5D77E;color:#251A31}
+#lv-nhuong{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(8,9,13,.9);color:#EFEBE1;font:400 18px/1.5 "Bricolage Grotesque",system-ui,sans-serif;text-align:center;padding:24px}
+#lv-nhuong div{max-width:460px}#lv-nhuong h2{font:600 28px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#F5D77E}#lv-nhuong button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#F5D77E;color:#251A31;font:600 16px/1 inherit;cursor:pointer}
+.lv-evs{display:flex;gap:5px;align-items:center;flex-wrap:wrap;color:var(--st-mut);font-size:12.5px}.lv-evs button{flex:none}
+.lv-evs button{min-height:28px;padding:0 9px 0 4px;border:1px solid #313748;border-radius:8px;background:#1B1F2B;color:#EFEBE1;font:500 12.5px/1 var(--st-sans);cursor:pointer}
+.lv-evs b{display:inline-block;min-width:20px;padding:3px 0;margin-right:5px;border-radius:5px;background:#313748;text-align:center}
+.lv-evs button[aria-pressed="true"]{background:#F5D77E;color:#251A31}.lv-evs button[aria-pressed="true"] b{background:#251A31;color:#F5D77E}
+#st-slideimg{cursor:pointer}
+.lv-dlg p{margin:12px 0 0;color:#AEB3C4}
+.lv-tn[open]{display:grid;grid-template-columns:230px 1fr;grid-template-rows:1fr auto;gap:14px 22px;width:min(900px,94vw);max-width:none;height:min(640px,88vh);box-sizing:border-box;padding:20px 22px}
+.lv-tn-list,.lv-tn-card{overflow:auto;min-height:0}.lv-tn-list h4,.lv-tn-card h4{margin:14px 0 6px;color:#AEB3C4;font-size:13px;font-weight:600}
+.lv-tn-list button{display:block;width:100%;text-align:left;padding:7px 10px;margin:0 0 4px;border:1px solid #313748;border-radius:9px;background:#252A39;color:#EFEBE1;font:500 14px/1.3 inherit;cursor:pointer}
+.lv-tn-list b{display:inline-block;min-width:18px;margin-right:7px;border-radius:5px;background:#313748;text-align:center}
+.lv-tn-list button[aria-pressed="true"]{background:#F5D77E;color:#251A31}.lv-tn-list button[aria-pressed="true"] b{background:#251A31;color:#F5D77E}
+.lv-tn-card p,.lv-dlg.lv-tn .lv-tn-card p{margin:0 0 6px;color:#EFEBE1;font-size:17px;line-height:1.55}.lv-dlg.lv-tn .lv-tn-card .full{color:#AEB3C4;margin-bottom:12px}.lv-dlg.lv-tn .lv-tn-card .say{color:#F5D77E}
+.lv-tn-x{grid-column:1/-1;justify-self:end;display:flex;gap:10px;align-items:center}.lv-tn-st{color:#F5D77E;font-size:14px}
+`;
+
+function boot() {
+  const R = window.RMAL_STAGE, $ = s => document.querySelector(s), D = JSON.parse($("#st-data").textContent), SL = D.slides, N = SL.length;
+  const first = []; SL.reduce((a, s, i) => (first[i] = a, a + s.lines.length), 0);
+  const max = s => SL[s].clicks.length;
+  document.head.append(Object.assign(document.createElement("style"), { textContent: CSS }));
+
+  const bar = document.createElement("div"); bar.className = "lv"; bar.innerHTML =
+    '<button type="button" class="st-btn st-small" id="lv-proj">Mở màn chiếu</button><button type="button" class="st-btn st-small" id="lv-phone">Ghép điện thoại</button>'
+    + '<div class="lv-seg" role="group" aria-label="Slide trên màn chiếu đi theo"><button type="button" data-m="ban" title="Nói tới đâu ý hiện tới đó. Sang slide mới thì chị bấm.">Giọng + tay</button><button type="button" data-m="auto" title="Cả ý lẫn slide đều tự đi theo lời chị">Theo giọng</button><button type="button" data-m="tay" title="Chỉ đi khi chị bấm">Chỉ bấm tay</button></div>'
+    + '<button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
+    + '<div class="lv-seg" role="group" aria-label="Bộ nghe giọng chị"><button type="button" data-tai="chrome" title="Mặc định: chữ về nhanh nhất">Nghe: Chrome</button><button type="button" data-tai="parakeet" title="Thử: nghe giọng Việt và thuật ngữ đúng hơn, chữ có thể về chậm hơn">Parakeet (thử)</button></div><span class="lv-now" id="lv-now" role="status"></span>';
+  $("#st-root .st-bar").after(bar);
+  const evBox = document.createElement("div"); evBox.className = "lv-evs"; evBox.id = "lv-evs"; evBox.setAttribute("aria-label", "Nguồn của slide này, bấm phím số để mở");
+  const scEl = $("#st-slideimg"); if (scEl) scEl.after(evBox); else bar.append(evBox);
+  const dlg = document.createElement("dialog"); dlg.className = "lv-dlg"; $("#st-root").append(dlg);
+  const toast = t => { const el = $("#st-toast"); el.textContent = t; el.classList.add("on", "show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on", "show"), 4200); };
+
+  /* ----- vị trí trên màn chiếu ----- */
+  let P = [0, 0], mode = store.get("rmal_che_do2") || "auto", black = false, evs = [], evOpen = false, evKey = null, evCan = null, projAt = -1e5, win = null, handAt = -1e5, lastV = "", ahead = null;
+  const voice = () => { const b = R._beat(); return b.length < 4 || Number.isNaN(b[2]) ? null : [b[0], b[2]]; };
+  const listening = () => R.state().mic === "listening" && R.state().tab === "script";
+  const demo = () => R._md().on || $("#st-auto-btn").getAttribute("aria-pressed") === "true";   // Nghe mẫu, Tự chạy: slide luôn đi theo lời, chế độ nào cũng vậy
+  function follow() {
+    const v = voice(); if (!v) return;
+    const k = v.join(); if (k === lastV) return;
+    lastV = k; ahead = null;
+    const moving = (R.state().mic !== "off" && R.state().tab === "script") || $("#st-auto-btn").getAttribute("aria-pressed") === "true" || R._md().on;   // mic đang nối lại vẫn tính là đang nói
+    if (performance.now() - handAt < 500 || !moving || demo()) P = v;                         // chị tự bấm câu hoặc slide trên máy tính
+    else if (mode === "tay") ahead = v[0] > P[0] ? v[0] : null;
+    else if (v[0] < P[0] && R.state().pos === 0) P = v;                       // chào lại từ đầu: màn chiếu về slide 1
+    else if (v[0] === P[0]) P = [P[0], Math.max(P[1], v[1])];                // nghe nhầm lùi lại thì không giấu ý đã hiện
+    else if (v[0] > P[0]) { if (mode === "auto") P = v;
+      else { ahead = v[0]; if (v[0] === P[0] + 1 && max(P[0]) - P[1] <= 2) P = [P[0], max(P[0])]; } }   // đã nói sang slide sau: hiện nốt ý cuối, để chỉ phải bấm Tiếp một lần
+  }
+  /* kéo kịch bản theo cú bấm, không cho cú kéo đó đẩy ngược lại màn chiếu */
+  function pull() {
+    if (R.state().tab !== "script") return;
+    const st = R.state(), ln = P[1] ? SL[P[0]].clicks[P[1] - 1][0] : 0;
+    if (st.slide - 1 !== P[0]) R.setPos(first[P[0]] + ln, "remote");
+    else if (!listening() && ln > st.line) R.setPos(first[P[0]] + ln, "remote");
+    const v = voice(); lastV = v ? v.join() : "";
+  }
+  /* thẻ thuật ngữ đang chiếu: một mã hoặc null */
+  let term = null, termS = 0;
+  function termSet(k) { k = typeof k === "string" && k ? k : null; if (k === term) return; term = k; termS = P[0]; if (k) { noiTat(); if (evOpen) bc.postMessage({ evClose: 1 }); } bc.postMessage({ term }); drawTermSt(); push(); }
+  function drawTermSt() { const e = document.querySelector(".lv-tn-st"); if (e) e.textContent = !term ? "" : projOn() ? "Đang chiếu trên máy chiếu" : "Chưa mở màn chiếu"; }
+  function step(d) {
+    if (term) { termSet(null); return; }
+    if (evOpen) {
+      if (noi) { noiTat(); }
+      else if (evCan && evCan.t) { bc.postMessage({ evKey: d > 0 ? "ArrowRight" : "ArrowLeft" }); return; }
+      else { evHand = false; bc.postMessage({ evClose: 1 }); return; }
+    } else noiTat();
+    if (black) { black = false; return; }
+    const [s, n] = P;
+    if (d > 0) {
+      if (n < max(s)) P = [s, n + 1];
+      else if (s < N - 1) { const v = voice(); P = [s + 1, listening() && mode !== "tay" && v && v[0] === s + 1 ? v[1] : 0]; }
+      else { toast("Đây là slide cuối"); return; }
+    } else if (n > 0) P = [s, n - 1]; else if (s > 0) P = [s - 1, max(s - 1)]; else return;
+    ahead = null; pull();
+  }
+  /* ----- nguồn tự mở theo lời: mở đúng cửa sổ dẫn chứng có sẵn (như phím 1, 2, 3), hết câu thì tự đóng. Chị tự mở nguồn bằng tay thì nhường ----- */
+  const hinhNoi = k => {
+    const fr = $("#st-slideimg iframe"); if (!fr || !fr.classList.contains("on")) return;
+    try {
+      const d = fr.contentDocument, w = fr.contentWindow, m = d.getElementById("evModal");
+      if (!k) { if (m && !m.hidden) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return; }
+      if (m && !m.hidden) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      if (w.openEvidence) w.openEvidence(k);
+      if (document.activeElement === fr) { fr.blur(); window.focus(); }   // thẻ tự giữ con trỏ: trả bàn phím về Hub để Esc, mũi tên, phím 1-9 vẫn ăn
+    } catch (e) {}
+  };
+  let noi = null, evHand = false, noiOn = store.get("rmal_nguon_tu_mo") !== "0"; const noiXong = new Set();
+  const noiTat = () => { if (noi) { noi = null; bc.postMessage({ noi: null }); hinhNoi(null); } };
+  function nguonTheoLoi() {
+    const st = R.state(), s = st.slide - 1, l = st.pos - first[s], now = performance.now(), nw = [...document.querySelectorAll("#st-now .w")];
+    let said = nw.length - 1; while (said >= 0 && !nw[said].classList.contains("said") && !nw[said].classList.contains("on")) said--;
+    for (const k of noiXong) { const [a, b, c] = k.split("|"); if (+a !== s || l < +b || (l === +b && said < +c)) noiXong.delete(k); }   // quay lại đọc từ đầu thì lần sau vẫn mở
+    const dm = demo(), nghe = st.tab === "script" && (dm || (st.mic !== "off" && mode !== "tay"));
+    if (!evOpen) evHand = false;
+    if (noi) {
+      if (l !== noi.l && !noi.het) noi.het = now;
+      if (!nghe || !noiOn || evHand || black || P[0] !== noi.s || s !== noi.s || l < noi.l || l > noi.l + 1 || (l > noi.l && (said >= 0 || now - noi.het > 1500) && (!noi.tre || now - noi.t > 3000)) || now - noi.t > 15000) noiTat();
+    }
+    if (noi || term || !nghe || !noiOn || evHand || (evOpen && !noi) || black || (!projOn() && !dm) || P[0] !== s) return;
+    const e = (SL[s].src || []).find(x => x[0] === l && said >= x[1] && said <= Math.max(nw.length - 5, Math.min(nw.length - 1, x[1] + 6)) && !noiXong.has(s + "|" + x[0] + "|" + x[1]));   // câu ngắn vẫn mở khi chữ về cả cụm
+    if (e) { noiXong.add(s + "|" + e[0] + "|" + e[1]); noi = { k: e[2], s, l, t: now, het: 0, tre: said > nw.length - 5 };   /* câu ngắn, mở sát cuối câu: giữ ít nhất 3 giây cho kịp nhìn */ if (projOn()) bc.postMessage({ noi: e[2] }); hinhNoi(e[2]); }
+  }
+  const click = s => { const b = $(s); if (b) b.click(); };
+  function run(m) {
+    switch (m.c) {
+      case "next": step(1); break;
+      case "prev": step(-1); break;
+      case "goto": { const s = +m.s; if (Number.isInteger(s) && s >= 0 && s < N) { black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 }); P = [s, R.state().tab === "script" ? 0 : max(s)]; ahead = null; pull(); } break; }
+      case "black": black = !black; break;
+      case "laser": bc.postMessage({ laser: typeof m.x === "number" && typeof m.y === "number" ? [m.x, m.y] : null }); return;
+      case "mode": if (["ban", "auto", "tay"].includes(m.m)) { mode = m.m; store.set("rmal_che_do2", mode); } break;
+      case "mic": click(R.state().tab === "qa" ? "#st-q-mic" : "#st-mic"); break;
+      case "clock": click("#st-clock-toggle"); break;
+      case "clockReset": click("#st-clock-reset"); break;
+      case "tab": if (m.t === "qa" || m.t === "script") { const on = R.state().mic === "listening"; click('[data-stab="' + m.t + '"]'); if (on) setTimeout(() => click(m.t === "qa" ? "#st-q-mic" : "#st-mic"), 250); } break;
+      case "turn": if (R.state().tab === "qa") click($("#st-root").classList.contains("qa-live") && !$("#st-root").classList.contains("qa-me") ? "#st-q-me" : "#st-q-mic"); break;
+      case "nextQ": click("#st-result [data-next]"); break;
+      case "term": termSet(m.k); return;
+      case "ev": termSet(null); evHand = true; noi = null; hinhNoi(null); bc.postMessage({ ev: String(m.k) }); break;
+      case "evClose": evHand = false; noiTat(); bc.postMessage({ evClose: 1 }); break;
+      case "restart": restart(); break;
+      case "pmic": if (m.on === false) { pm.mute = performance.now(); pmOff(); } break;
+      case "line": { const s = R.state().slide - 1, i = +m.i; if (Number.isInteger(i) && i >= 0 && i < SL[s].lines.length) { R.setPos(first[s] + i, "remote"); const v = voice(); if (v) { lastV = v.join(); if (v[0] === P[0]) P = [P[0], Math.max(P[1], v[1])]; else P = v; ahead = null; } } break; }
+      case "evKey": if (["h", "s", "z", "o", "ArrowLeft", "ArrowRight"].includes(m.k)) bc.postMessage({ evKey: m.k }); return;
+      case "ink": if (["pen", "hl"].includes(m.t) && Array.isArray(m.pts) && m.pts.length <= 200) bc.postMessage({ ink: { t: m.t, c: String(m.col || ""), id: m.id, pts: m.pts } }); return;
+      case "inkClear": bc.postMessage({ inkClear: 1 }); return;
+    }
+    push();
+  }
+  function restart() {
+    if (R.state().tab !== "script") click('[data-stab="script"]');
+    black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 });
+    R.setPos(0, "force"); click("#st-clock-reset"); P = [0, 0]; const v = voice(); lastV = v ? v.join() : "";
+    if (R.state().mic !== "listening" && R.state().mic !== "starting") click("#st-mic");
+  }
+  onCmd = run;
+
+  /* ----- màn chiếu ----- */
+  bc.onmessage = e => {
+    const m = e.data; if (nhuong) return;
+    if (WEB && m.lai && m.lai !== MA) { nhuong = true; onNhuong(); return; }
+    if (m.here) { projAt = performance.now(); if (m.evs) evs = m.evs; evOpen = !!m.evOpen; evKey = m.evKey || null; evCan = m.evCan || null; if (m.hello) { sentP = ""; if (term) bc.postMessage({ term }); } push(); }
+    if (m.bye) { projAt = -1e5; push(); }
+    if (m.cmd) run(m.cmd);
+  };
+  const projOn = () => performance.now() - projAt < 4500;
+  async function openProj() {
+    let feat = "popup,width=1280,height=720", two = false;
+    try {
+      if (window.getScreenDetails && screen.isExtended) {
+        const d = await getScreenDetails(), o = d.screens.find(x => x !== d.currentScreen);
+        if (o) { two = true; feat = "popup,fullscreen,left=" + o.availLeft + ",top=" + o.availTop + ",width=" + o.availWidth + ",height=" + o.availHeight; }
+      }
+    } catch (e) {}
+    win = window.open(WEB ? "man_chieu.html" : "/man-chieu", "rmal_chieu", feat);
+    if (!win) toast("Chrome chặn cửa sổ mới. Bấm Mở màn chiếu thêm lần nữa.");
+    else if (!two) toast("Chưa thấy màn hình thứ hai. Cắm máy chiếu, chọn Mở rộng màn hình (không chọn Phản chiếu) rồi bấm lại.");
+  }
+  $("#lv-proj").onclick = openProj;
+  /* cắm máy chiếu hay TV (chế độ mở rộng): cú bấm đầu tiên tự mở màn chiếu sang đó */
+  let autoProj = false;
+  addEventListener("click", e => { if (!e.isTrusted || autoProj || projOn() || !screen.isExtended || e.target.closest("#lv-proj")) return; autoProj = true; openProj(); }, true);
+  if (screen.addEventListener) screen.addEventListener("change", () => { if (screen.isExtended && !projOn()) { autoProj = false; toast("Đã thấy màn hình thứ hai. Bấm vào đâu trên trang này là slide tự chiếu sang đó."); } });
+
+  /* ----- thuật ngữ trên máy tính: phím T hoặc nút, từ của slide đang chiếu nằm trên cùng. Chỉ hiện ở trang này, không lên màn chiếu ----- */
+  const tdlg = document.createElement("dialog"); tdlg.className = "lv-dlg lv-tn"; tdlg.setAttribute("aria-label", "Thuật ngữ"); $("#st-root").append(tdlg);
+  const tsc = document.createElement("script"); tsc.src = "thuat_ngu.js"; document.head.append(tsc);
+  let tHere = [], tChieu = store.get("rmal_tn_chieu") !== "0";
+  addEventListener("keydown", e => { if (term && !tdlg.open && e.key === "Escape" && !nhuong) { e.preventDefault(); e.stopImmediatePropagation(); termSet(null); } }, true);
+  const tEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  function showTerm(t) {
+    const C = tdlg.querySelector(".lv-tn-card"); C.textContent = ""; C.scrollTop = 0;
+    C.append(tEl("h2", "", t[1]), tEl("p", "full", t[2]), tEl("p", "", t[4]), tEl("h4", "", "Nói với thầy"), tEl("p", "say", t[5]), tEl("h4", "", "Trong bài"), tEl("p", "", t[6]));
+    if (t[7]) C.append(tEl("h4", "", "Cẩn thận"), tEl("p", "", t[7]));
+    tdlg.querySelectorAll("[data-term]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.term === t[0])));
+  }
+  function openTerms() {
+    const G = window.TERMS || []; if (!G.length) { toast("Chưa nạp được thuật ngữ. Tải lại trang."); return; }
+    const s = (projOn() ? P[0] : R.state().slide - 1) + 1, all = G.flatMap(x => x[1]), L = tEl("nav", "lv-tn-list"), C = tEl("div", "lv-tn-card");
+    tHere = all.filter(t => t[3].includes(s));
+    const add = (h, items, num) => { if (!items.length) return; L.append(tEl("h4", "", h)); items.forEach((t, i) => { const b = tEl("button"); b.type = "button"; b.dataset.term = t[0]; if (num && i < 9) b.append(tEl("b", "", String(i + 1))); b.append(t[1]); b.onclick = () => pick(t); L.append(b); }); };
+    add("Ở slide " + s, tHere, true); G.forEach(([h, items]) => add(h, items));
+    const x = tEl("button", "st-btn lv-tn-x", "Đóng (T hoặc Esc)"); x.type = "button"; x.onclick = () => tdlg.close();
+    const sw = tEl("button", "st-btn"), stt = tEl("span", "lv-tn-st"), foot = tEl("div", "lv-tn-x"); sw.type = "button";
+    const drawSw = () => { sw.textContent = "Chiếu lên máy chiếu: " + (tChieu ? "bật" : "tắt"); sw.setAttribute("aria-pressed", String(tChieu)); };
+    sw.onclick = () => { tChieu = !tChieu; store.set("rmal_tn_chieu", tChieu ? "1" : "0"); drawSw(); const on = tdlg.querySelector("[data-term][aria-pressed=true]"); termSet(tChieu && on ? on.dataset.term : null); };
+    drawSw(); foot.append(stt, sw, x);
+    tdlg.textContent = ""; tdlg.append(L, C, foot); tdlg.showModal(); showTerm(tHere[0] || all[0]); L.scrollTop = 0; drawTermSt();
+  }
+  const pick = t => { showTerm(t); if (tChieu) termSet(t[0]); };   // chọn (bấm số hoặc bấm tên) mới chiếu; mở bảng thì chưa
+  tdlg.addEventListener("close", () => termSet(null));
+  tdlg.onclick = e => { if (e.target === tdlg) tdlg.close(); };
+  $("#lv-tn").onclick = openTerms;
+  addEventListener("keydown", e => {
+    if (nhuong || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (tdlg.open) {   // đang xem thuật ngữ: phím không được đẩy slide hay mở nguồn
+      e.stopImmediatePropagation();
+      const so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
+      if (e.code === "KeyT" || e.key === "Escape") { e.preventDefault(); tdlg.close(); }
+      else if (so && tHere[so[1] - 1]) { e.preventDefault(); pick(tHere[so[1] - 1]); }
+      return;
+    }
+    if (e.code !== "KeyT" || e.repeat || dlg.open || e.target.matches("input,textarea,select")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); openTerms();
+  }, true);
+  /* ----- ghép điện thoại ----- */
+  $("#lv-phone").onclick = async () => {
+    const inf = await (await fetch("/info")).json(), L = inf.links;
+    const draw = i => {
+      dlg.innerHTML = "<h2>Ghép điện thoại</h2>" + (L.length ? '<div class="lv-qr">' + L[i].qr + "<ol><li>Cho máy tính và điện thoại dùng chung một mạng.</li><li>Mở Camera của iPhone, quét mã này.</li><li>Ghép một lần là nhớ hai tuần, miễn máy tính giữ nguyên địa chỉ mạng.</li></ol></div>"
+        + (L.length > 1 ? '<div class="lv-net">' + L.map((x, j) => '<button type="button" class="st-btn" data-i="' + j + '" aria-pressed="' + (i === j) + '">' + (x.ip.startsWith("100.") ? "Qua Tailscale" : "Mạng " + x.ip) + "</button>").join("") + "</div>" : "")
+        + "<p>Wi-Fi trường chặn hai máy thấy nhau? Bật Điểm truy cập cá nhân trên iPhone, cho máy tính bắt vào đó, rồi mở lại bảng này để lấy mã mới.</p>"
+        : "<p>Máy tính chưa vào mạng nào. Bật Điểm truy cập cá nhân trên iPhone, cho máy tính bắt vào, rồi mở lại bảng này.</p>")
+        + '<p><button type="button" class="st-btn" data-x>Đóng</button></p>';
+    };
+    draw(0); dlg.onclick = e => { const b = e.target.closest("button"); if (e.target === dlg || (b && "x" in b.dataset)) dlg.close(); else if (b && b.dataset.i) draw(+b.dataset.i); };
+    dlg.showModal();
+  };
+  /* ----- chọn bộ nghe ----- */
+  const tais = bar.querySelectorAll("[data-tai]"), drawTai = () => tais.forEach(b => b.setAttribute("aria-pressed", String((b.dataset.tai === "parakeet") === (ear.tai === "parakeet"))));
+  const micBtn = () => R.state().tab === "qa" ? "#st-q-mic" : "#st-mic";
+  async function setTai(t, keep) {
+    if (t === "parakeet") {
+      if (!ear.pk) { toast("Máy này chưa có Parakeet. Vẫn nghe bằng Chrome."); return; }
+      tais.forEach(b => b.disabled = true); toast("Đang nạp Parakeet. Lần đầu sau khi mở máy có thể mất nửa phút.");
+      let ok = false; try { ok = (await (await post("/ear/nap")).json()).ok; } catch (e) {}
+      tais.forEach(b => b.disabled = false);
+      if (!ok) { ear.tai = "chrome"; drawTai(); toast("Parakeet không chạy được. Vẫn nghe bằng Chrome."); return; }
+    }
+    const on = R.state().mic === "listening" && !keep; if (on) click(micBtn());
+    ear.tai = t; store.set("rmal_tai", t); drawTai();
+    if (on) setTimeout(() => click(micBtn()), 300);
+    toast(t === "parakeet" ? "Đang dùng Parakeet. Bấm Nghe: Chrome để quay lại bất cứ lúc nào." : "Đã về bộ nghe của Chrome.");
+  }
+  /* ----- đổi giữa mic laptop và mic iPhone ----- */
+  let doiTm = 0;
+  pm.doi = on => {
+    clearTimeout(doiTm); const st = R.state().mic, run = st === "listening" || st === "starting";
+    if (run) click(micBtn());
+    if (run || on) doiTm = setTimeout(() => { if (R.state().mic !== "listening" && R.state().mic !== "starting") click(micBtn()); }, run ? 300 : 0);
+    toast(on ? "Đang nghe bằng mic iPhone." : "Đang nghe bằng mic laptop."); push();
+  };
+  pm.mat = () => toast("Mất tiếng từ iPhone. Đã tự về mic laptop.");
+  ear.hong = () => { ear.tai = "chrome"; drawTai(); toast("Parakeet dừng giữa chừng. Đã tự về Chrome."); };   // chỉ trong lần mở này
+  tais.forEach(b => b.onclick = () => { if (b.getAttribute("aria-pressed") !== "true") setTai(b.dataset.tai); });
+  drawTai();
+  const drawNoi = () => { const b = $("#lv-noi"); b.textContent = "Nguồn tự mở: " + (noiOn ? "bật" : "tắt"); b.setAttribute("aria-pressed", String(noiOn)); b.dataset.ok = noiOn ? 1 : 0; };
+  $("#lv-noi").onclick = () => { noiOn = !noiOn; store.set("rmal_nguon_tu_mo", noiOn ? "1" : "0"); if (!noiOn) noiTat(); drawNoi(); }; drawNoi();
+  $("#lv-start").onclick = () => { restart(); push(); };
+  bar.querySelectorAll("[data-m]").forEach(b => b.onclick = () => run({ c: "mode", m: b.dataset.m }));
+
+  /* bấm trên máy tính, và bút trình chiếu USB/Bluetooth (PageDown/PageUp) */
+  const hand = e => { if (e.isTrusted && !e.target.closest(".lv")) handAt = performance.now(); };
+  addEventListener("pointerdown", hand, true); addEventListener("click", hand, true);
+  /* hình slide trên laptop: khi màn chiếu đang mở thì hiện đúng như màn chiếu */
+  let hinhW = null, hinhP = "", hinhGui = null;
+  function hinhSlide() {
+    const fr = $("#st-slideimg iframe"); if (!fr || !fr.classList.contains("on")) return;
+    const w = fr.contentWindow;
+    if (w !== hinhW) { hinhW = w; hinhP = ""; hinhGui = w.postMessage.bind(w); w.postMessage = (m, o) => { if (!(m && m.rmalStep && projOn())) hinhGui(m, o); }; }
+    const k = projOn() ? P.join() : ""; if (k !== hinhP) { hinhP = k; if (k) hinhGui({ rmalStep: P }, "*"); }
+  }
+  const NAMES = { wood1976: "Wood et al. 1976", swain1985: "Swain 1985", dekeyser2007: "DeKeyser 2007", rahayu2026: "Rahayu et al. 2026", pankeaw2026: "Pankeaw & Roungda", nguyen2023: "Nguyen & AlSaqqaf", purba2021: "Purba & Zaki", extra_studies: "Nghiên cứu dự phòng", macalister2025: "Macalister & Thao", nguyen2020: "Nguyen 2020", proposal_gap: "Đề cương 2.3: khoảng trống", sgk6: "SGK Global Success 6", foster2000: "AS-unit: Foster 2000", rubric03: "Thang chấm 0–3", proposal_blind: "Đề cương 3.3: chấm mù", kooli2016: "ICC: Koo & Li 2016" };
+  /* nguồn của slide: phím 1, 2, 3… hoặc bấm nút; bấm lại thì đóng */
+  const moNguon = k => { if (!projOn()) { toast("Mở màn chiếu trước, rồi bấm lại để hiện nguồn."); return; } run(evOpen && evKey === k ? { c: "evClose" } : { c: "ev", k }); };
+  const nguonSo = n => { const e = (evs[P[0]] || [])[n - 1]; if (e) moNguon(e.k); else toast(!projOn() ? "Mở màn chiếu trước, rồi bấm lại để hiện nguồn." : (evs[P[0]] || []).length ? "Slide này chỉ có " + evs[P[0]].length + " nguồn." : "Slide này không có nguồn."); };
+  $("#lv-evs").onclick = e => { const b = e.target.closest("[data-k]"); if (b) moNguon(b.dataset.k); };
+  let evsKey = ""; const drawEvs = () => {
+    const L = evs[P[0]] || [], k = P[0] + "|" + L.length + projOn(); if (k !== evsKey) { evsKey = k; $("#lv-evs").textContent = L.length ? "" : projOn() ? "Slide này không có nguồn." : "Mở màn chiếu để hiện nút nguồn (phím 1, 2, 3…)."; L.forEach((x, i) => { const b = document.createElement("button"), n = document.createElement("b"); b.type = "button"; b.dataset.k = x.k; n.textContent = i + 1; b.append(n, NAMES[x.k] || x.k); $("#lv-evs").append(b); }); }
+    $("#lv-evs").querySelectorAll("button").forEach(b => { const v = String(evOpen && b.dataset.k === evKey); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); });
+  };
+  /* bấm vào hình slide: trúng nút nguồn thì mở nguồn, còn lại là hiện ý kế; bấm mép trái là lùi */
+  $("#st-slideimg").addEventListener("click", e => {
+    const box = $("#st-slideimg").getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, fr = $("#st-slideimg iframe"); let k = null;
+    try { const t = fr.contentDocument.elementsFromPoint(x * fr.clientWidth / box.width, y * fr.clientHeight / box.height).map(o => o.closest(".ev-btn[data-ev]")).find(Boolean); k = t && t.dataset.ev; } catch (er) {}
+    e.stopImmediatePropagation(); handAt = -1e5; if (k) moNguon(k); else run({ c: x < box.width * .2 ? "prev" : "next" });
+  }, true);
+  /* đang trình chiếu thì chạm chỗ trống không được đổi slide */
+  $("#st-pane-script").addEventListener("click", e => { if (!e.target.closest("button,a,input,textarea,select,li,.st-sheet,.st-pace-row,.st-model,.st-now,.st-next-cue,.st-inline-cues,#st-slideimg")) e.stopImmediatePropagation(); }, true);
+  addEventListener("keydown", e => {
+    if (nhuong) return;
+    if (e.isTrusted) handAt = performance.now();
+    if (dlg.open || e.target.matches("input,textarea,select")) return;
+    if (e.key === "PageDown" || e.key === "PageUp") { e.preventDefault(); e.stopImmediatePropagation(); handAt = -1e5; run({ c: e.key === "PageDown" ? "next" : "prev" }); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || R.state().tab !== "script" || (e.key === " " && (R._md().on || e.target.closest("button,a")))) return;
+    const di = { ArrowRight: "next", " ": "next", ArrowLeft: "prev" }[e.key], so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
+    const xong = f => { e.preventDefault(); e.stopImmediatePropagation(); handAt = -1e5; f(); };
+    if (evOpen && e.key === "Escape") xong(() => run({ c: "evClose" }));
+    else if (noi && e.key === "Escape") xong(noiTat);
+    else if (so) xong(() => { if (!e.repeat) nguonSo(+so[1]); });
+    else if (evOpen && ["s", "z", "o", "h"].includes(e.key.toLowerCase())) xong(() => run({ c: "evKey", k: e.key.toLowerCase() }));
+    else if (evOpen && evCan && evCan.t && (di === "next" || di === "prev") && e.key !== " ") xong(() => run({ c: "evKey", k: e.key }));
+    else if (di) xong(() => run({ c: di }));
+  }, true);
+
+  /* ----- gửi trạng thái ----- */
+  const txt = s => { const e = $(s); return e && !e.hidden ? e.textContent.trim() : ""; };
+  let sentP = "", sentS = "", busy = false;
+  function qa() {
+    const box = $("#st-result"); if (!box || box.hidden) return null;
+    const a = box.querySelector(".st-ans"); if (!a) return { q: txt("#st-result .st-asked"), a: [] };
+    const en = [...a.children].filter(x => x.matches(".st-al")), next = box.querySelector("[data-next]");
+    const lines = en.map(x => [...x.querySelectorAll(".w")].map(w => w.textContent)), ws = en.flatMap(x => [...x.querySelectorAll(".w")]);
+    let i = ws.findIndex(w => w.classList.contains("cur"));                       // chữ sắp nói; hết lượt thì lấy chữ sau chữ đã nói
+    if (i < 0) { i = ws.length; while (i && !ws[i - 1].classList.contains("said")) i--; }
+    let s = 0; while (s < lines.length - 1 && i >= lines[s].length) i -= lines[s++].length;
+    return { q: txt("#st-result .st-asked"), a: en.map((x, k) => [lines[k], x.nextElementSibling && x.nextElementSibling.matches(".st-av") ? x.nextElementSibling.textContent : ""]), at: [s, i], next: next ? next.textContent : "" };
+  }
+  function push() {
+    if (term && P[0] !== termS) termSet(null);   // sang slide khác thì gỡ thẻ
+    const pk = JSON.stringify([P, black]);
+    if (pk !== sentP) { sentP = pk; bc.postMessage({ p: P, black }); }
+    const st = R.state(), pos = st.pos - first[st.slide - 1], s = SL[st.slide - 1], c = SL[P[0]].clicks[P[1]], root = $("#st-root").classList;
+    const cue = c ? SL[P[0]].lines[c[0]].split(/\s+/).slice(c[1], c[1] + 5).join(" ").replace(/[“”,.:;]/g, "") : "";
+    const nw = [...document.querySelectorAll("#st-now .w")];                    // chữ sắp nói trong câu đang đọc
+    let w = nw.findIndex(x => x.classList.contains("cur")); if (w < 0) { w = nw.length; while (w && !nw[w - 1].classList.contains("said")) w--; }
+    const S = { p: P, max: max(P[0]), n: N, title: SL[P[0]].title, en: s.lines[pos], vi: s.line_vis[pos] || "", nx: s.lines[pos + 1] || (SL[st.slide] ? SL[st.slide].lines[0] : ""), cue, ahead: ahead === null ? null : ahead + 1,
+      sc: { s: st.slide, lines: s.lines, vis: s.line_vis, at: [pos, w] }, evKey, evCan, term,
+      clock: txt("#st-clock-t"), ck: $("#st-clock").dataset.c, cl: txt("#st-clock-l"), pace: txt("#st-pace"), pk: $("#st-pace").dataset.k, mic: st.mic, pm: pmState(), tab: st.tab, mode, black, proj: projOn(), evs: evs[P[0]] || [], evOpen,
+      qa: st.tab === "qa" ? { live: root.contains("qa-live"), me: root.contains("qa-me"), cur: qa() } : null };
+    const k = JSON.stringify(S);
+    if (!WEB && k !== sentS && !busy) { busy = true; sentS = k; post("/state", S).catch(() => { sentS = ""; }).finally(() => { busy = false; }); }
+    const pj = $("#lv-proj"), ph = $("#lv-phone"), set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+    pj.dataset.ok = projOn() ? 1 : 0; set(pj, projOn() ? "Màn chiếu đang mở" : "Mở màn chiếu");
+    ph.dataset.ok = phones ? 1 : 0; set(ph, phones ? pm.on ? "Đã nối · mic iPhone" : "Điện thoại đã nối" : "Ghép điện thoại");
+    bar.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === mode)));
+    drawEvs(); hinhSlide(); const now = $("#lv-now"); now.classList.toggle("wait", ahead !== null);
+    const h = black ? "<b>Màn chiếu đang tối</b>" : ahead !== null ? "<b>Lời đã sang slide " + (ahead + 1) + ", bấm Tiếp</b>" : "Đang chiếu <b>slide " + (P[0] + 1) + "</b> · ý " + P[1] + "/" + max(P[0]);
+    if (now._h !== h) { now._h = h; now.innerHTML = h; }
+  }
+  onPhones = push;
+  onNhuong = () => {                                      // trang mới hơn đã cầm lái: trang này thôi nghe, thôi gửi
+    pmOff(); if (["listening", "starting"].includes(R.state().mic)) click(micBtn());
+    const c = document.createElement("div"); c.id = "lv-nhuong"; c.setAttribute("role", "alertdialog"); c.innerHTML = "<div><h2>Trang này đang nghỉ</h2><p>Chị vừa mở một trang trình chiếu khác. Chỉ một trang được điều khiển để màn chiếu không nhảy qua lại.</p><p>Đóng tab này, hoặc:</p><button type=\"button\" class=\"st-btn\">Dùng trang này</button></div>";
+    c.querySelector("button").onclick = () => location.reload(); document.body.append(c);
+  };
+  if (WEB) { $("#lv-phone").style.display = bar.querySelector("[data-tai]").parentNode.style.display = "none"; bc.postMessage({ lai: MA }); }   // trang mở sau cầm lái
+  else fetch("/info").then(r => r.json()).then(i => { ear.ok = i.ear; ear.pk = i.pk; if (ear.tai === "parakeet") setTai("parakeet", true); });
+  R.open(); const v0 = voice(); if (v0) { P = v0; lastV = v0.join(); }
+  bc.postMessage({ who: 1 });
+  setInterval(() => { if (!nhuong) { follow(); nguonTheoLoi(); push(); } }, 60);
+  addEventListener("beforeunload", e => { if (projOn() && !nhuong) e.preventDefault(); });
+  window.RMAL_LIVE = { state: () => ({ P, mode, ahead, black, phones, proj: projOn(), evOpen, noi: noi && noi.k, ear: !!ear.cur, tai: ear.cur ? ear.cur.eng : "", pm: pmState() }), run, tai: t => { ear.tai = t === true ? "apple" : t || "chrome"; store.set("rmal_tai", ear.tai); drawTai(); } };
+}
+const wait = () => window.RMAL_STAGE ? boot() : setTimeout(wait, 40);
+document.readyState === "loading" ? addEventListener("DOMContentLoaded", wait) : wait();
+})();
