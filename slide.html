@@ -883,10 +883,122 @@ footer{bottom:23px;left:96px;right:96px;padding-top:9px;font-size:36px;letter-sp
   .ev-btn,.ev-modal{display:none !important}
 }
 
-</style></head><body><main class="deck-viewport"><div class="deck-stage"><section class="slide s1 " aria-label="1. Effects of a Sentence-Frame Speaking Routine on Grade 6 Students’ Complete-Sentence Answers">
+
+/* === Thêm 23/12: lộ trình ở bìa + từ khóa cạnh số trang === */
+.s1 .route{position:absolute;z-index:3;top:0;left:0;width:1100px;height:965px;background:#402057;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);padding:92px 90px 0 57px;color:#fff8ec}
+.s1 .route>b{display:block;font:600 82px/1.1 var(--serif);letter-spacing:-.036em;margin-bottom:34px}
+.s1 .route ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.s1 .route li{counter-increment:r;display:grid;grid-template-columns:78px 1fr;align-items:baseline;padding:14px 0 19px;border-top:1px solid #dfc8ee59}
+.s1 .route li::before{content:counter(r);font:600 58px/1 var(--serif);color:#ffda72}
+.s1 .route strong{display:block;font:600 52px/1.1 var(--serif);letter-spacing:-.03em}
+.s1 .route span{grid-column:2;font:500 34px/1.25 var(--sans);color:#e9dbf3;margin-top:4px}
+.slide:not(.s1) footer:has(.say){justify-content:space-between}
+footer .say{display:flex;gap:18px;font:600 30px/1.2 var(--sans);color:#69418a;white-space:nowrap}
+footer .say i{font-style:normal}footer .say i+i{border-left:2px solid currentColor;padding-left:18px}
+:is(.purple,.s8) footer .say{color:#ffda75}
+
+/* === Bản thử nâng cấp 23/12 === */
+.s4 .theories{grid-template-columns:534px 530px 594px;gap:35px;margin-top:66px}
+.s4 .theories>div:nth-child(2){margin-top:30px}.s4 .theories>div:nth-child(3){margin-top:60px}
+.s4 .theories h3{font-size:50px;white-space:nowrap}.s4 .theories>div:first-child p{padding-right:60px}.s4 .theories p{font-size:38px;line-height:1.22;margin-top:14px}.s4 .theories small{font-size:32px;margin-top:14px;color:#584760;white-space:nowrap}
+.s4 .fade-map{margin-top:70px}.s4 .fade-map span{padding:28px 28px 38px;font-size:50px}
+.s4 .fade-map span::after,.s4 .fade-map span:nth-child(n)::after{content:none}
+.s4 .fade-map em{display:flex;align-items:baseline;gap:12px;font:500 40px/1.1 var(--sans);margin-top:30px;white-space:nowrap}
+.s4 .fade-map u{display:inline-block;height:34px;border-bottom:5px solid #392451;text-decoration:none}
+
+.rq3{margin-top:56px;background:#fffdf7;color:#251a31;padding:58px 64px 66px;font:600 70px/1.2 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.rq3 mark{color:inherit;background:linear-gradient(transparent 10%,#ffda75 10%,#ffda75 94%,transparent 94%);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.two3{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:52px;font-size:40px;line-height:1.2}.two3 b{display:block;font:600 46px/1.1 var(--serif);color:#251a31;margin-bottom:10px}
+
+.s4 .theories p{font-size:37px;white-space:nowrap}.s4 .theories small{margin-top:12px}
+
+.s5 .evidence{height:auto;margin-top:52px}
+.s5 .study{display:grid;grid-template-columns:660px 620px 1fr;gap:30px;padding:10px 24px;width:auto;min-height:150px;align-items:center;transition:background-color .3s}
+.s5 .study.current{background:#e4d6f1;padding-left:24px}
+.s5 .study b{max-width:none;grid-template-columns:130px 1fr;font-size:44px;line-height:1.08}.s5 .sample{font-size:92px}
+.s5 .study>span:nth-child(n){position:static;visibility:inherit;border:0;padding:0;top:auto;animation:none;font:400 37px/1.24 var(--sans);color:var(--ink)}
+.s5 .study>span:nth-child(n)::before{content:none}.s5 .study>span strong{font-weight:700}
+.s5 .study>span:last-child{font:600 52px/1.1 var(--serif);letter-spacing:-.025em;color:#523476}
+.s5 .study .nm,.s5 .study .nm span{color:inherit;font-weight:600}.s5 .study .nm span{white-space:nowrap}.s5 .evidence-note{margin-top:34px;font-size:46px}
+
+.s6 .local-studies{margin-top:112px}.s6 .local-studies p{font-size:44px;margin-top:16px}.s6 .local-studies strong{font-size:54px}
+.s6 .gap-strip{margin-top:84px;padding-block:46px;grid-template-columns:330px 1fr}.s6 .gap-strip p{font:600 55px/1.1 var(--serif);letter-spacing:-.03em}
+
+.s7 .class-source{margin-top:12px;font-size:42px}.s7 .design-note{font-size:44px;font-weight:650;margin-top:44px}
+
+.s9 .test-descr{font-size:42px;align-items:baseline;margin-top:30px}.s9 .stair{position:relative;margin-top:44px}
+.s9 .counts{position:absolute;right:0;bottom:0;width:971px;background:#392451;color:#fff8ec;font:600 42px/1 var(--serif);padding:14px 22px 21px;text-align:center;z-index:2}
+.s9 .rubric-note{font-size:42px;margin-top:32px}.s9 .rubric-note b+b,.s9 .rubric-note .ev-btn+b{margin-left:64px}
+
+.flow{position:relative;height:440px;margin-top:70px}.flow svg{position:absolute;inset:0;width:1728px;height:440px}.flow path{fill:none;stroke:#dfc8ee;stroke-width:5}
+.flow>div{position:absolute}.flow h3{font:600 56px/1.05 var(--serif);letter-spacing:-.03em}.flow p{font-size:40px;line-height:1.18;margin-top:12px;white-space:nowrap}
+.flow strong{display:block;font:600 132px/.95 var(--serif);letter-spacing:-.04em;color:#ffda75;white-space:nowrap}
+.f1{left:0;top:92px}.f4{left:972px;top:92px}.flow .f2,.flow .f3{left:444px;width:416px;height:190px;padding:32px 30px 0;color:var(--ink)}.f2{top:0}.f3{top:250px}
+.flow .f5{left:1316px;top:0;width:412px;height:440px;background:#fff5e5;color:var(--ink);padding:44px 34px 0}.flow .f5 p{margin-top:26px}
+.s10 .assumptions{margin-top:48px;font-size:42px;border:0;padding:0}.s10 .analysis-limit{margin-top:30px;font-size:48px}
+
+.s11 .plan-summary{font-size:40px}.s12 .practice{font-size:46px}.s12 .prediction-note{font-size:42px}
+
+.s13 .limits{margin-top:70px;grid-template-columns:784px 1fr;gap:74px}.s13 .limits>div:first-child{padding:0}.venn{display:block;width:784px}.venn text{font:600 43px Fraunces,Georgia,serif;letter-spacing:-.025em;text-anchor:middle;fill:#251a31}.venn text[fill]{fill:#fff8ec}
+.s13 .limits>div:first-child>p{font-size:53px;letter-spacing:-.03em;margin-top:40px;padding-bottom:36px;white-space:nowrap}.s13 .one{font-size:46px;font-weight:650;margin-top:34px}
+.s13 .safeguards{padding:52px 50px}.s13 .limits .safeguards h3{font-size:58px}.s13 .safeguards ul{font-size:46px;margin-top:40px;padding-left:44px}.s13 .safeguards li+li{margin-top:34px}
+
+.s12 .gain-columns .gain-bar{border:0!important;outline:0;box-shadow:none}
+.s14 .closing p{font-size:48px;line-height:1.26}
+.s14 .close-limit{left:96px;top:715px;width:690px;white-space:nowrap;border-top:2px solid var(--line);padding-top:26px;font:600 48px/1.15 var(--serif);letter-spacing:-.025em;color:#392451}
+
+/* cửa sổ dẫn chứng co giãn theo khung: khung nhỏ trên laptop thấy trọn, máy chiếu chữ to theo. Dựng trên khung ảo cao 720, --evk do EVK đặt */
+@media screen{
+.evk .ev-modal{inset:auto;left:0;top:0;width:calc(100vw / var(--evk));height:calc(100vh / var(--evk));transform:scale(var(--evk));transform-origin:0 0}
+.evk .ev-dialog{width:1230px;max-height:696px}.evk .ev-paper-card{width:1140px}
+.evk .ev-stage img{max-width:940px;max-height:418px}.evk .ev-stage.zoomed img{max-width:none;max-height:none;width:1380px}
+}
+
+/* === MORPH: khối ở slide trước biến thành khối ở slide sau (View Transitions). Tên khối do morph.js gắn === */
+@media screen{
+.slide.active{view-transition-name:folio}
+.active .photo:is([data-morph="duo"],[data-morph="talk"]){view-transition-name:none}
+.active :is(h1,h2)::before,.active :is(h1,h2) em{animation:none}.active :is(h1,h2) em{color:var(--key)}
+.mo,.mo *{animation:none!important}
+.tape h2::before{view-transition-name:tape}
+}
+::view-transition-group(*){animation-duration:.78s;animation-timing-function:cubic-bezier(.55,0,.1,1)}
+::view-transition-group(folio),::view-transition-group(root){animation-duration:.42s}
+::view-transition-old(folio){animation:-ua-view-transition-fade-out .42s ease both}
+::view-transition-new(folio){animation:-ua-view-transition-fade-in .42s ease both}
+::view-transition-old(folio),::view-transition-new(folio){mix-blend-mode:plus-lighter}
+/* băng tiêu đề co giãn; chữ nằm gọn trong băng, chữ cũ tắt trước, chữ mới lộ ra theo băng */
+::view-transition-group(tape){z-index:3}::view-transition-group(ttl){z-index:4}::view-transition-group(pg){z-index:4}
+::view-transition-old(tape),::view-transition-new(tape){width:100%;height:100%;object-fit:fill}
+::view-transition-old(ttl),::view-transition-new(ttl){width:100%;height:100%;object-fit:none;object-position:0 0;overflow:clip}
+::view-transition-old(ttl){animation:mo-out .18s ease-in both}
+::view-transition-new(ttl){animation:mo-in .34s .2s ease-out both}
+/* khối nối: khung chạy và giãn, chữ bên trong giữ đúng cỡ */
+::view-transition-group(.mo-box){z-index:2}
+::view-transition-group(.mo-mul){mix-blend-mode:multiply}
+::view-transition-image-pair(.mo-box){isolation:isolate}
+::view-transition-old(.mo-box),::view-transition-new(.mo-box){width:100%;height:100%;object-fit:none;object-position:0 0;overflow:clip}
+::view-transition-old(.mo-pic),::view-transition-new(.mo-pic){object-fit:cover;object-position:50% 50%}
+::view-transition-old(.mo-fit){object-fit:contain}
+/* khối mới có nền: phủ dần lên khối cũ, không nhạt đi giữa đường */
+::view-transition-old(.mo-box){animation:mo-out .2s .24s ease both;mix-blend-mode:normal}
+::view-transition-new(.mo-box){animation:mo-in .2s .06s ease both;mix-blend-mode:normal}
+/* khối mới chỉ có chữ: khối cũ tan khi đang chạy */
+::view-transition-old(.mo-soft){animation:mo-out .24s .1s ease both}
+::view-transition-new(.mo-soft){animation:mo-in .26s .22s ease both}
+/* phần còn lại: cũ rời đi nhanh, mới vào sau, lần lượt */
+::view-transition-group(.mo-top){z-index:4}
+::view-transition-old(.mo-go){animation:mo-out .18s ease-in both}
+::view-transition-new(.mo-come){animation:mo-rise .55s calc(.3s + var(--mo-i,0)*.07s) cubic-bezier(.16,.84,.3,1) both}
+::view-transition-new(.mo-under){animation:mo-in .01s .77s both}
+@keyframes mo-out{to{opacity:0}}
+@keyframes mo-in{from{opacity:0}}
+@keyframes mo-rise{from{opacity:0;translate:0 26px}}
+::view-transition-new(come1){--mo-i:1}::view-transition-new(come2){--mo-i:2}::view-transition-new(come3){--mo-i:3}::view-transition-new(come4){--mo-i:4}::view-transition-new(come5){--mo-i:5}::view-transition-new(come6){--mo-i:6}::view-transition-new(come7){--mo-i:7}::view-transition-new(come8){--mo-i:8}::view-transition-new(come9){--mo-i:9}::view-transition-new(come10){--mo-i:10}::view-transition-new(come11){--mo-i:11}</style></head><body><main class="deck-viewport"><div class="deck-stage"><section class="slide s1 " aria-label="1. Effects of a Sentence-Frame Speaking Routine on Grade 6 Students’ Complete-Sentence Answers">
 <div class="photo cover-image" role="img" aria-label="Two Vietnamese students practising spoken English in a classroom" data-morph="duo"></div>
 <div class="cover-copy"><div class="course-line">Research Methods in Applied Linguistics <span>·</span> Sunday, 27 Dec 2026</div><h1><span>Effects of a</span><em>Sentence-Frame Speaking Routine</em><span>on Grade 6 Students’</span><strong>Complete-Sentence Answers</strong></h1></div>
 <div data-step="1" class="cover-quote"><div class="transform-quote"><span data-morph="football">“Football.”</span><b>→</b><strong>“I play football at break time.”</strong></div></div>
+<div class="route" data-step="2"><b>Outline</b><ol><li><strong>Classroom problem</strong><span>One-word replies</span></li><li><strong>Literature</strong><span>Three theories, earlier studies, the gap</span></li><li><strong>Method</strong><span>Two classes, one routine, one oral test</span></li><li><strong>Plan</strong><span>19 weeks and expected results</span></li><li><strong>Limitations</strong><span>What I cannot claim, and ethics</span></li></ol></div>
 <footer><span>Presenter <b>Bui Nguyen Thao Hong</b></span><span>Instructor <b>Dr. Huynh Quang Minh</b></span><span>01 / 14</span></footer></section><section class="slide s2 " aria-label="2. One question.&lt;br&gt;One word."><h2>One question.<br><em>One word.</em></h2>
 <div class="photo classroom-image" role="img" aria-label="A teacher in a purple áo dài interacts with a student in a crowded classroom" data-morph="talk"></div>
 <div class="problem">
@@ -895,88 +1007,134 @@ footer{bottom:23px;left:96px;right:96px;padding-top:9px;font-size:36px;letter-sp
 <div data-step="2" class=""><p class="answer">“I play football<br>at break time.”</p></div>
 </div>
 <div data-step="3" class="class-note"><div><b>≈45 students per class</b><p>Lam Dong · Public lower-secondary school</p></div><div><b>Few chances to speak</b><p><i>Global Success 6</i> · 3 periods/week</p></div></div>
-<footer><span>02 / 14</span></footer></section><section class="slide s3 lavender" aria-label="3. Research question">
+<footer><span class="say"><i>One word or a short phrase</i><i>Speaking anxiety</i><i>Repeated, supported turns</i></span><span>02 / 14</span></footer></section><section class="slide s3 lavender" aria-label="3. Research question">
 <h2>Research <em>question</em></h2>
-<div class="research">What is the effect of a 10-minute <span style='white-space:nowrap'>sentence-frame speaking routine</span>,<br>used at the start of every English lesson for 10 weeks,<br>on Grade 6 students’ ability to answer questions<br>in <em>complete sentences?</em></div>
-<div class="compare" data-step="1"><div><b>What changes?</b><p>Sentence frames vs. usual warm-up<br>10 minutes in each class</p></div><div><b>What is measured?</b><p>Number of complete answers (0–10)<br>Total rubric score (0–30) alongside</p></div></div>
-<div class="forecast" data-step="2"><b>Hypothesis</b><p>After pre-test adjustment, the routine class will give more complete answers. Accuracy may improve less.</p></div>
-<footer><span>03 / 14</span></footer></section><section class="slide s4 " aria-label="4. Building a sentence with less support"><h2>Building <em>a sentence</em> with less support</h2>
-<div class="theories">
-<div class="" data-step="0"><h3>Scaffolding</h3><p>Model. Practise in pairs. Fade support.<small>Wood, Bruner, &amp; Ross (1976) <button type="button" class="ev-btn" data-ev="wood1976"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">1</span></button></small></p></div>
-<div class="" data-step="1"><h3>Output Hypothesis</h3><p>Build a clause. Attend to grammar.<small>Swain (1985) <button type="button" class="ev-btn" data-ev="swain1985"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">2</span></button></small></p></div>
-<div class="" data-step="2"><h3>Skill Acquisition Theory</h3><p>Repetition builds automaticity.<small>DeKeyser (2007) · 10 min × 30 lessons <button type="button" class="ev-btn" data-ev="dekeyser2007"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">3</span></button></small></p></div>
-</div>
-<div data-step="3" class="fade-map"><span><small>Weeks 1–4</small>Full frame</span><span><small>Weeks 5–7</small>Partial cue</span><span><small>Weeks 8–10</small>No frame</span></div>
-<footer><span>04 / 14</span></footer></section><section class="slide s5 " aria-label="5. Four studies on speaking support"><h2><em>Four studies</em> on speaking support</h2><div class="evidence"><div class="tableheads"><span class="study-label">Sample size &amp; study</span><span>Participants &amp; task</span><span>Reported outcome</span></div><div data-step="0" class="study"><b><i class="sample">54</i>Rahayu, Sholeh, &amp; Lutviana (2026)<button type="button" class="ev-btn" data-ev="rahayu2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">1</span></button></b><span>Indonesia · Grade 8 (26/28)<br>Story reenactment · 3 × 70 min</span><span><i>p</i> = .002 · effect size .42<br>Inter-rater .851</span></div><div data-step="1" class="study"><b><i class="sample">60</i>Pankeaw &amp; Roungda (2026)<button type="button" class="ev-btn" data-ev="pankeaw2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">2</span></button></b><span>Thailand · Lower-secondary learners<br>Video tasks · 8 sessions</span><span><i>p</i> &lt; .001</span></div><div data-step="2" class="study"><b><i class="sample">50</i>Nguyen &amp; AlSaqqaf (2023)<button type="button" class="ev-btn" data-ev="nguyen2023"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">3</span></button></b><span>Vietnam · University ESP learners<br>Scaffolding · 16 weeks</span><span>5.5 → 6.7 · <i>p</i> &lt; .001 · <i>r</i> = .42<br>Control <i>p</i> = .20</span></div><div data-step="3" class="study"><b><i class="sample">25</i>Purba &amp; Zaki (2021)<button type="button" class="ev-btn" data-ev="purba2021"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">4</span></button></b><span>Indonesia · Grade 7 learners<br>Sentence starters</span><span>Improvement reported<br>No control group</span></div></div><div data-step="3" class="evidence-note">Do the gains extend to Grade 6 answers? <button type="button" class="ev-btn" data-ev="extra_studies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>+2 extra studies<span class="ev-key">5</span></button></div><footer><span>05 / 14</span></footer></section><section class="slide s6 purple" aria-label="6. The research gap in Grade 6">
+<div class="rq3">What is the effect of a <mark>10-minute sentence-frame speaking routine</mark>, used at the start of every English lesson for 10 weeks, on Grade 6 students’ ability to answer questions in <mark>complete sentences</mark>?</div>
+<div class="two3"><div data-step="1"><b>Changes</b>Sentence frames<br>or usual warm-up</div><div data-step="1"><b>Measured</b>Complete answers,<br>0–10</div><div data-step="2"><b>Hypothesis</b>More complete answers,<br>less gain in accuracy</div></div>
+<footer><span class="say"><i>One focused outcome</i><i>Expectations, not findings</i></span><span>03 / 14</span></footer></section><section class="slide s4 " aria-label="4. Building a sentence with less support"><h2>Building <em>a sentence</em> with less support</h2>
+<div class="theories"><div data-step="0"><h3>Scaffolding</h3><p>Support, then fade</p><small>Wood, Bruner, &amp; Ross (1976) <button type="button" class="ev-btn" data-ev="wood1976"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">1</span></button></small></div>
+<div data-step="1"><h3>Output Hypothesis</h3><p>Speaking may push grammar</p><small>Swain (1985) <button type="button" class="ev-btn" data-ev="swain1985"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">2</span></button></small></div>
+<div data-step="2"><h3>Skill Acquisition Theory</h3><p>Practice makes it automatic</p><small>DeKeyser (2007) <button type="button" class="ev-btn" data-ev="dekeyser2007"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">3</span></button></small></div></div>
+<div data-step="3" class="fade-map"><span><small>Weeks 1–4</small>Full frame<em>I play <u style="width:96px"></u> at break time.</em></span><span><small>Weeks 5–7</small>Partial cue<em>I play <u style="width:230px"></u></em></span><span><small>Weeks 8–10</small>No frame<em><u style="width:400px"></u></em></span></div>
+<footer><span class="say"><i>A reason to try, no guarantee</i></span><span>04 / 14</span></footer></section><section class="slide s5 " aria-label="5. Four studies on speaking support"><h2><em>Four studies</em> on speaking support</h2><div class="evidence"><div data-step="0" class="study"><b><i class="sample">54</i><span class="nm">Rahayu et al. <span>(2026) <button type="button" class="ev-btn" data-ev="rahayu2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">1</span></button></span></span></b><span><strong>Grade 8, Indonesia</strong><br>Story reenactment</span><span><i>p</i> = .002</span></div><div data-step="1" class="study"><b><i class="sample">60</i><span class="nm">Pankeaw &amp; Roungda <span>(2026) <button type="button" class="ev-btn" data-ev="pankeaw2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">2</span></button></span></span></b><span><strong>Lower-secondary, Thailand</strong><br>Video tasks</span><span><i>p</i> &lt; .001</span></div><div data-step="2" class="study"><b><i class="sample">50</i><span class="nm">Nguyen &amp; AlSaqqaf <span>(2023) <button type="button" class="ev-btn" data-ev="nguyen2023"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">3</span></button></span></span></b><span><strong>University, Vietnam</strong><br>Scaffolding module</span><span>5.5 → 6.7</span></div><div data-step="3" class="study"><b><i class="sample">25</i><span class="nm">Purba &amp; Zaki <span>(2021) <button type="button" class="ev-btn" data-ev="purba2021"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">4</span></button></span></span></b><span><strong>Grade 7, Indonesia</strong><br>Sentence starters</span><span>No control group</span></div></div><div data-step="3" class="evidence-note">What about Grade 6 answers? <button type="button" class="ev-btn" data-ev="extra_studies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>+2 extra studies<span class="ev-key">5</span></button></div><footer><span class="say"><i>All gave structured help</i><i>Different tasks</i><i>A reason to test, not proof</i></span><span>05 / 14</span></footer></section><section class="slide s6 purple" aria-label="6. The research gap in Grade 6">
 <h2>What is missing in <em>Grade 6</em>?</h2>
-<div class="local-studies">
-<div><h3>Macalister &amp; Thao (2025)<button type="button" class="ev-btn" data-ev="macalister2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">1</span></button></h3><p>Young Vietnamese EFL learners · coursebook-adapted storytelling</p><strong>Stronger oral production</strong></div>
-<div data-step="1"><h3>Nguyen (2020)<button type="button" class="ev-btn" data-ev="nguyen2020"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">2</span></button></h3><p>Grade 9 small-talk warm-ups<br>No true pre-test</p><strong><i>M</i> = 6.70 vs. 5.61 · <i>p</i> &lt; .05</strong></div>
-</div>
-<div class="gap-strip" data-step="2"><h3>The gap<button type="button" class="ev-btn" data-ev="proposal_gap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Proposal 2.3<span class="ev-key">3</span></button></h3><p>Neither study tested a daily 10-minute sentence-frame routine for complete answers in Vietnamese Grade 6 classes.</p></div>
-<footer><span>06 / 14</span></footer></section><section class="slide s7 " aria-label="7. Two intact classes. One comparison."><h2>Two intact classes. <em>One comparison.</em></h2>
-<p class="design-sub">Quantitative quasi-experiment · Pre-test and post-test</p>
-<div class="class-source"><b>N ≈ 90</b><span>6/1 and 6/2 · ≈45 students per class<br>One public school in Lam Dong · Convenience sample</span></div>
+<div class="local-studies"><div><h3>Macalister &amp; Thao (2025) <button type="button" class="ev-btn" data-ev="macalister2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">1</span></button></h3><p>Grade 5, storytelling</p><strong>Stronger oral production</strong></div>
+<div data-step="1"><h3>Nguyen (2020) <button type="button" class="ev-btn" data-ev="nguyen2020"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Source<span class="ev-key">2</span></button></h3><p>Grade 9, small-talk warm-ups</p><strong><i>M</i> = 6.70 vs. 5.61</strong></div></div>
+<div class="gap-strip" data-step="2"><h3>The gap <button type="button" class="ev-btn" data-ev="proposal_gap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Proposal 2.3<span class="ev-key">3</span></button></h3><p>Sentence frames for complete answers in Grade 6</p></div>
+<footer><span class="say"><i>Both fit school lessons</i><i>Clear rubric, double scoring</i></span><span>06 / 14</span></footer></section><section class="slide s7 " aria-label="7. Two intact classes. One comparison."><h2>Two intact classes. <em>One comparison.</em></h2>
+<div class="class-source"><b>N ≈ 90</b><span>Classes 6/1 and 6/2, one school in Lam Dong<br>Quasi-experiment</span></div>
 <div data-step="1" class="track-intro"><div class="lot">Classes assigned by lot</div><div class="track-heads"><span>Pre-test</span><span>10-week comparison</span><span>Post-test</span></div></div>
 <div data-step="2" class="tracks"><div class="track experiment"><span>Form A</span><div><b>Experimental class</b><br>Sentence-frame speaking routine</div><span>Form B</span></div><div class="track comparison"><span>Form A</span><div><b>Comparison class</b><br>Usual textbook warm-up</div><span>Form B</span></div></div>
-<div data-step="3" class="design-note">Same teacher · same 10 minutes · same <i>Global Success 6</i> topics<br>Both classes: teaching log + fidelity checklist</div>
-<footer><span>07 / 14</span></footer></section><section class="slide s8 " aria-label="8. Ten minutes, four moves"><h2><em>Ten minutes</em>, four moves</h2>
+<div data-step="3" class="design-note">Same teacher, same topics, same 10 minutes</div>
+<footer><span class="say"><i>Main limitation: one class per condition</i></span><span>07 / 14</span></footer></section><section class="slide s8 " aria-label="8. Ten minutes, four moves"><h2><em>Ten minutes</em>, four moves</h2>
 <div class="clock-face"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="173" fill="none" stroke="#ad92b9" stroke-width="9"/><circle class="clock-arc" cx="200" cy="200" r="173" pathLength="100" fill="none" stroke="#fed685" stroke-width="16" transform="rotate(-90 200 200)"/></svg><strong class="clock-read">10</strong><span>minutes</span></div><div class="routine-header"><span>Lesson opening</span><b>30 lessons · 3 per week</b></div>
 <div class="minute-ribbon"><div class="lilac" style="--units:2" data-step="0"><b>1–2</b></div><div class="mint" style="--units:4" data-step="1"><b>3–6</b></div><div class="yellow" style="--units:3" data-step="2"><b>7–9</b></div><div class="peach" style="--units:1" data-step="3"><b>10</b></div></div>
 <div class="routine-descriptions"><div class="" data-step="0"><h3><small>Min 1–2</small>Model</h3><p>Question + sentence frame</p></div><div class="" data-step="1"><h3><small>Min 3–6</small>Pair practice</h3><p>Laminated frame cards</p></div><div class="" data-step="2"><h3><small>Min 7–9</small>Quick call-outs</h3><p>5–6 learners answer aloud</p></div><div class="" data-step="3"><h3><small>Min 10</small>Brief feedback</h3><p>Sentence completeness</p></div></div>
 <div data-step="4" class="fade-map fading"><span><small>Weeks 1–4</small><b>Full frame</b></span><span><small>Weeks 5–7</small><b>Partial cue</b></span><span><small>Weeks 8–10</small><b>No frame</b></span></div>
-<footer><span>08 / 14</span></footer></section><section class="slide s9 " aria-label="9. From a phrase to a clause"><h2>From a phrase to <em>a clause</em></h2>
-<div class="test-descr"><div><b>Complete answers 0–10 · Total 0–30</b><br>10 oral items · Individual recordings<br>Form A (pre-test) → Form B (post-test)</div><div><i>Global Success 6</i> · Units 1–4, 6–9, 11–12 <button type="button" class="ev-btn" data-ev="sgk6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Textbook<span class="ev-key">1</span></button><br>Vietnamese instructions · No frames</div></div>
-<div class="stair"><div data-step="1" class="riser peach"><b>0</b><blockquote>“Football.”</blockquote><p>Silence or one word</p></div><div data-step="2" class="riser yellow"><b>1</b><blockquote>“Play football.”</blockquote><p>Phrase only</p></div><div data-step="3" class="riser lilac"><b>2</b><blockquote>“I plays football at break.”</blockquote><p>Clause with errors</p></div><div data-step="4" class="riser mint"><b>3</b><blockquote>“I play football at break time.”</blockquote><p>Accurate sentence</p></div></div>
-<div data-step="5" class="rubric-note"><b>AS-unit</b> · Foster, Tonkyn, &amp; Wigglesworth (2000) <button type="button" class="ev-btn" data-ev="foster2000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>AS-unit<span class="ev-key">2</span></button> <button type="button" class="ev-btn" data-ev="rubric03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Rubric 0–3<span class="ev-key">3</span></button><br>Review: 2 English colleagues · Pilot: ≈10 other Grade 6 learners</div>
-<footer><span>09 / 14</span></footer></section><section class="slide s10 purple" aria-label="10. From voice to score"><h2>From voice to <em>score</em></h2>
-<div class="pipeline">
-<div class="" data-step="0"><h3>≈180 recordings</h3><p>Anonymous codes (e.g., S01)</p></div>
-<div class="" data-step="1"><h3>2 independent raters</h3><p>Colleague blind to class only<br>Forms reveal test time<br>Researcher may recognize voices</p></div>
-<div class="" data-step="2"><h3>ICC target ≥ .75</h3><p>Two-way mixed-effects · absolute agreement · average measures<br>Koo &amp; Li (2016)<br>Below .75: practise on pilot data and rescore independently.</p></div>
-<div class="" data-step="3"><h3>ANCOVA in JASP</h3><p>Complete answers (0–10), mean of 2 raters<br>Class factor · pre-test covariate<br>Effect size: partial η²</p></div>
-</div>
-<div data-step="3" class="assumptions"><b>Assumptions</b> · Residual normality · Levene’s test · Linearity · Equal regression slopes<br>Mann–Whitney U on change scores if normality fails <button type="button" class="ev-btn" data-ev="proposal_blind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Proposal 3.3<span class="ev-key">1</span></button> <button type="button" class="ev-btn" data-ev="kooli2016"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Koo &amp; Li · ICC<span class="ev-key">2</span></button></div>
-<div data-step="4" class="analysis-limit">ANCOVA cannot separate class effects from the routine effect.</div>
-<footer><span>10 / 14</span></footer></section><section class="slide s11 " aria-label="11. 19 weeks to test the routine"><h2><em>19 weeks</em> to test the routine</h2>
+<footer><span class="say"><i>Everyone tries first</i><i>The test has no frames</i><i>Log missed lessons</i></span><span>08 / 14</span></footer></section><section class="slide s9 " aria-label="9. From a phrase to a clause"><h2>From a phrase to <em>a clause</em></h2>
+<div class="test-descr"><div><b>10 questions, complete answers 0–10</b></div><div>Form A, then Form B. No frames. <button type="button" class="ev-btn" data-ev="sgk6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Textbook<span class="ev-key">1</span></button></div></div>
+<div class="stair"><div data-step="1" class="riser peach"><b>0</b><blockquote>“Football.”</blockquote><p>One word</p></div><div data-step="2" class="riser yellow"><b>1</b><blockquote>“Play football.”</blockquote><p>Phrase only</p></div><div data-step="3" class="riser lilac"><b>2</b><blockquote>“I plays football at break.”</blockquote><p>Clause with errors</p></div><div data-step="4" class="riser mint"><b>3</b><blockquote>“I play football at break time.”</blockquote><p>Accurate sentence</p></div><div class="counts" data-step="4">Complete answers</div></div>
+<div data-step="5" class="rubric-note"><b>AS-unit</b> <button type="button" class="ev-btn" data-ev="foster2000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>AS-unit<span class="ev-key">2</span></button> <button type="button" class="ev-btn" data-ev="rubric03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Rubric 0–3<span class="ev-key">3</span></button><b>2 colleagues</b> review<b>≈10 students</b> pilot</div>
+<footer><span class="say"><i>No pilot results yet</i></span><span>09 / 14</span></footer></section><section class="slide s10 purple" aria-label="10. From voice to score"><h2>From voice to <em>score</em></h2>
+<div class="flow">
+<svg viewBox="0 0 1728 440" aria-hidden="true"><g data-step="1"><path d="M340 220H392V95H440"/><path d="M392 220V345H440"/></g><g data-step="2"><path d="M860 95H908V220H956"/><path d="M860 345H908V220"/></g><g data-step="3"><path d="M1262 220H1312"/></g></svg>
+<div class="f1" data-step="0"><strong>≈180</strong><h3>recordings</h3><p>Anonymous codes</p></div>
+<div class="f2 lilac" data-step="1"><h3>My colleague</h3><p>Blind to class</p></div><div class="f3 mint" data-step="1"><h3>Me</h3><p>May know voices</p></div>
+<div class="f4" data-step="2"><strong>≥ .75</strong><h3>ICC target</h3><p>If lower, rescore</p></div>
+<div class="f5" data-step="3"><h3>ANCOVA</h3><p>Adjusts for<br>pre-test scores</p><p>Effect size:<br>partial η²</p></div></div>
+<div data-step="3" class="assumptions">If normality fails: Mann–Whitney U <button type="button" class="ev-btn" data-ev="proposal_blind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Proposal 3.3<span class="ev-key">1</span></button> <button type="button" class="ev-btn" data-ev="kooli2016"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Koo &amp; Li · ICC<span class="ev-key">2</span></button></div>
+<div data-step="4" class="analysis-limit">ANCOVA cannot separate class from routine.</div>
+<footer><span class="say"><i>Forms reveal test time</i><i>Agreement is only one part</i></span><span>10 / 14</span></footer></section><section class="slide s11 " aria-label="11. 19 weeks to test the routine"><h2><em>19 weeks</em> to test the routine</h2>
 <div class="gantt"><div class="gantt-row"><b>Project week</b><div class="week-grid ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div></div><div class="gantt-row" data-step="1"><b>Approvals, review &amp; pilot</b><div class="week-grid"><div class="bar lilac" style="grid-column:1/3">1–2</div></div></div><div class="gantt-row" data-step="1"><b>Pre-test · Form A</b><div class="week-grid"><div class="bar peach" style="grid-column:3/4">3</div></div></div><div class="gantt-row" data-step="2"><b>Intervention · 30 lessons</b><div class="week-grid"><div class="bar mint" style="grid-column:4/14">4–13</div></div></div><div class="gantt-row" data-step="2"><b>Post-test · Form B</b><div class="week-grid"><div class="bar peach" style="grid-column:14/15">14</div></div></div><div class="gantt-row" data-step="3"><b>Double-scoring &amp; ICC</b><div class="week-grid"><div class="bar yellow" style="grid-column:15/17">15–16</div></div></div><div class="gantt-row" data-step="3"><b>JASP analysis &amp; write-up</b><div class="week-grid"><div class="bar lilac" style="grid-column:17/20">17–19</div></div></div></div>
-<div data-step="4" class="plan-summary"><div><b>15 Feb–25 Jun 2027</b><p>After Tet (4–10 Feb) · Provisional dates<br>Make-up lessons for 16 and 30 Apr</p></div><div><b>685,000 VND</b><p>Estimated self-funded budget<br>Cards, printing and consent forms</p></div></div>
-<footer><span>11 / 14</span></footer></section><section class="slide s12 lavender" aria-label="12. Expected results and practical value">
+<div data-step="4" class="plan-summary"><div><b>15 Feb–25 Jun 2027</b><p>After Tet, provisional dates</p></div><div><b>685,000 VND</b><p>Cards, printing, forms</p></div></div>
+<footer><span class="say"><i>Missed lessons made up</i><i>My own phone, free JASP</i></span><span>11 / 14</span></footer></section><section class="slide s12 lavender" aria-label="12. Expected results and practical value">
 <h2>Expected gains in <em>complete answers</em></h2>
 <div class="gain-layout">
 <figure class="gain-chart" aria-label="Expected gains after pre-test adjustment">
-<figcaption>Conceptual pattern · No results yet</figcaption>
+<figcaption>Expected only, no results yet</figcaption>
 <div class="gain-columns">
 <div><div class="gain-bar">Larger gain</div><strong>Completeness</strong></div>
 <div data-step="1"><div class="gain-bar">Smaller gain</div><strong>Accuracy</strong></div>
 </div></figure>
 <div class="examples">
-<div class="utterance"><p>Level 2 · Complete clause with an error</p><strong>“I <u>plays</u> football at break.”</strong></div>
-<div class="utterance" data-step="1"><p>Level 3 · Grammatically accurate sentence</p><strong>“I <mark>play</mark> football at break time.”</strong></div>
+<div class="utterance"><p>Complete, with an error</p><strong>“I <u>plays</u> football at break.”</strong></div>
+<div class="utterance" data-step="1"><p>Complete and accurate</p><strong>“I <mark>play</mark> football at break time.”</strong></div>
 </div></div>
-<div class="practice" data-step="2"><b>Practical value</b><p>Low-cost, zero-tech 10-minute routine using <i>Global Success 6</i> and reusable laminated frame cards.</p></div>
-<div class="prediction-note" data-step="3">Illustrative shift: 0–1 → 2–3 points per answer. I will report any lack of a clear difference.</div>
-<footer><span>12 / 14</span></footer></section><section class="slide s13 " aria-label="13. Limits and safeguards">
+<div class="practice" data-step="2"><b>Practical value</b><p>Low cost, no technology, 10 minutes</p></div>
+<div class="prediction-note" data-step="3">If there is no clear difference, I will say so.</div>
+<footer><span class="say"><i>Similar classrooms</i><i>Report and cards for colleagues</i></span><span>12 / 14</span></footer></section><section class="slide s13 " aria-label="13. Limits and safeguards">
 <h2><em>One class</em> per condition</h2>
-<div class="limits"><div><h3>Limits on causal claims</h3>
-<p>ANCOVA cannot separate the class effect from the effect of the routine.</p>
-<div data-step="1"><p><b>One school (N ≈ 90)</b> limits how far the findings can generalize.</p><p>The teacher may recognize voices. The second rater is blind to class only.</p></div></div>
-<div class="safeguards" data-step="2"><h3>How are students protected?</h3><ul>
-<li>Pilot and main study: principal permission, parent consent in Vietnamese and student assent.</li>
-<li>Participation is voluntary. Scores do not affect grades.</li>
-<li data-step="3">Password-protected offline files, deleted one year after submission.</li>
-<li data-step="3">The comparison class receives the routine after the post-test.</li></ul></div></div>
-<footer><span>13 / 14</span></footer></section><section class="slide s14 " aria-label="14. A small routine, a focused question">
+<div class="limits"><div><svg class="venn" viewBox="0 0 784 330" role="img" aria-label="Two overlapping circles: the class and the routine. A difference may come from the class, the routine, or both."><ellipse cx="262" cy="165" rx="258" ry="160" fill="#ddcdf1"/><ellipse cx="522" cy="165" rx="258" ry="160" fill="#f5d77e"/><path d="M392 27A258 160 0 0 1 392 303A258 160 0 0 1 392 27Z" fill="#392451"/><text x="134" y="180">The class</text><text x="392" y="180" fill="#fff8ec">Both</text><text x="650" y="180">The routine</text></svg>
+<p>ANCOVA cannot separate them.</p><div data-step="1" class="one">One school, N ≈ 90</div></div>
+<div class="safeguards" data-step="2"><h3>Protecting students</h3><ul><li>Permission, consent, assent</li><li>Voluntary, no effect on grades</li><li data-step="3">Password, never online</li><li data-step="3">Routine for the other class later</li></ul></div></div>
+<footer><span class="say"><i>Other risks: pilot, two forms, second rater, log</i></span><span>13 / 14</span></footer></section><section class="slide s14 " aria-label="14. A small routine, a focused question">
 <div class="photo close-image" role="img" aria-label="A teacher in a purple áo dài listens to an illustrated pupil during a recorded oral exchange" data-morph="listen"></div>
 <div class="closing"><h2>A small routine,<br>a <em>focused</em><br>question.</h2>
-<p>10 minutes · Two intact Grade 6 classes<br>Parallel oral tests · AS-unit 0–3 rubric<br>Colleague blind to class · ICC</p></div>
-<div data-step="1" class="close-limit">Class and routine effects overlap.</div>
+<p>Ten minutes of sentence frames,<br>every lesson</p></div>
+<div data-step="1" class="close-limit">A small study, read carefully</div>
 <div data-step="2" class="thank"><strong>Thank you.</strong><span>Questions on the design, rubric or plan?</span></div>
-<footer><span>14 / 14</span></footer></section></div></main><button id="timer" hidden aria-label="Pause or resume presentation timer">15:00</button><nav class="deck-controls" aria-label="Presentation controls">
+<footer><span class="say"><i>Understand, but one word</i><i>Can ten minutes change that?</i></span><span>14 / 14</span></footer></section></div></main><button id="timer" hidden aria-label="Pause or resume presentation timer">15:00</button><nav class="deck-controls" aria-label="Presentation controls">
 <button id="back" aria-label="Previous reveal">‹</button><output id="position" aria-live="polite"></output><button id="forward" aria-label="Next reveal">›</button>
 <button id="helpToggle" aria-label="Keyboard shortcuts" aria-expanded="false">?</button></nav>
 <div id="help" hidden>→ or Space · Reveal / advance<br>← · Go back<br>Page Up / Down · Skip to slide<br>T · Start / pause timer<br>R · Reset and hide timer<br>N · Speaker notes<br>F · Full screen<br>Esc · Close panels</div>
 <aside id="notes" aria-label="Speaker notes" hidden><button id="closeNotes" aria-label="Close notes">×</button><strong id="noteTime"></strong><div id="noteText"></div></aside><script>const scriptNotes=[["MA Applied Linguistics, K34 · Dalat University · December 27, 2026 · Slide 1 | 00:00–00:42 | 42 seconds | 87 spoken words", "Good morning, teacher and everyone. I am Bui Nguyen Thao Hong, a lower-secondary English teacher and postgraduate student. Today, I present my research proposal on a sentence-frame speaking routine for Grade Six students. My main question is whether a short routine helps students move from one-word replies to complete spoken sentences. The study is planned, and I have no research results yet. I will start with the classroom problem, then the literature, the method, the plan, and finally the limitations. I welcome your questions at the end.\nCue tiếng Việt: không đọc\nNhìn khán giả; nói chậm ở tên đề tài.\n"], ["Slide 2 | 00:42–01:22 | 40 seconds | 80 spoken words", "Imagine asking a student, “What do you do at break time?” They answer, “Football.” The meaning is clear, but it is not a complete sentence. Think about what support this student needs. In my classroom, many learners understand familiar oral questions but reply with one word or a short phrase. Large classes limit speaking turns, and speaking anxiety reduces participation. Therefore, I focus on a small, practical change inside normal lessons: giving learners repeated, supported turns to produce full answers.\nCue tiếng Việt: không đọc\nDừng 3 giây sau câu hỏi; giao tiếp bằng mắt. Anxiety: lo lắng.\n"], ["Slide 3 | 01:22–02:14 | 52 seconds | 102 spoken words", "My purpose is to test whether a ten-minute sentence-frame routine helps Grade Six students answer in complete sentences. My research question asks what effect this routine has when it is used at the start of every English lesson for ten weeks. I use one quantitative question because the study has one focused outcome: complete-sentence answers. I hypothesize that the experimental class will give more complete answers than the comparison class on the post-test after controlling for pre-test scores. I expect more complete sentences, though accuracy may improve less, because longer answers are not always accurate at first. These are expectations, not findings.\nCue tiếng Việt: không đọc\nNhấn expected; không nói kết quả như đã có.\n"], ["Slide 4 | 02:14–03:17 | 63 seconds | 110 spoken words", "Three theories guide this routine. First, scaffolding means I give students support, and then slowly take it away. Here, I show a full frame, let them practise, and gradually remove it. Second, Swain’s Output Hypothesis suggests that speaking may push learners to think about grammar. Third, Skill Acquisition Theory suggests that with practice, speaking becomes faster and more automatic. Together, they give me the sequence: model, practise, answer, then no frames. These theories give me a reason to try, but no guarantee. So in the routine, support changes. Students see a full model first, then get less help, and finally answer without a frame. The test works the same way.\nCue tiếng Việt: không đọc\nScaffolding: giàn giáo hỗ trợ; Output: ngôn ngữ đầu ra; chỉ theo mũi tên.\n"], ["Slide 5 | 03:17–04:13 | 56 seconds | 112 spoken words", "Earlier studies support structured speaking help, though with different learners and tasks. Rahayu and colleagues studied scaffolded story reenactment with Grade Eight students in Indonesia, where the experimental group outperformed the comparison group. Pankeaw and Roungda examined video-supported speaking with lower-secondary learners in Thailand and reported improvement. Nguyen and AlSaqqaf tested a scaffolding-based module with Vietnamese university ESP learners and found positive results. All of them gave learners structured help and more chances to speak. However, story reenactment, video tasks and university ESP are different from short Grade Six answers. So these studies give me a reason to test the routine. They do not show that it will work in my classes.\nCue tiếng Việt: không đọc\nESP: English for Specific Purposes. Không đọc nhanh tên tác giả.\n"], ["Slide 6 | 04:13–05:05 | 52 seconds | 107 spoken words", "Vietnamese studies also inform this format. Macalister and Thao examined coursebook-adapted storytelling with young Vietnamese EFL learners and reported stronger oral production. Nguyen studied small-talk warm-ups with Grade Nine students and found a higher post-test mean, but without a true pre-test or random assignment. Both show that practical changes can fit school lessons, yet neither answers my question. The gap identified in my proposal is a controlled study of a short sentence-frame routine for Vietnamese Grade Six learners that measures complete-sentence answers. My contribution is narrow: a comparison class, a clear rubric, and double scoring with one blind rater. I do not claim that no related research exists.\nCue tiếng Việt: không đọc\nNhấn gap identified in my proposal; phân biệt nghiên cứu lớp 9 và lớp 6.\n"], ["Slide 7 | 05:05–06:12 | 67 seconds | 125 spoken words", "I will use a quasi-experimental pre-test and post-test design at one lower-secondary school in Lam Dong. The participants are two intact Grade Six classes that I teach, about forty-five students each, ninety in total. A colleague will draw lots to decide which class gets the routine. Both classes take the pre-test, study the same topics for ten weeks, and take a parallel post-test. During the ten-minute opening, the experimental class uses sentence frames, while the comparison class does the usual textbook warm-up. The same teacher, topics and opening time make the comparison fairer. Still, with only one class per condition, I cannot tell how much of any difference comes from the class itself. This is the main limitation, and I will come back to it.\nCue tiếng Việt: không đọc\nQuasi-experimental /ˈkweɪzaɪ/: bán thực nghiệm; chỉ hai nhánh thiết kế.\n\nPostpositivist · Quantitative quasi-experimental pre-test / post-test comparison-group design."], ["Slide 8 | 06:12–07:33 | 81 seconds | 136 spoken words", "In minutes one and two, I model the question and frame. In minutes three to six, students practise in pairs with frame cards. In minutes seven to nine, I ask five or six students, and the last minute is for feedback. The routine runs three times weekly for ten weeks, totaling thirty sessions. Full frames appear in weeks one to four, shorter prompts in five to seven, and no frames in eight to ten. The comparison class does its usual warm-up. Pair work lets everyone try the frame first. As the prompts get shorter, students build more of the sentence themselves. By the last three weeks, they answer without any frames. This matters because the test has no frames either. I also keep a checklist and a teaching log, so I can report any missed lessons.\nCue tiếng Việt: không đọc\nChỉ từng hàng; phân biệt tuần can thiệp và tuần dự án.\n"], ["Slide 9 | 07:33–08:56 | 83 seconds | 174 spoken words", "The main outcome is the number of complete answers on a ten-item oral test that I developed. Students answer without frames, with Form A before and Form B after. Both classes are told in Vietnamese to answer in a complete sentence, so the scores show prompted ability rather than spontaneous speech. Each answer gets zero to three points. Zero is a one-word answer, like “Football.” One is a phrase, like “Play football.” Two is a clause with errors, like “I plays football at break.” Three is a correct full sentence, like “I play football at break time.” Twos and threes count as complete; the total is a second measure. To build the rubric, I first used the AS-unit from Foster and colleagues, two thousand, to separate a phrase from a clause. Next, two English colleagues will review the questions and descriptors. Then I will pilot the test with about ten Grade Six students outside the two classes. I have no pilot results yet, so I do not claim that the rubric is already validated.\nCue tiếng Việt: không đọc\nNói rõ từng mức; rubric chấm cấu trúc câu và độ chính xác, không phải độ trôi chảy toàn diện.\n"], ["Slide 10 | 08:56–10:13 | 77 seconds | 145 spoken words", "All recordings get anonymous codes, and a colleague and I score them independently. My colleague does not know the class, but Form A and Form B show the test time. I teach both classes, so I may recognize some voices. To check agreement, I will use an ICC, with a target of point seven five, following Koo and Li. If it is lower, we will discuss the descriptors, practise on pilot recordings, and score again independently. Agreement is only one part of checking the test. In JASP, I will use ANCOVA to compare complete answers in the two classes, with the pre-test as the covariate. I will check the assumptions first, and add Mann–Whitney U tests if normality fails. I will also report partial eta-squared, to show how big the difference is. Still, ANCOVA cannot separate the class effect from the effect of the routine.\nCue tiếng Việt: không đọc\nICC: ai-si-si; ANCOVA: an-CO-va; covariate: biến đồng biến. Dừng trước hạn chế cuối.\n"], ["Slide 11 | 10:13–10:57 | 44 seconds | 86 spoken words", "The Gantt chart shows the nineteen-week plan starting February fifteenth, twenty twenty-seven, after Tet, subject to the school calendar. Weeks one and two cover preparation and pilot; week three is the pre-test. The ten-week intervention runs in weeks four to thirteen, post-test in week fourteen, double scoring in fifteen to sixteen, and analysis and writing in seventeen to nineteen. Missed lessons will be made up to complete thirty sessions. The estimated budget is six hundred eighty-five thousand Vietnamese dong, using my own phone and free JASP.\nCue tiếng Việt: không đọc\nChỉ các thanh Gantt; dự kiến, chưa xác nhận lịch trường hay báo giá.\nTrên slide chỉ giữ biểu đồ gốc để dễ đọc; ngày bắt đầu và ngân sách được trình bày bằng lời.\n\nPlan detail: 15 Feb – 25 Jun 2027; Tet 4–10 Feb. Make-up lessons planned for 16 Apr & 30 Apr. Estimated self-funded budget: 685,000 VND."], ["Slide 12 | 10:57–11:40 | 43 seconds | 89 spoken words", "I expect the experimental class to give more complete-sentence answers, with smaller improvement in accuracy. I have no results yet, so I cannot give any numbers or claim success. Positive results may suggest that a short routine can help in similar classrooms. The routine needs only printed cards, and I use my phone to record the tests. At the end, I will have a report and a set of laminated cards for my colleagues. If no clear difference appears, I will say so honestly, because that also helps teachers.\nCue tiếng Việt: không đọc\nNhấn may, expected; không thêm biểu đồ kết quả giả.\n"], ["Slide 13 | 11:40–12:26 | 46 seconds | 105 spoken words", "The main limitation is one class in each group, so a difference may come from the class, the routine, or both. ANCOVA cannot remove this, and one school cannot speak for all schools. The pilot, two test forms, second rater and teaching log reduce other risks, but not this one. For ethics, I need permission from the principal, consent from parents, and assent from the students. Students can say no, and the scores never affect their grades. Data stays on my laptop with a password, never online, and I delete it one year after submission. After the study, the comparison class gets the routine too.\nCue tiếng Việt: không đọc\nNhìn khán giả khi nêu hạn chế; không nói đã kiểm soát hoàn toàn.\n"], ["Slide 14 | 12:26–12:56 | 30 seconds | 54 spoken words", "In my classroom, learners often understand a question but reply with one word. I want to find out if ten minutes of sentence frames in every lesson can change that. I know the study is small, so I will read the results carefully. Thank you for listening. I am happy to answer your questions.\nCue tiếng Việt: không đọc\nDừng sau Thank you; nhìn người hỏi. Nếu cần: Could you please rephrase the question?\n"]];
+/* === MORPH: khối nối giữa hai slide kề nhau [bên slide trước, bên slide sau, kiểu]. pic = hình/khối màu co giãn, fit = bên trước thu nhỏ nguyên khối, soft = bên sau chỉ có chữ, không có nền === */
+const MORPH = [
+  [".cover-image", ".classroom-image", "mo-pic"],
+  [".answer", ".rq3"],
+  [".rq3", ".theories>div:first-child", "mo-soft"],
+  [".fade-map>span:first-child", ".study:first-child"],
+  [".study:last-child", ".local-studies>div:first-child", "mo-soft"],
+  [".gap-strip", ".class-source", "mo-soft"],
+  [".track.experiment", ".minute-ribbon>div:first-child"],
+  [".fading>span:last-child", ".test-descr>div:last-child", "mo-soft"],
+  [".stair", ".f1", "mo-fit mo-soft"],
+  [".analysis-limit", ".gantt-row:first-child", "mo-soft"],
+  [".bar.mint", ".gain-columns>div:first-child .gain-bar", "mo-pic"],
+  [".gain-columns", ".venn", "mo-pic mo-soft"],
+  [".safeguards", ".close-image", "mo-pic mo-soft"]
+];
+const morph = {
+  named: [], still: [],
+  seen: e => !!e && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+  tag(e, name, kind = "") { e.style.viewTransitionName = name; e.style.viewTransitionClass = kind + (e.matches(".close-image") ? " mo-mul" : ""); this.named.push(e); },
+  clear() { this.named.forEach(e => { e.style.viewTransitionName = e.style.viewTransitionClass = ""; }); this.named = []; document.querySelectorAll(".tape").forEach(s => s.classList.remove("tape")); },
+  /* gắn tên cho một slide. side 0 = slide có số nhỏ hơn của cặp; coming = slide sắp hiện */
+  dress(index, side, pair, coming) {
+    const s = slides[index], used = [], put = (e, n, c) => { this.tag(e, n, c); used.push(e); };
+    const rest = (list, skip = 0, top = "") => { let n = skip; for (const e of list) if (!used.includes(e) && this.seen(e)) this.tag(e, (coming ? "come" : "go") + n++, (coming ? "mo-come" : "mo-go") + top); return n; };
+    const p = MORPH[pair], e = p && s.querySelector(p[side]); if (this.seen(e)) put(e, "mo", ("mo-box " + (p[2] || "")).trim());
+    const pg = s.querySelector("footer>span:last-child"); put(pg, "pg");
+    if (coming && this.seen(e)) { e.classList.add("mo"); this.still.push(e); }
+    const h = s.querySelector("h2"); let n = 0;
+    if (h) { put(h, "ttl"); s.classList.add("tape"); }
+    else {                                             // bìa: cả mảng tím co lại thành băng tiêu đề
+      const cover = s.querySelector(".cover-copy"), route = s.querySelector(".route"), top = this.seen(route) ? route : cover;
+      put(top, "tape"); used.push(route, cover); n = rest(top.children, 0, " mo-top");
+      if (top === route) this.tag(cover, "under", coming ? "mo-under" : "mo-go");
+    }
+    rest([...s.children].filter(x => !x.matches("h2,footer")), n);
+    [...s.querySelectorAll("footer>span:not(:last-child)")].forEach((x, i) => this.tag(x, (coming ? "new" : "old") + "say" + i, coming ? "mo-come" : "mo-go"));
+  },
+  /* vẽ trước các ảnh lớn một lần (gần như trong suốt) để lần đầu vào slide có ảnh không bị khựng */
+  warm() {
+    const box = document.createElement("div"); box.style.cssText = "position:absolute;inset:0;opacity:.004;pointer-events:none;z-index:9;overflow:hidden";
+    document.querySelectorAll(".photo").forEach(p => { const c = getComputedStyle(p), d = document.createElement("div"); d.style.cssText = `position:absolute;left:0;top:0;width:${c.width};height:${c.height};background:${c.backgroundImage} ${c.backgroundPosition}/${c.backgroundSize} no-repeat;rotate:${c.rotate}`; box.append(d); });
+    document.querySelector(".deck-stage").append(box); setTimeout(() => box.remove(), 1500);
+  },
+  run(index, update) {
+    const from = current, pair = Math.abs(index - from) === 1 ? Math.min(index, from) : -1, side = index > from ? 0 : 1;
+    this.clear(); this.dress(from, side, pair, false);
+    const t = document.startViewTransition(() => {
+      const old = this.still; this.still = []; this.clear(); update(); old.forEach(e => e.classList.remove("mo")); this.dress(index, 1 - side, pair, true);
+    });
+    t.finished.finally(() => { if (transition === undefined || transition === t) this.clear(); });
+    return t;
+  }
+};
+addEventListener("load", () => morph.warm());
+const evkFit = () => { const w = innerWidth, h = innerHeight, d = document.documentElement; d.classList.toggle("evk", w / h > 1.2); d.style.setProperty("--evk", Math.min(w / 1280, h / 720) || 1); };
+evkFit(); addEventListener("resize", evkFit);   // điện thoại cầm dọc giữ kiểu cũ
 /* === Fixed stage and reveal state === */
 const deck = document.querySelector('.deck-stage');
 const slides = [...deck.querySelectorAll('.slide')];
@@ -1028,7 +1186,7 @@ function move(index, reveal = 0, animate = true) {
   // Commit state synchronously. This preserves the intended step on fast repeat.
   const update = () => render(index, reveal);
   if (animate && index !== current && !reduceMotion.matches && document.startViewTransition && !transition) {
-    transition = document.startViewTransition(update);
+    transition = morph.run(index, update);
     transition.ready.catch(error => {
       if (error.name !== 'AbortError') console.error(error);
     });
