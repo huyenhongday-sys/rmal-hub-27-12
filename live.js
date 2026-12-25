@@ -110,6 +110,7 @@ const CSS = `
 .lv-dlg .st-btn[aria-pressed="true"]{background:#F5D77E;color:#251A31}
 #lv-nhuong{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(8,9,13,.9);color:#EFEBE1;font:400 18px/1.5 "Bricolage Grotesque",system-ui,sans-serif;text-align:center;padding:24px}
 #lv-nhuong div{max-width:460px}#lv-nhuong h2{font:600 28px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#F5D77E}#lv-nhuong button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#F5D77E;color:#251A31;font:600 16px/1 inherit;cursor:pointer}
+.lv-chi{margin:0;padding:6px 12px;border-radius:9px;background:#F5D77E;color:#251A31;font:600 14px/1.35 var(--st-sans)}.lv-chi[hidden]{display:none}
 .lv-evs{display:flex;gap:5px;align-items:center;flex-wrap:wrap;color:var(--st-mut);font-size:12.5px}.lv-evs button{flex:none}
 .lv-evs button{min-height:28px;padding:0 9px 0 4px;border:1px solid #313748;border-radius:8px;background:#1B1F2B;color:#EFEBE1;font:500 12.5px/1 var(--st-sans);cursor:pointer}
 .lv-evs b{display:inline-block;min-width:20px;padding:3px 0;margin-right:5px;border-radius:5px;background:#313748;text-align:center}
@@ -143,8 +144,9 @@ function boot() {
     + '<button type="button" class="st-btn st-small" id="lv-chon" title="Nhảy tới slide bất kỳ (phím G)">Chọn slide · G</button><button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
     + '<div class="lv-seg" role="group" aria-label="Bộ nghe giọng chị"><button type="button" data-tai="chrome" title="Mặc định: chữ về nhanh nhất">Nghe: Chrome</button><button type="button" data-tai="parakeet" title="Thử: nghe giọng Việt và thuật ngữ đúng hơn, chữ có thể về chậm hơn">Parakeet (thử)</button></div><span class="lv-now" id="lv-now" role="status"></span>';
   $("#st-root .st-bar").after(bar);
+  const chiBox = document.createElement("p"); chiBox.className = "lv-chi"; chiBox.id = "lv-chi"; chiBox.hidden = true;   // lời nhắc chỉ tay theo câu đang nói, không lên màn chiếu
   const evBox = document.createElement("div"); evBox.className = "lv-evs"; evBox.id = "lv-evs"; evBox.setAttribute("aria-label", "Nguồn của slide này, bấm phím số để mở");
-  const scEl = $("#st-slideimg"); if (scEl) scEl.after(evBox); else bar.append(evBox);
+  const scEl = $("#st-slideimg"); if (scEl) scEl.after(chiBox, evBox); else bar.append(chiBox, evBox);
   const dlg = document.createElement("dialog"); dlg.className = "lv-dlg"; $("#st-root").append(dlg);
   const toast = t => { const el = $("#st-toast"); el.textContent = t; el.classList.add("on", "show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on", "show"), 4200); };
 
@@ -477,6 +479,8 @@ function boot() {
       sc: { s: st.slide, lines: s.lines, vis: s.line_vis, at: [pos, w] }, evKey, evCan, term,
       clock: txt("#st-clock-t"), ck: $("#st-clock").dataset.c, cl: txt("#st-clock-l"), pace: txt("#st-pace"), pk: $("#st-pace").dataset.k, mic: st.mic, pm: pmState(), tab: st.tab, mode, black, proj: projOn(), evs: evs[P[0]] || [], evOpen,
       qa: st.tab === "qa" ? { live: root.contains("qa-live"), me: root.contains("qa-me"), cur: qa() } : null };
+    const chi = (s.chi && s.chi[pos]) || ""; S.chi = chi;
+    const cb = $("#lv-chi"); if (cb) { const t = chi ? "☞ " + chi : ""; if (cb.textContent !== t) cb.textContent = t; cb.hidden = !t || st.tab !== "script"; }
     const k = JSON.stringify(S);
     if (!WEB && k !== sentS && !busy) { busy = true; sentS = k; post("/state", S).catch(() => { sentS = ""; }).finally(() => { busy = false; }); }
     const pj = $("#lv-proj"), ph = $("#lv-phone"), set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
