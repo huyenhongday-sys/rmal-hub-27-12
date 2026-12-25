@@ -421,7 +421,7 @@ function boot() {
     }
     const k = projOn() ? P.join() : ""; if (k !== hinhP) { hinhP = k; if (k) hinhGui({ rmalStep: P }); }
   }
-  const NAMES = { wood1976: "Wood et al. 1976", swain1985: "Swain 1985", dekeyser2007: "DeKeyser 2007", rahayu2026: "Rahayu et al. 2026", pankeaw2026: "Pankeaw & Roungda", nguyen2023: "Nguyen & AlSaqqaf", purba2021: "Purba & Zaki", extra_studies: "Nghiên cứu dự phòng", macalister2025: "Macalister & Thao", nguyen2020: "Nguyen 2020", proposal_gap: "Đề cương 2.3: khoảng trống", sgk6: "SGK Global Success 6", foster2000: "AS-unit: Foster 2000", rubric03: "Thang chấm 0–3", proposal_blind: "Đề cương 3.3: chấm mù", kooli2016: "ICC: Koo & Li 2016" };
+  const NAMES = { wood1976: "Wood et al. 1976", swain1985: "Swain 1985", dekeyser2007: "DeKeyser 2007", rahayu2026: "Rahayu et al. 2026", pankeaw2026: "Pankeaw & Roungda", nguyen2023: "Nguyen & AlSaqqaf", purba2021: "Purba & Zaki", extra_studies: "Saienko · Hussein", macalister2025: "Macalister & Thao", nguyen2020: "Nguyen 2020", proposal_gap: "Đề cương 2.3: khoảng trống", sgk6: "SGK Global Success 6", foster2000: "AS-unit: Foster 2000", rubric03: "Thang chấm 0–3", proposal_blind: "Đề cương 3.3: chấm mù", kooli2016: "ICC: Koo & Li 2016" };
   /* nguồn của slide: phím 1, 2, 3… hoặc bấm nút; bấm lại thì đóng */
   const moNguon = k => { if (!projOn()) { toast("Mở màn chiếu trước, rồi bấm lại để hiện nguồn."); return; } run(evOpen && evKey === k ? { c: "evClose" } : { c: "ev", k }); };
   const nguonSo = n => { const e = (evs[P[0]] || [])[n - 1]; if (e) moNguon(e.k); else toast(!projOn() ? "Mở màn chiếu trước, rồi bấm lại để hiện nguồn." : (evs[P[0]] || []).length ? "Slide này chỉ có " + evs[P[0]].length + " nguồn." : "Slide này không có nguồn."); };
