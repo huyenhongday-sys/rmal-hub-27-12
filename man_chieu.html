@@ -27,7 +27,7 @@ body.nho #full{display:grid}
 <button id="full" type="button"><span>Kéo cửa sổ này sang máy chiếu rồi bấm vào đây để phủ kín màn hình</span></button>
 <script>
 const bc = new BroadcastChannel("rmal"), f = document.getElementById("f"), dot = document.getElementById("dot"), $ = i => document.getElementById(i);
-let up = false, want = null, evs = null, tm = 0, evWas = false, evKey = null, strokes = [], at = -1;
+let up = false, want = null, sang = null, evs = null, tm = 0, evWas = false, evKey = null, strokes = [], at = -1;
 const box = () => { const w = Math.min(innerWidth, innerHeight * 16 / 9), h = w * 9 / 16; return [(innerWidth - w) / 2, (innerHeight - h) / 2, w, h]; };
 function paint() {                                                   // nét vẽ theo khung slide 16:9, như tia laser
   const c = $("ink"), g = c.getContext("2d"), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; g.scale(d, d);
@@ -42,7 +42,7 @@ const evOpen = () => { try { const m = f.contentDocument.getElementById("evModal
 const can = () => { if (!evWas) return null; const d = f.contentDocument, on = i => { const e = d.getElementById(i); return !!e && !e.hidden; }, tabs = d.querySelector(".ev-tabs, #evTabs");   // thẻ này có những nút nào
   return { s: on("evSpot"), z: on("evZoom"), o: on("evScan"), t: !!tabs && !tabs.hidden }; };
 const say = hello => { evWas = evOpen(); if (!evWas) evKey = null; bc.postMessage({ here: 1, hello, evs, evOpen: evWas, evKey, evCan: can() }); };
-const put = () => { if (up && want) f.contentWindow.postMessage({ rmalStep: want }, "*"); };
+const put = () => { if (up && want) f.contentWindow.postMessage({ rmalStep: want, rmalHl: sang }, "*"); };
 const shut = () => { if (evOpen()) f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); say(); };
 f.onload = () => {
   up = true; f.contentDocument.documentElement.style.cursor = "none";
@@ -69,7 +69,7 @@ function showTerm(k) {
 bc.onmessage = e => {
   const m = e.data;
   if ("term" in m) showTerm(m.term);
-  if (m.p) { if (m.p[0] !== at) { at = m.p[0]; wipe(); } want = m.p; put(); $("black").classList.toggle("on", !!m.black); }
+  if (m.p) { if (m.p[0] !== at) { at = m.p[0]; wipe(); } want = m.p; sang = m.hl || null; put(); $("black").classList.toggle("on", !!m.black); }
   if ("noi" in m && up) noi(m.noi);
   if (m.ev && up) { noiKey = null; moEv(m.ev); }
   if (m.evClose) { noiKey = null; shut(); wipe(); }
