@@ -50,7 +50,7 @@ f.onload = () => {
   put(); say(true); f.contentWindow.addEventListener("keydown", keys, true); bc.postMessage({ who: 1 });
 };
 /* ===== NGUỒN TỰ MỞ THEO LỜI: mở đúng cửa sổ dẫn chứng có sẵn (như phím 1, 2, 3), hết câu tự đóng ===== */
-let noiKey = null;
+let noiKey = null, noiTay = false;   // noiTay: nguồn mở bằng nút bấm, mũi tên đóng nó chứ không chuyển tab
 function noi(k) {
   if (!k) {
     if (noiKey && evOpen() && evKey === noiKey) shut();
@@ -70,7 +70,7 @@ bc.onmessage = e => {
   const m = e.data;
   if ("term" in m) showTerm(m.term);
   if (m.p) { if (m.p[0] !== at) { at = m.p[0]; wipe(); } want = m.p; sang = m.hl || null; put(); $("black").classList.toggle("on", !!m.black); }
-  if ("noi" in m && up) noi(m.noi);
+  if ("noi" in m && up) { noiTay = !!m.tay; noi(m.noi); }
   if (m.ev && up) { noiKey = null; moEv(m.ev); }
   if (m.evClose) { noiKey = null; shut(); wipe(); }
   if (m.evKey && up && evOpen()) { f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: m.evKey, bubbles: true })); say(); }
@@ -94,7 +94,7 @@ function keys(e) {
   const so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
   if (so) { e.preventDefault(); e.stopImmediatePropagation(); const x = (evs[at] || [])[so[1] - 1]; if (x && !e.repeat) { noiKey = null; if (evOpen() && evKey === x.k) { shut(); wipe(); } else moEv(x.k); } return; }
   if (evOpen() && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); noiKey = null; shut(); wipe(); return; }
-  if (evOpen() && can() && can().t && ["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true })); say(); return; }
+  if (evOpen() && can() && can().t && !(noiTay && noiKey && evKey === noiKey) && ["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true })); say(); return; }
   if (K[e.key]) { e.preventDefault(); e.stopImmediatePropagation(); bc.postMessage({ cmd: { c: K[e.key] } }); }
 }
 addEventListener("keydown", keys, true);

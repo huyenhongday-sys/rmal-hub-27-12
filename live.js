@@ -157,6 +157,7 @@ function boot() {
 
   /* ----- vị trí trên màn chiếu ----- */
   let P = [0, 0], mode = store.get("rmal_che_do2") || "auto", black = false, evs = [], evOpen = false, evKey = null, evCan = null, projAt = -1e5, win = null, handAt = -1e5, lastV = "", ahead = null;
+  const tayXong = new Set(); let tayS = -1;   // nguồn đã mở bằng nút bấm trên slide hiện tại
   const voice = () => { const b = R._beat(); return b.length < 4 || Number.isNaN(b[2]) ? null : [b[0], b[2]]; };
   const listening = () => R.state().mic === "listening" && R.state().tab === "script";
   const demo = () => R._md().on || $("#st-auto-btn").getAttribute("aria-pressed") === "true";   // Nghe mẫu, Tự chạy: slide luôn đi theo lời, chế độ nào cũng vậy
@@ -195,8 +196,32 @@ function boot() {
     const ve = chieu ? chieu.ve : P.slice(); black = false; termSet(null); noiTat(); if (evOpen) bc.postMessage({ evClose: 1 });
     chieu = { s, l, hl: chieuHl(s, l - 1), ve }; P = [s, max(s)]; push();
   }
+  /* ----- bấm tay (mic tắt hoặc "Chỉ bấm tay"): nguồn cũng tự mở theo từng lần bấm, như khi nói ----- */
+  const bamTay = () => noiOn && projOn() && R.state().tab === "script" && !demo() && (R.state().mic === "off" || mode === "tay");
+  const tayDiem = s => {   // chỗ bấm của slide theo thứ tự lời: ý hiện (c) và nguồn (k); nguồn cùng câu với một ý thì gộp một lần bấm
+    const D = (SL[s].clicks || []).map((x, i) => ({ l: x[0], w: x[1], c: i + 1 }));
+    for (const [l, w, k] of SL[s].src || []) {
+      const cung = D.filter(x => x.c && x.l === l), x = cung.filter(y => y.w <= w).pop() || cung[0];
+      if (x && !x.k) { x.k = k; x.kw = w; } else D.push({ l, w, k, kw: w });
+    }
+    return D.sort((a, b) => a.l - b.l || a.w - b.w);
+  };
+  const tayKe = () => { const [s, n] = P, D = tayDiem(s); let at = -1; D.forEach((x, i) => { if (x.c && x.c <= n) at = i; });
+    return D.slice(at + 1).find(x => x.c || !tayXong.has(s + "|" + x.l + "|" + x.kw)) || null; };
+  function tayLam(x) {
+    const s = P[0];
+    if (x.c) P = [s, x.c];
+    ahead = null; pull();
+    if (!x.c && !listening() && R.state().line < x.l) { R.setPos(first[s] + x.l, "remote"); const v = voice(); lastV = v ? v.join() : ""; }
+    if (x.k) { tayXong.add(s + "|" + x.l + "|" + x.kw); noiXong.add(s + "|" + x.l + "|" + x.kw); noi = { k: x.k, s, l: x.l, t: performance.now(), tay: true }; bc.postMessage({ noi: x.k, tay: 1 }); hinhNoi(x.k); }
+  }
   function step(d) {
     if (term) { termSet(null); return; }
+    if (noi && noi.tay) {   // nguồn mở bằng lần bấm trước: đóng; câu ngay sau có hình mới thì hiện luôn
+      const l = noi.l; noiTat(); evOpen = false;
+      if (d > 0 && !black) { const x = tayKe(); if (x && x.l <= l + 1) tayLam(x); }
+      return;
+    }
     if (evOpen) {
       if (noi) { noiTat(); }
       else if (evCan && evCan.t) { bc.postMessage({ evKey: d > 0 ? "ArrowRight" : "ArrowLeft" }); return; }
@@ -205,6 +230,8 @@ function boot() {
     if (black) { black = false; return; }
     if (chieu && P[0] === chieu.s) return chieuVe();
     const [s, n] = P;
+    if (d > 0 && bamTay()) { const x = tayKe(); if (x) { tayLam(x); return; } }
+    if (d < 0) tayXong.clear();
     if (d > 0) {
       if (n < max(s)) P = [s, n + 1];
       else if (s < N - 1) { const v = voice(); P = [s + 1, listening() && mode !== "tay" && v && v[0] === s + 1 ? v[1] : 0]; }
@@ -231,6 +258,7 @@ function boot() {
     for (const k of noiXong) { const [a, b, c] = k.split("|"); if (+a !== s || l < +b || (l === +b && said < +c)) noiXong.delete(k); }   // quay lại đọc từ đầu thì lần sau vẫn mở
     const dm = demo(), nghe = st.tab === "script" && (dm || (st.mic !== "off" && mode !== "tay"));
     if (!evOpen) evHand = false;
+    if (noi && noi.tay) { if (!noiOn || evHand || black || P[0] !== noi.s || (st.mic !== "off" && mode !== "tay") || (!evOpen && now - noi.t > 1500)) noiTat(); return; }
     if (noi) {
       if (l !== noi.l && !noi.het) noi.het = now;
       if (!nghe || !noiOn || evHand || black || P[0] !== noi.s || s !== noi.s || l < noi.l || l > noi.l + 1 || (l > noi.l && (said >= 0 || now - noi.het > 1500) && (!noi.tre || now - noi.t > 3000)) || now - noi.t > 15000) noiTat();
@@ -550,7 +578,7 @@ function boot() {
     else if (noi && e.key === "Escape") xong(noiTat);
     else if (so) xong(() => { if (!e.repeat) nguonSo(+so[1]); });
     else if (evOpen && ["s", "z", "o", "h"].includes(e.key.toLowerCase())) xong(() => run({ c: "evKey", k: e.key.toLowerCase() }));
-    else if (evOpen && evCan && evCan.t && (di === "next" || di === "prev") && e.key !== " ") xong(() => run({ c: "evKey", k: e.key }));
+    else if (evOpen && evCan && evCan.t && !(noi && noi.tay) && (di === "next" || di === "prev") && e.key !== " ") xong(() => run({ c: "evKey", k: e.key }));
     else if (di) xong(() => run({ c: di }));
   }, true);
 
@@ -572,6 +600,7 @@ function boot() {
   const chiSang = () => chieu ? chieu.hl : R._hl(P[0], P[1], mode !== "tay" || demo());
   function push() {
     if (term && P[0] !== termS) termSet(null);   // sang slide khác thì gỡ thẻ
+    if (P[0] !== tayS) { tayS = P[0]; tayXong.clear(); }
     if (chieu && P[0] !== chieu.s) chieu = null;   // slide đã đổi bằng cách khác
     document.querySelectorAll("#st-root .st-chieu").forEach(b => { const [s, l] = b.dataset.chieu.split(":").map(Number), on = !!chieu && chieu.s === s - 1 && chieu.l === l;
       const t = on ? "Đang chiếu slide " + s + " · bấm để quay về" : "Chiếu slide " + s + " · " + SL[s - 1].title + " (phím C)";
@@ -579,7 +608,10 @@ function boot() {
     const hl = chiSang(), pk = JSON.stringify([P, black, hl]);
     if (pk !== sentP) { sentP = pk; bc.postMessage({ p: P, black, hl }); }
     const st = R.state(), pos = st.pos - first[st.slide - 1], s = SL[st.slide - 1], c = SL[P[0]].clicks[P[1]], root = $("#st-root").classList;
-    const cue = c ? SL[P[0]].lines[c[0]].split(/\s+/).slice(c[1], c[1] + 5).join(" ").replace(/[“”,.:;]/g, "") : "";
+    const chu = (l, w) => (SL[P[0]].lines[l] || "").split(/\s+/).slice(w, w + 5).join(" ").replace(/[“”,.:;]/g, "");
+    let cue = c ? chu(c[0], c[1]) : "";
+    if (bamTay()) { const x = tayKe(), mo = noi && noi.tay;   // chỗ cần bấm kế tiếp, tính cả lúc mở hoặc đóng nguồn
+      cue = mo && !(x && x.l <= noi.l + 1) ? chu(noi.l + 1, 0) : x ? chu(x.l, x.c ? x.w : 0) : ""; }
     const nw = [...document.querySelectorAll("#st-now .w")];                    // chữ sắp nói trong câu đang đọc
     let w = nw.findIndex(x => x.classList.contains("cur")); if (w < 0) { w = nw.length; while (w && !nw[w - 1].classList.contains("said")) w--; }
     const meTxt = st.tab === "qa" && root.contains("qa-me") && R._me ? R._me().slice(-1500) : "";   // lời của riêng lượt đang trả lời
