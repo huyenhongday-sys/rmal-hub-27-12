@@ -8190,7 +8190,9 @@ function mdHalt(){
 function mdBar(p){ const b = $("#st-sent-bar-i"); if (b) b.style.width = Math.min(100, p * 100) + "%"; }
 function mdPlay(){
   mdHalt();
-  const f = FLAT[S.pos], ak = SL[f.s].aks[f.i], d = mdData(), b64 = d.au[ak];
+  const f = FLAT[S.pos], ak = SL[f.s].aks[f.i];
+  let d = mdData(), b64 = d.au[ak];
+  if (!b64 && d.au !== window.RMAL_AUDIO) { d = { au: window.RMAL_AUDIO || {}, tm: window.RMAL_TIMINGS || {} }; b64 = d.au[ak]; }   // câu chưa thu giọng Anh thì đọc giọng Mỹ
   if (!b64) { mdStop(); toast("Chưa tải xong giọng đọc. Chờ vài giây rồi bấm Nghe mẫu lại."); return; }
   if (!md.au) { md.au = new Audio(); md.au.preload = "auto"; }
   if (md.url) URL.revokeObjectURL(md.url);
