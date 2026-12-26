@@ -156,7 +156,7 @@ function boot() {
   const toast = t => { const el = $("#st-toast"); el.textContent = t; el.classList.add("on", "show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on", "show"), 4200); };
 
   /* ----- vị trí trên màn chiếu ----- */
-  let P = [0, 0], mode = store.get("rmal_che_do2") || "auto", black = false, evs = [], evOpen = false, evKey = null, evCan = null, projAt = -1e5, win = null, handAt = -1e5, lastV = "", ahead = null;
+  let P = [0, 0], mode = store.get("rmal_che_do2") === "tay" ? "tay" : "auto", black = false, evs = [], evOpen = false, evKey = null, evCan = null, projAt = -1e5, win = null, handAt = -1e5, lastV = "", ahead = null;
   const tayXong = new Set(); let tayS = -1;   // nguồn đã mở bằng nút bấm trên slide hiện tại
   const voice = () => { const b = R._beat(); return b.length < 4 || Number.isNaN(b[2]) ? null : [b[0], b[2]]; };
   const listening = () => R.state().mic === "listening" && R.state().tab === "script";
