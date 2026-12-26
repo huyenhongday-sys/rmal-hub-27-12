@@ -337,6 +337,16 @@ function boot() {
   }
   if (WEB) $("#lv-ai").remove(); else {
     $("#lv-ai").onclick = () => troly(!tlOn);
+    /* Enter ở Hỏi–đáp: mở trợ lý và hỏi AI luôn câu đang hiện (ô gõ còn trống cũng tính) */
+    addEventListener("keydown", e => {
+      if (e.key !== "Enter" || e.repeat || nhuong || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || R.state().tab !== "qa" || !$("#st-root").getClientRects().length || document.querySelector("dialog[open]")) return;
+      if (e.target.matches("input,textarea,select") && !(e.target.id === "st-q-input" && !e.target.value.trim())) return;
+      e.preventDefault(); e.stopImmediatePropagation(); troly(true);
+      const q = txt("#st-result .st-asked");
+      if (!q) return toast("Chưa có câu hỏi: nghe thầy hoặc gõ vài từ khóa trước.");
+      toast("Đang hỏi AI, câu trả lời hiện ở cột bên phải.");
+      post("/tro-ly/hoi", { q }).then(r => r.json()).then(r => { if (r.ok === false && r.msg) toast(r.msg); }).catch(() => toast("Chưa hỏi được AI, chị đọc thẻ."));
+    }, true);
     addEventListener("keydown", e => {
       if (e.code !== "KeyA" || e.repeat || nhuong || e.metaKey || e.ctrlKey || e.altKey || !$("#st-root").getClientRects().length || document.querySelector("dialog[open]") || e.target.matches("input,textarea,select")) return;
       e.preventDefault(); e.stopImmediatePropagation(); troly(!tlOn);
@@ -507,6 +517,11 @@ function boot() {
     if (nhuong) return;
     if (e.isTrusted) handAt = performance.now();
     if (dlg.open || e.target.matches("input,textarea,select")) return;
+    /* Hỏi–đáp: số mở hoặc đóng nguồn của slide đang chiếu cho thầy xem, mũi tên đổi thẻ, Esc đóng */
+    if (R.state().tab === "qa" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || ""), ten = evOpen && e.key === "Escape" ? { c: "evClose" } : evOpen && evCan && evCan.t && (e.key === "ArrowRight" || e.key === "ArrowLeft") ? { c: "evKey", k: e.key } : null;
+      if (so || ten) { e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; handAt = -1e5; so ? nguonSo(+so[1]) : run(ten); return; }
+    }
     if (chieu && R.state().tab === "qa" && (e.key === "ArrowRight" || e.key === "ArrowDown") && !document.querySelector("#st-cardview:not([hidden])")) chieuVe();
     if ((e.code === "KeyC") && !e.metaKey && !e.ctrlKey && !e.altKey && R.state().tab === "qa") { const b = document.querySelector("#st-result:not([hidden]) .st-chieu"); if (b || chieu) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) b ? b.click() : chieuVe(); } return; }
     if (e.key === "PageDown" || e.key === "PageUp") { e.preventDefault(); e.stopImmediatePropagation(); handAt = -1e5; run({ c: e.key === "PageDown" ? "next" : "prev" }); return; }
