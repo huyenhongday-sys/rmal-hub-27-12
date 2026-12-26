@@ -35,6 +35,8 @@ async function earOn(rec, track, eng) {
   if (c.dead) { post("/ear/stop?n=" + c.n); return; }
   c.ctx = new AudioContext({ sampleRate: 16000 }); c.ctx.resume();
   const pr = c.ctx.createScriptProcessor(2048, 1, 1); let line = Promise.resolve();
+  if (ear.lai && eng === "parakeet") for (const o of ear.lai) line = line.then(() => c.dead || post("/ear/audio?n=" + c.n, o.buffer)).catch(() => {});   // nghe lại mấy giây Chrome bỏ lỡ
+  ear.lai = null;
   pr.onaudioprocess = ev => {
     if (c.dead) return;
     const f = ev.inputBuffer.getChannelData(0), o = new Int16Array(f.length);
@@ -64,15 +66,64 @@ function pmPcm(b64) {
 const pmOff = () => { if (pm.on) { pm.on = false; pm.t = 0; pm.doi(false); } };
 const pmState = () => pm.on ? "on" : performance.now() - pm.last < 1500 && pm.ctx && pm.ctx.state !== "running" ? "ngu" : "";
 setInterval(() => { if (pm.on && performance.now() - pm.last > 3000) { pmOff(); pm.mat && pm.mat(); } }, 500);
+/* ===== Canh phòng vang (26/12): Chrome vẫn báo "đang nghe" mà gần như không ra chữ. Có tiếng nói mà chữ không về thì
+   tự đổi sang Parakeet và cho nghe lại mấy giây vừa hụt. Chỉ trong lần mở này, không nhớ sang lần sau. ===== */
+const canh = { rec: null, tat: false, st: null, src: null, ctx: null, buf: [], amb: [], win: [], chu: [], max: 0, last: 0, doi: () => {}, lac: () => false };
+const CANH = { cua: 5000, tieng: 3400, chu: 2 };                                   // trong 5 giây có 3,4 giây tiếng nói mà thêm không quá 2 chữ
+function canhTat() {
+  if (canh.st && canh.own) canh.st.getTracks().forEach(t => t.stop());
+  if (canh.ctx) canh.ctx.close().catch(() => {});
+  canh.st = canh.ctx = canh.src = null; canh.buf = []; canh.win = [];
+}
+async function canhBat(rec) {
+  canh.rec = rec; canh.max = 0; canh.chu = []; canh.win = []; canh.last = performance.now();
+  const src = pm.on ? "ip" : "lap"; if (canh.src === src) return;
+  canhTat(); canh.src = src; canh.amb = [];
+  let st; const own = src === "lap";
+  try { st = own ? await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } }) : pm.dest.stream; } catch (e) { if (canh.src === src) canh.src = null; return; }
+  if (canh.src !== src || canh.st) { own && st.getTracks().forEach(t => t.stop()); return; }
+  const cx = new AudioContext({ sampleRate: 16000 }), pr = cx.createScriptProcessor(2048, 1, 1);
+  canh.st = st; canh.own = own; canh.ctx = cx; canh.pr = pr; cx.resume().catch(() => {});
+  pr.onaudioprocess = ev => {
+    if (canh.ctx !== cx) return;
+    const f = ev.inputBuffer.getChannelData(0), o = new Int16Array(f.length), now = performance.now(), ms = f.length / 16; let e = 0;
+    for (let i = 0; i < f.length; i++) { e += f[i] * f[i]; o[i] = Math.max(-1, Math.min(1, f[i])) * 32767; }
+    e = Math.sqrt(e / f.length);
+    canh.buf.push([now, o]); while (canh.buf.length && now - canh.buf[0][0] > 9000) canh.buf.shift();
+    canh.amb.push(e); if (canh.amb.length > 160) canh.amb.shift();
+    const nen = canh.amb.length < 24 ? 0 : [...canh.amb].sort((a, b) => a - b)[canh.amb.length / 10 | 0];
+    canh.win.push([now, e > Math.max(.004, Math.min(.03, nen * 3)) ? ms : 0]); while (canh.win.length && now - canh.win[0][0] > CANH.cua) canh.win.shift();
+    canhXet(now);
+  };
+  cx.createMediaStreamSource(st).connect(pr); pr.connect(cx.destination);
+}
+function canhChu(ev) {
+  let n = 0; for (const r of ev.results) n += r[0].transcript.split(/\s+/).filter(Boolean).length;
+  if (n > canh.max) { const now = performance.now(); canh.chu.push([now, n - canh.max]); canh.max = n; if (canh.chu.length > 60) canh.chu.shift(); canh.last = now; }
+}
+function canhXet(now) {
+  if (!canh.rec || canh.tat || !ear.pk || ear.tai !== "chrome") return;
+  const tieng = canh.win.reduce((a, x) => a + x[1], 0), them = canh.chu.reduce((a, x) => a + (now - x[0] < CANH.cua ? x[1] : 0), 0);
+  if (tieng < CANH.tieng || (them > CANH.chu && !canh.lac())) return;
+  const rec = canh.rec, tu = Math.max(now - 8000, (canh.lac() ? now - 6000 : Math.min(canh.last, now - CANH.cua)) - 500);
+  ear.lai = canh.buf.filter(x => x[0] >= tu).map(x => x[1]);
+  canh.rec = null; canhTat(); ear.tai = "parakeet"; canh.doi();
+  Native.prototype.abort.call(rec);                                                 // Hub thấy bộ nghe dừng thì tự nối lại, lần này bằng Parakeet
+}
 if (Native) {
   class Tai extends Native {
     start(track) {
       if (!track && pm.on) track = pm.dest.stream.getAudioTracks()[0];
       const eng = this.lang === "en-US" ? useEar(this.processLocally) : "";
-      if (eng) { this._ear = true; earOn(this, track, eng); }
-      else track ? super.start(track) : super.start();
+      if (eng) { this._ear = true; canh.rec = null; canhTat(); earOn(this, track, eng); return; }
+      track ? super.start(track) : super.start();
+      if (this.lang === "en-US" && ear.pk && !canh.tat && !WEB && this.addEventListener) {
+        this.addEventListener("result", ev => { if (canh.rec === this) canhChu(ev); });
+        this.addEventListener("end", () => setTimeout(() => { if (canh.rec === this) { canh.rec = null; canhTat(); } }, 1500));
+        canhBat(this);
+      } else { canh.rec = null; canhTat(); }
     }
-    abort() { if (this._ear) { if (ear.cur && ear.cur.rec === this) earOff(ear.cur); } else super.abort(); }
+    abort() { if (this._ear) { if (ear.cur && ear.cur.rec === this) earOff(ear.cur); } else { super.abort(); if (canh.rec === this) setTimeout(() => { if (canh.rec === this) { canh.rec = null; canhTat(); } }, 1500); } }
     stop() { if (this._ear) this.abort(); else super.stop(); }
   }
   window.SpeechRecognition = window.webkitSpeechRecognition = Tai;
@@ -196,8 +247,10 @@ function boot() {
     const ve = chieu ? chieu.ve : P.slice(); black = false; termSet(null); noiTat(); if (evOpen) bc.postMessage({ evClose: 1 });
     chieu = { s, l, hl: chieuHl(s, l - 1), ve }; P = [s, max(s)]; push();
   }
-  /* ----- bấm tay (mic tắt hoặc "Chỉ bấm tay"): nguồn cũng tự mở theo từng lần bấm, như khi nói ----- */
-  const bamTay = () => noiOn && projOn() && R.state().tab === "script" && !demo() && (R.state().mic === "off" || mode === "tay");
+  /* ----- bấm tay: nguồn cũng tự mở theo từng lần bấm, như khi nói. Mic đang bật mà nghe lỗi cũng vậy; nguồn giọng đã mở rồi thì không mở lại ----- */
+  const bamTay = () => noiOn && R.state().tab === "script" && !demo();
+  const theoGiong = () => R.state().mic !== "off" && mode !== "tay";
+  const daQua = (s, x) => { if (!theoGiong()) return false; const st = R.state(); return noiXong.has(s + "|" + x.l + "|" + x.kw) || (st.slide - 1 === s && x.l < st.line); };
   const tayDiem = s => {   // chỗ bấm của slide theo thứ tự lời: ý hiện (c) và nguồn (k); nguồn cùng câu với một ý thì gộp một lần bấm
     const D = (SL[s].clicks || []).map((x, i) => ({ l: x[0], w: x[1], c: i + 1 }));
     for (const [l, w, k] of SL[s].src || []) {
@@ -207,13 +260,13 @@ function boot() {
     return D.sort((a, b) => a.l - b.l || a.w - b.w);
   };
   const tayKe = () => { const [s, n] = P, D = tayDiem(s); let at = -1; D.forEach((x, i) => { if (x.c && x.c <= n) at = i; });
-    return D.slice(at + 1).find(x => x.c || !tayXong.has(s + "|" + x.l + "|" + x.kw)) || null; };
+    return D.slice(at + 1).find(x => x.c || (!tayXong.has(s + "|" + x.l + "|" + x.kw) && !daQua(s, x))) || null; };
   function tayLam(x) {
-    const s = P[0];
+    const s = P[0], cu = x.k && daQua(s, x);
     if (x.c) P = [s, x.c];
     ahead = null; pull();
     if (!x.c && !listening() && R.state().line < x.l) { R.setPos(first[s] + x.l, "remote"); const v = voice(); lastV = v ? v.join() : ""; }
-    if (x.k) { tayXong.add(s + "|" + x.l + "|" + x.kw); noiXong.add(s + "|" + x.l + "|" + x.kw); noi = { k: x.k, s, l: x.l, t: performance.now(), tay: true }; bc.postMessage({ noi: x.k, tay: 1 }); hinhNoi(x.k); }
+    if (x.k && !cu) { tayXong.add(s + "|" + x.l + "|" + x.kw); noiXong.add(s + "|" + x.l + "|" + x.kw); noi = { k: x.k, s, l: x.l, t: performance.now(), tay: true }; bc.postMessage({ noi: x.k, tay: 1 }); hinhNoi(x.k); }
   }
   function step(d) {
     if (term) { termSet(null); return; }
@@ -255,10 +308,10 @@ function boot() {
   function nguonTheoLoi() {
     const st = R.state(), s = st.slide - 1, l = st.pos - first[s], now = performance.now(), nw = [...document.querySelectorAll("#st-now .w")];
     let said = nw.length - 1; while (said >= 0 && !nw[said].classList.contains("said") && !nw[said].classList.contains("on")) said--;
-    for (const k of noiXong) { const [a, b, c] = k.split("|"); if (+a !== s || l < +b || (l === +b && said < +c)) noiXong.delete(k); }   // quay lại đọc từ đầu thì lần sau vẫn mở
+    for (const k of noiXong) { const [a, b, c] = k.split("|"); if (+a !== s || (!tayXong.has(k) && (l < +b || (l === +b && said < +c)))) noiXong.delete(k); }   // quay lại đọc từ đầu thì lần sau vẫn mở
     const dm = demo(), nghe = st.tab === "script" && (dm || (st.mic !== "off" && mode !== "tay"));
     if (!evOpen) evHand = false;
-    if (noi && noi.tay) { if (!noiOn || evHand || black || P[0] !== noi.s || (st.mic !== "off" && mode !== "tay") || (!evOpen && now - noi.t > 1500)) noiTat(); return; }
+    if (noi && noi.tay) { if (!noiOn || evHand || black || P[0] !== noi.s || (theoGiong() && s === noi.s && l > noi.l && said >= 1) || (projOn() && !evOpen && now - noi.t > 1500)) noiTat(); return; }   // giọng nghe lại được và đã sang câu sau thì tự đóng
     if (noi) {
       if (l !== noi.l && !noi.het) noi.het = now;
       if (!nghe || !noiOn || evHand || black || P[0] !== noi.s || s !== noi.s || l < noi.l || l > noi.l + 1 || (l > noi.l && (said >= 0 || now - noi.het > 1500) && (!noi.tre || now - noi.t > 3000)) || now - noi.t > 15000) noiTat();
@@ -518,8 +571,10 @@ function boot() {
     toast(on ? "Đang nghe bằng mic iPhone." : "Đang nghe bằng mic laptop."); push();
   };
   pm.mat = () => toast("Mất tiếng từ iPhone. Đã tự về mic laptop.");
-  ear.hong = () => { ear.tai = "chrome"; drawTai(); toast("Parakeet dừng giữa chừng. Đã tự về Chrome."); };   // chỉ trong lần mở này
-  tais.forEach(b => b.onclick = () => { if (b.getAttribute("aria-pressed") !== "true") setTai(b.dataset.tai); });
+  canh.doi = () => { drawTai(); toast("Phòng vang, Chrome nghe hụt chữ. Đã tự đổi sang Parakeet, chị cứ đọc tiếp."); };
+  canh.lac = () => R.state().tab !== "qa" && $("#st-micbar").dataset.lost === "1";
+  ear.hong = () => { canh.tat = true; ear.tai = "chrome"; drawTai(); toast("Parakeet dừng giữa chừng. Đã tự về Chrome."); };   // chỉ trong lần mở này
+  tais.forEach(b => b.onclick = () => { if (b.getAttribute("aria-pressed") !== "true") { if (b.dataset.tai === "chrome") canh.tat = true; setTai(b.dataset.tai); } });
   drawTai();
   const drawNoi = () => { const b = $("#lv-noi"); b.textContent = "Nguồn tự mở: " + (noiOn ? "bật" : "tắt"); b.setAttribute("aria-pressed", String(noiOn)); b.dataset.ok = noiOn ? 1 : 0; };
   $("#lv-noi").onclick = () => { noiOn = !noiOn; store.set("rmal_nguon_tu_mo", noiOn ? "1" : "0"); if (!noiOn) noiTat(); drawNoi(); }; drawNoi();
@@ -638,7 +693,7 @@ function boot() {
     c.querySelector("button").onclick = () => location.reload(); document.body.append(c);
   };
   if (WEB) { $("#lv-phone").style.display = bar.querySelector("[data-tai]").parentNode.style.display = "none"; bc.postMessage({ lai: MA }); }   // trang mở sau cầm lái
-  else fetch("/info").then(r => r.json()).then(i => { ear.ok = i.ear; ear.pk = i.pk; if (ear.tai === "parakeet") setTai("parakeet", true); });
+  else fetch("/info").then(r => r.json()).then(i => { ear.ok = i.ear; ear.pk = i.pk; if (ear.tai === "parakeet") setTai("parakeet", true); else if (ear.pk) post("/ear/nap").catch(() => {}); });
   R.open(); const v0 = voice(); if (v0) { P = v0; lastV = v0.join(); }
   bc.postMessage({ who: 1 });
   setInterval(() => { if (!nhuong) { follow(); nguonTheoLoi(); push(); } }, 60);
