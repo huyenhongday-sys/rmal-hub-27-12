@@ -103,6 +103,7 @@ const CSS = `
 .lv button:focus-visible{outline:3px solid var(--st-yellow);outline-offset:2px}
 .lv-dlg{border:1px solid var(--st-line);border-radius:18px;background:#1B1F2B;color:#EFEBE1;padding:24px 28px;max-width:min(620px,92vw);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
 .lv-dlg::backdrop{background:rgba(8,9,13,.72)}
+.lv-phim{max-height:86vh;overflow:auto}.lv-phim h3{font-size:15px;margin:12px 0 4px;color:#F5D77E}.lv-phim table{width:100%;border-collapse:collapse}.lv-phim th{text-align:left;white-space:nowrap;padding:3px 16px 3px 0;vertical-align:top}.lv-phim td{padding:3px 0}.lv-phim tr,.lv-phim th,.lv-phim td{background:transparent!important;border:0!important;border-bottom:1px solid #313748!important;color:#EFEBE1!important;font-size:15px;text-transform:none}.lv-phim th{color:#F5D77E!important;width:30%}.lv-phim p{font-size:14px;color:#c9c3b6;margin:8px 0 0}.lv-phim .st-btn{margin-top:14px}
 .lv-dlg h2{font:600 26px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#EFEBE1}
 .lv-qr{display:flex;gap:22px;align-items:flex-start}
 .lv-qr svg{width:230px;height:230px;background:#fff;border-radius:12px;flex:none}
@@ -143,7 +144,7 @@ function boot() {
   const bar = document.createElement("div"); bar.className = "lv"; bar.innerHTML =
     '<button type="button" class="st-btn st-small" id="lv-proj">Mở màn chiếu</button><button type="button" class="st-btn st-small" id="lv-phone">Ghép điện thoại</button><button type="button" class="st-btn st-small" id="lv-ai" title="Cửa sổ riêng gợi ý trả lời câu lạ. Chỉ mở khi máy chiếu là màn mở rộng.">Trợ lý AI</button>'
     + '<div class="lv-seg" role="group" aria-label="Slide trên màn chiếu đi theo"><button type="button" data-m="ban" title="Nói tới đâu ý hiện tới đó. Sang slide mới thì chị bấm.">Giọng + tay</button><button type="button" data-m="auto" title="Cả ý lẫn slide đều tự đi theo lời chị">Theo giọng</button><button type="button" data-m="tay" title="Chỉ đi khi chị bấm">Chỉ bấm tay</button></div>'
-    + '<button type="button" class="st-btn st-small" id="lv-chon" title="Nhảy tới slide bất kỳ (phím G)">Chọn slide · G</button><button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
+    + '<button type="button" class="st-btn st-small" id="lv-chon" title="Nhảy tới slide bất kỳ (phím G)">Chọn slide · G</button><button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-phim" title="Xem lại các phím tắt, chỉ hiện trên máy tính (phím ?)">Phím tắt · ?</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
     + '<div class="lv-seg" role="group" aria-label="Bộ nghe giọng chị"><button type="button" data-tai="chrome" title="Mặc định: chữ về nhanh nhất">Nghe: Chrome</button><button type="button" data-tai="parakeet" title="Thử: nghe giọng Việt và thuật ngữ đúng hơn, chữ có thể về chậm hơn">Parakeet (thử)</button></div><span class="lv-now" id="lv-now" role="status"></span>';
   $("#st-root .st-bar").after(bar);
   $("#st-root").addEventListener("click", e => { if (e.target.closest("[data-next],#st-nextq")) chieuVe(); }, true);
@@ -397,6 +398,23 @@ function boot() {
     }
     if (e.code !== "KeyT" || e.repeat || dlg.open || e.target.matches("input,textarea,select")) return;
     e.preventDefault(); e.stopImmediatePropagation(); openTerms();
+  }, true);
+  /* ----- bảng phím tắt: nút hoặc phím ?, chỉ ở máy tính ----- */
+  const PHIM = [["Lúc thuyết trình", [["Space hoặc →", "Sang bước kế"], ["←", "Lùi một bước"], ["↑ ↓", "Lùi hoặc tới một câu trong lời nói"], ["1 đến 9", "Mở, đóng nguồn của slide đang chiếu"], ["H", "Gợi ý"], ["M", "Bật, tắt mic"]]], ["Lúc thầy hỏi (tab Hỏi–đáp)", [["Space", "Nghe thầy. Bấm lần nữa khi chị bắt đầu trả lời"], ["Enter", "Hỏi AI câu đang hiện"], ["C", "Chiếu slide theo thẻ. Bấm lại để quay về"], ["1 đến 9", "Mở, đóng nguồn của slide đang chiếu"], ["← →", "Đang mở nguồn: đổi trang"], ["→", "Không mở nguồn: qua câu kế, máy chiếu về slide cũ"]]], ["Lúc nào cũng được", [["G", "Chọn slide, rồi gõ số slide"], ["T", "Thuật ngữ, rồi bấm số để chiếu thẻ"], ["A", "Ẩn, hiện trợ lý AI"], ["Esc", "Đóng cái đang mở"], ["?", "Mở bảng này"]]], ["Hay dùng khi trả lời", [["C rồi 1", "Thẻ bài kiểm tra: hiện 10 câu test"], ["C, 1, →", "Thẻ Mann–Whitney: hiện đoạn phân tích"], ["T rồi 7", "Ở slide 10: chiếu thẻ Mann–Whitney"]]]];
+  const PHIM_NHO = ["Esc khi không mở gì sẽ đóng trang bục giảng. Lỡ tay thì bấm Lên bục lại.", "Con trỏ đang trong ô gõ thì phím chỉ ra chữ. Bấm chuột ra ngoài trước.", "Ở cửa sổ máy chiếu: F toàn màn hình, B tắt đen màn."];
+  const pdlg = document.createElement("dialog"); pdlg.className = "lv-dlg lv-phim"; pdlg.setAttribute("aria-label", "Phím tắt"); $("#st-root").append(pdlg);
+  const openPhim = () => {
+    pdlg.innerHTML = "<h2>Phím tắt</h2>" + PHIM.map(([h, r]) => "<h3>" + h + "</h3><table>" + r.map(([k, v]) => "<tr><th>" + k + "</th><td>" + v + "</td></tr>").join("") + "</table>").join("") + PHIM_NHO.map(x => "<p>" + x + "</p>").join("") + '<button type="button" class="st-btn">Đóng (Esc)</button>';
+    pdlg.querySelector("button").onclick = () => pdlg.close(); pdlg.tabIndex = -1; pdlg.showModal(); pdlg.focus(); pdlg.scrollTop = 0;   // không để con trỏ ở nút Đóng
+  };
+  pdlg.addEventListener("close", () => setTimeout(() => $("#st-root").focus(), 0));   // để Space sau đó vẫn sang slide, không mở lại bảng
+  pdlg.onclick = e => { if (e.target === pdlg) pdlg.close(); };
+  $("#lv-phim").onclick = openPhim;
+  addEventListener("keydown", e => {
+    if (nhuong || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (pdlg.open) { e.stopImmediatePropagation(); if (e.key === " " && e.target.tagName !== "BUTTON") e.preventDefault(); if (e.key === "Escape" || e.key === "?") { e.preventDefault(); pdlg.close(); } return; }
+    if (e.key !== "?" || e.repeat || !$("#st-root").getClientRects().length || document.querySelector("dialog[open]") || e.target.matches("input,textarea,select")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); openPhim();
   }, true);
   /* ----- chọn slide: phím G hoặc nút; bấm ảnh, hoặc gõ số slide ----- */
   const cdlg = document.createElement("dialog"); cdlg.className = "lv-dlg lv-pick"; cdlg.setAttribute("aria-label", "Chọn slide"); $("#st-root").append(cdlg);
