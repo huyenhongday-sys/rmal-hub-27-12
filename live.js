@@ -88,6 +88,8 @@ src.onmessage = e => {
 };
 
 const CSS = `
+.st-chieu{display:flex;width:100%;justify-content:center;min-height:48px;margin:0 0 10px;font-size:16px;background:#F5D77E;color:#231B06;border-color:#F5D77E}
+.st-chieu[aria-pressed=true]{background:#A9D8B8;border-color:#A9D8B8;color:#0E2417}
 .lv{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 10px;background:#0F121A;border-bottom:1px solid var(--st-line);font-size:13px}
 .lv>*{flex:none;white-space:nowrap}
 .lv .st-btn{min-height:30px;padding:0 9px;font-size:12.5px;border-radius:9px}
@@ -144,6 +146,8 @@ function boot() {
     + '<button type="button" class="st-btn st-small" id="lv-chon" title="Nhảy tới slide bất kỳ (phím G)">Chọn slide · G</button><button type="button" class="st-btn st-small" id="lv-start" title="Về slide 1, đặt lại đồng hồ, bật mic">Bắt đầu từ đầu</button><button type="button" class="st-btn st-small" id="lv-tn" title="Giải nghĩa số và từ học thuật, chỉ hiện trên máy tính (phím T)">Thuật ngữ · T</button><button type="button" class="st-btn st-small" id="lv-noi" title="Nói tới nguồn chính thì thẻ nguồn tự hiện trên màn chiếu, hết câu tự đóng"></button>'
     + '<div class="lv-seg" role="group" aria-label="Bộ nghe giọng chị"><button type="button" data-tai="chrome" title="Mặc định: chữ về nhanh nhất">Nghe: Chrome</button><button type="button" data-tai="parakeet" title="Thử: nghe giọng Việt và thuật ngữ đúng hơn, chữ có thể về chậm hơn">Parakeet (thử)</button></div><span class="lv-now" id="lv-now" role="status"></span>';
   $("#st-root .st-bar").after(bar);
+  $("#st-root").addEventListener("click", e => { if (e.target.closest("[data-next],#st-nextq")) chieuVe(); }, true);
+  $("#st-root").addEventListener("click", e => { const b = e.target.closest(".st-chieu"); if (!b) return; e.stopPropagation(); const [s, l] = b.dataset.chieu.split(":").map(Number); handAt = -1e5; chieuSlide(s, l); }, true);
   const chiBox = document.createElement("p"); chiBox.className = "lv-chi"; chiBox.id = "lv-chi"; chiBox.hidden = true;   // lời nhắc chỉ tay theo câu đang nói, không lên màn chiếu
   const evBox = document.createElement("div"); evBox.className = "lv-evs"; evBox.id = "lv-evs"; evBox.setAttribute("aria-label", "Nguồn của slide này, bấm phím số để mở");
   const scEl = $("#st-slideimg"); if (scEl) scEl.after(chiBox, evBox); else bar.append(chiBox, evBox);
@@ -179,6 +183,17 @@ function boot() {
   let term = null, termS = 0;
   function termSet(k) { k = typeof k === "string" && k ? k : null; if (k === term) return; term = k; termS = P[0]; if (k) { noiTat(); if (evOpen) bc.postMessage({ evClose: 1 }); } bc.postMessage({ term }); drawTermSt(); push(); }
   function drawTermSt() { const e = document.querySelector(".lv-tn-st"); if (e) e.textContent = !term ? "" : projOn() ? "Đang chiếu trên máy chiếu" : "Chưa mở màn chiếu"; }
+  /* ----- chiếu đúng slide khi trả lời hỏi đáp: nhớ chỗ cũ, bấm lại thì quay về. Chỉ gửi số slide và chỗ sáng, không gửi chữ ----- */
+  let chieu = null;
+  const chieuHl = (s, l) => { const L = SL[s].hl.filter(x => x[0] === l && x[3].length); if (!L.length) return null;
+    const g = L[L.length - 1][2]; return { s, g, i: [...new Set(L.filter(x => String(x[2]) === String(g)).flatMap(x => x[3]))] }; };
+  function chieuVe() { if (!chieu) return; P = chieu.ve; chieu = null; if (evOpen) bc.postMessage({ evClose: 1 }); push(); }
+  function chieuSlide(s, l) {
+    s--; if (!(Number.isInteger(s) && s >= 0 && s < N)) return;
+    if (chieu && chieu.s === s && chieu.l === l) return chieuVe();
+    const ve = chieu ? chieu.ve : P.slice(); black = false; termSet(null); noiTat(); if (evOpen) bc.postMessage({ evClose: 1 });
+    chieu = { s, l, hl: chieuHl(s, l - 1), ve }; P = [s, max(s)]; push();
+  }
   function step(d) {
     if (term) { termSet(null); return; }
     if (evOpen) {
@@ -187,6 +202,7 @@ function boot() {
       else { evHand = false; bc.postMessage({ evClose: 1 }); return; }
     } else noiTat();
     if (black) { black = false; return; }
+    if (chieu && P[0] === chieu.s) return chieuVe();
     const [s, n] = P;
     if (d > 0) {
       if (n < max(s)) P = [s, n + 1];
@@ -225,9 +241,11 @@ function boot() {
   const click = s => { const b = $(s); if (b) b.click(); };
   function run(m) {
     switch (m.c) {
+      case "chieu": chieuSlide(+m.s, +m.l || 0); return;
+      case "chieuVe": chieuVe(); return;
       case "next": step(1); break;
       case "prev": step(-1); break;
-      case "goto": { const s = +m.s; if (Number.isInteger(s) && s >= 0 && s < N) { black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 }); P = [s, R.state().tab === "script" ? 0 : max(s)]; ahead = null; pull(); } break; }
+      case "goto": { const s = +m.s; if (Number.isInteger(s) && s >= 0 && s < N) { chieu = null; black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 }); P = [s, R.state().tab === "script" ? 0 : max(s)]; ahead = null; pull(); } break; }
       case "black": black = !black; break;
       case "laser": bc.postMessage({ laser: typeof m.x === "number" && typeof m.y === "number" ? [m.x, m.y] : null }); return;
       case "mode": if (["ban", "auto", "tay"].includes(m.m)) { mode = m.m; store.set("rmal_che_do2", mode); } break;
@@ -247,7 +265,7 @@ function boot() {
         else click(cl.contains("qa-live") && !cl.contains("qa-me") ? "#st-q-me" : "#st-q-mic");
         break;
       }
-      case "nextQ": click("#st-result [data-next]"); break;
+      case "nextQ": chieuVe();  click("#st-result [data-next]"); break;
       case "term": termSet(m.k); return;
       case "troly": if (!WEB) troly(m.on); return;
       case "ev": termSet(null); evHand = true; noi = null; hinhNoi(null); bc.postMessage({ ev: String(m.k) }); break;
@@ -262,6 +280,7 @@ function boot() {
     push();
   }
   function restart() {
+    chieu = null;
     if (R.state().tab !== "script") click('[data-stab="script"]');
     black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 });
     R.setPos(0, "force"); click("#st-clock-reset"); P = [0, 0]; const v = voice(); lastV = v ? v.join() : "";
@@ -488,6 +507,8 @@ function boot() {
     if (nhuong) return;
     if (e.isTrusted) handAt = performance.now();
     if (dlg.open || e.target.matches("input,textarea,select")) return;
+    if (chieu && R.state().tab === "qa" && (e.key === "ArrowRight" || e.key === "ArrowDown") && !document.querySelector("#st-cardview:not([hidden])")) chieuVe();
+    if ((e.code === "KeyC") && !e.metaKey && !e.ctrlKey && !e.altKey && R.state().tab === "qa") { const b = document.querySelector("#st-result:not([hidden]) .st-chieu"); if (b || chieu) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) b ? b.click() : chieuVe(); } return; }
     if (e.key === "PageDown" || e.key === "PageUp") { e.preventDefault(); e.stopImmediatePropagation(); handAt = -1e5; run({ c: e.key === "PageDown" ? "next" : "prev" }); return; }
     if (e.metaKey || e.ctrlKey || e.altKey || R.state().tab !== "script" || (e.key === " " && (R._md().on || e.target.closest("button,a")))) return;
     const di = { ArrowRight: "next", " ": "next", ArrowLeft: "prev" }[e.key], so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
@@ -511,12 +532,17 @@ function boot() {
     let i = ws.findIndex(w => w.classList.contains("cur"));                       // chữ sắp nói; hết lượt thì lấy chữ sau chữ đã nói
     if (i < 0) { i = ws.length; while (i && !ws[i - 1].classList.contains("said")) i--; }
     let s = 0; while (s < lines.length - 1 && i >= lines[s].length) i -= lines[s++].length;
-    return { q: txt("#st-result .st-asked"), lead: txt("#st-result .st-conf"), a: en.map((x, k) => [lines[k], x.nextElementSibling && x.nextElementSibling.matches(".st-av") ? x.nextElementSibling.textContent : ""]), at: [s, i], next: next ? next.textContent : "" };
+    const nut = box.querySelector(".st-chieu"), r = nut && nut.dataset.chieu.split(":").map(Number);
+    return { chieu: r && [r[0], r[1], SL[r[0] - 1].title], q: txt("#st-result .st-asked"), lead: txt("#st-result .st-conf"), a: en.map((x, k) => [lines[k], x.nextElementSibling && x.nextElementSibling.matches(".st-av") ? x.nextElementSibling.textContent : ""]), at: [s, i], next: next ? next.textContent : "" };
   }
   // mục đang nói trên slide đang chiếu; "Chỉ bấm tay" thì sáng theo lần bấm, không theo giọng
-  const chiSang = () => R._hl(P[0], P[1], mode !== "tay" || demo());
+  const chiSang = () => chieu ? chieu.hl : R._hl(P[0], P[1], mode !== "tay" || demo());
   function push() {
     if (term && P[0] !== termS) termSet(null);   // sang slide khác thì gỡ thẻ
+    if (chieu && P[0] !== chieu.s) chieu = null;   // slide đã đổi bằng cách khác
+    document.querySelectorAll("#st-root .st-chieu").forEach(b => { const [s, l] = b.dataset.chieu.split(":").map(Number), on = !!chieu && chieu.s === s - 1 && chieu.l === l;
+      const t = on ? "Đang chiếu slide " + s + " · bấm để quay về" : "Chiếu slide " + s + " · " + SL[s - 1].title + " (phím C)";
+      if (b.textContent !== t) b.textContent = t; b.setAttribute("aria-pressed", on); });
     const hl = chiSang(), pk = JSON.stringify([P, black, hl]);
     if (pk !== sentP) { sentP = pk; bc.postMessage({ p: P, black, hl }); }
     const st = R.state(), pos = st.pos - first[st.slide - 1], s = SL[st.slide - 1], c = SL[P[0]].clicks[P[1]], root = $("#st-root").classList;
@@ -526,7 +552,7 @@ function boot() {
     const meTxt = st.tab === "qa" && root.contains("qa-me") && R._me ? R._me().slice(-1500) : "";   // lời của riêng lượt đang trả lời
     const S = { p: P, max: max(P[0]), n: N, title: SL[P[0]].title, en: s.lines[pos], vi: s.line_vis[pos] || "", nx: s.lines[pos + 1] || (SL[st.slide] ? SL[st.slide].lines[0] : ""), cue, ahead: ahead === null ? null : ahead + 1,
       sc: { s: st.slide, lines: s.lines, vis: s.line_vis, at: [pos, w] }, evKey, evCan, term,
-      clock: txt("#st-clock-t"), ck: $("#st-clock").dataset.c, cl: txt("#st-clock-l"), pace: txt("#st-pace"), pk: $("#st-pace").dataset.k, mic: st.mic, pm: pmState(), tab: st.tab, mode, black, troly: tlOn, proj: projOn(), evs: evs[P[0]] || [], evOpen,
+      clock: txt("#st-clock-t"), ck: $("#st-clock").dataset.c, cl: txt("#st-clock-l"), pace: txt("#st-pace"), pk: $("#st-pace").dataset.k, mic: st.mic, pm: pmState(), tab: st.tab, chieu: chieu ? [chieu.s + 1, chieu.l] : null, mode, black, troly: tlOn, proj: projOn(), evs: evs[P[0]] || [], evOpen,
       qa: st.tab === "qa" ? { live: root.contains("qa-live"), me: root.contains("qa-me"), meTxt, cur: qa() } : null };
     const chi = (s.chi && s.chi[pos]) || ""; S.chi = chi;
     const cb = $("#lv-chi"); if (cb) { const t = chi ? "☞ " + chi : ""; if (cb.textContent !== t) cb.textContent = t; cb.hidden = !t || st.tab !== "script"; }
