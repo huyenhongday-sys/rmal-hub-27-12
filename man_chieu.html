@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Màn chiếu</title>
-<link rel="stylesheet" href="fonts.css"><script src="thuat_ngu.js"></script>
+<link rel="stylesheet" href="fonts.css"><script src="thuat_ngu.js" defer></script>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
@@ -53,7 +53,7 @@ f.onload = () => {
 let noiKey = null, noiTay = false;   // noiTay: nguồn mở bằng nút bấm, mũi tên đóng nó chứ không chuyển tab
 function noi(k) {
   if (!k) {
-    if (noiKey && evOpen() && evKey === noiKey) shut();
+    if (noiKey && evOpen()) shut();
     noiKey = null;
     return;
   }
@@ -62,9 +62,16 @@ function noi(k) {
 }
 const moEv = k => { shut(); wipe(); f.contentWindow.openEvidence(k); evKey = k; say(); };
 function showTerm(k) {
-  const t = (window.TERMS || []).flatMap(x => x[1]).find(x => x[0] === k), en = t && (window.TERMS_EN || {})[k], box = $("term");
-  box.hidden = !en; if (!en) return;
-  [["h1", t[1]], ["header p", en[0]], [".say", t[5]], [".ex", en[1]]].forEach(([q, v]) => box.querySelector(q).textContent = v);
+  const t = (window.TERMS || []).flatMap(x => x[1]).find(x => x[0] === k), en = t && (window.TERMS_EN || {})[k], r = (window.TERMS_RICH || {})[k], box = $("term");
+  if (en) {
+    box.hidden = false;
+    [["h1", t[1]], ["header p", en[0]], [".say", t[5]], [".ex", en[1]]].forEach(([q, v]) => box.querySelector(q).textContent = v);
+  } else if (r) {
+    box.hidden = false;
+    [["h1", r.en], ["header p", r.ipa ? "/" + r.ipa + "/" : ""], [".say", r.de], [".ex", r.xe]].forEach(([q, v]) => box.querySelector(q).textContent = v);
+  } else {
+    box.hidden = true;
+  }
 }
 bc.onmessage = e => {
   const m = e.data;
