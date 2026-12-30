@@ -101,6 +101,10 @@ async function canhBat(rec) {
     for (let i = 0; i < f.length; i++) { e += f[i] * f[i]; o[i] = Math.max(-1, Math.min(1, f[i])) * 32767; }
     e = Math.sqrt(e / f.length);
     ear.lvl = Math.min(100, Math.round(Math.sqrt(e) * 115));
+    if (!WEB && e > 0.0035 && now - (canh.vpAt || 0) > 140) {
+      canh.vpAt = now;
+      post("/voice/audio", o.buffer).catch(() => {});
+    }
     canh.buf.push([now, o]); while (canh.buf.length && now - canh.buf[0][0] > 9000) canh.buf.shift();
     canh.amb.push(e); if (canh.amb.length > 160) canh.amb.shift();
     const nen = canh.amb.length < 24 ? 1 : [...canh.amb].sort((a, b) => a - b)[canh.amb.length / 10 | 0];
@@ -124,6 +128,23 @@ function canhXet(now) {
   canh.rec = null; canhTat(); ear.tai = "parakeet"; canh.doi();
   Native.prototype.abort.call(rec);                                                 // Hub thấy bộ nghe dừng thì tự nối lại, lần này bằng Parakeet
 }
+function guiNghePhong(ev) {
+  if (WEB || !ev || !ev.results || !ev.results.length) return;
+  if (this && this !== guiNghePhong.rec) { guiNghePhong.rec = this; guiNghePhong.done = 0; }
+  if (ev.results.length < (guiNghePhong.done || 0)) guiNghePhong.done = 0;
+  const start = Math.max(guiNghePhong.done || 0, typeof ev.resultIndex === "number" ? ev.resultIndex : ev.results.length - 1);
+  for (let i = start; i < ev.results.length; i++) {
+    const r = ev.results[i], t = r && r[0] && String(r[0].transcript || "").trim();
+    const f = !!(r && r.isFinal);
+    if (f && i >= (guiNghePhong.done || 0)) guiNghePhong.done = i + 1;
+    if (!t) continue;
+    const now = performance.now();
+    if (!f && now - (guiNghePhong.t || 0) < 750) continue;
+    if (f && guiNghePhong.cu === t && now - (guiNghePhong.ft || 0) < 1500) continue;
+    guiNghePhong.t = now; if (f) { guiNghePhong.cu = t; guiNghePhong.ft = now; }
+    post("/tro-ly/nghe", { t, f }).catch(() => {});
+  }
+}
 if (Native) {
   class Tai extends Native {
     start(track) {
@@ -131,6 +152,10 @@ if (Native) {
       const eng = this.lang === "en-US" ? useEar(this.processLocally) : "";
       if (eng) { this._ear = true; canh.rec = null; canhTat(); earOn(this, track, eng); return; }
       track ? super.start(track) : super.start();
+      if (!WEB) {
+        if (this.addEventListener) this.addEventListener("result", guiNghePhong);
+        setTimeout(() => { const fn = this.onresult; if (fn && !fn._nghe) { const w = ev => { guiNghePhong.call(this, ev); return fn.call(this, ev); }; w._nghe = 1; this.onresult = w; } }, 0);
+      }
       if (this.lang === "en-US" && ear.pk && !canh.tat && !WEB && this.addEventListener) {
         this.addEventListener("result", ev => { if (canh.rec === this) canhChu(ev); });
         this.addEventListener("end", () => setTimeout(() => { if (canh.rec === this) { canh.rec = null; canhTat(); } }, 1500));
@@ -271,18 +296,20 @@ function boot() {
     else if (ln > st.line) R.setPos(first[P[0]] + ln, "remote");
     const v = voice(); lastV = v ? v.join() : "";
   }
-  /* thẻ thuật ngữ đang chiếu: một mã hoặc null */
-  let term = null, termS = 0;
-  function termSet(k) { k = typeof k === "string" && k ? k : null; if (k === term) return; term = k; termS = P[0]; if (k) { noiTat(); if (evOpen) bc.postMessage({ evClose: 1 }); } bc.postMessage({ term }); drawTermSt(); push(); }
+  /* thẻ thuật ngữ và phụ lục đang chiếu: một mã hoặc null */
+  let term = null, termS = 0, appxKey = null;
+  function termSet(k) { k = typeof k === "string" && k ? k : null; if (k === term) return; term = k; termS = P[0]; if (k) { appxKey = null; bc.postMessage({ appx: null }); noiTat(); if (evOpen) bc.postMessage({ evClose: 1 }); } bc.postMessage({ term }); drawTermSt(); push(); }
+  function appxSet(k) { k = typeof k === "string" && k ? k : null; if (k === appxKey) k = null; appxKey = k; if (k) { chieu = null; black = false; term = null; bc.postMessage({ term: null }); noiTat(); if (evOpen) bc.postMessage({ evClose: 1 }); } bc.postMessage({ appx: appxKey }); drawTermSt(); push(); }
   function drawTermSt() { const e = document.querySelector(".lv-tn-st"); if (e) e.textContent = !term ? "" : projOn() ? "Đang chiếu trên máy chiếu" : "Chưa mở màn chiếu"; }
   /* ----- chiếu đúng slide khi trả lời hỏi đáp: nhớ chỗ cũ, bấm lại thì quay về. Chỉ gửi số slide và chỗ sáng, không gửi chữ ----- */
   let chieu = null;
   const chieuHl = (s, l) => { const L = SL[s].hl.filter(x => x[0] === l && x[3].length); if (!L.length) return null;
     const g = L[L.length - 1][2]; return { s, g, i: [...new Set(L.filter(x => String(x[2]) === String(g)).flatMap(x => x[3]))] }; };
-  function chieuVe() { if (!chieu) return; P = chieu.ve; chieu = null; if (evOpen) bc.postMessage({ evClose: 1 }); push(); }
+  function chieuVe() { if (appxKey) { appxSet(null); return; } if (!chieu) return; P = chieu.ve; chieu = null; if (evOpen) bc.postMessage({ evClose: 1 }); push(); }
   function chieuSlide(s, l) {
     s--; if (!(Number.isInteger(s) && s >= 0 && s < N)) return;
     if (chieu && chieu.s === s && chieu.l === l) return chieuVe();
+    if (appxKey) { appxKey = null; bc.postMessage({ appx: null }); }
     const ve = chieu ? chieu.ve : P.slice(); black = false; termSet(null); noiTat(); if (evOpen) bc.postMessage({ evClose: 1 });
     chieu = { s, l, hl: chieuHl(s, l - 1), ve }; P = [s, max(s)]; push();
   }
@@ -308,6 +335,7 @@ function boot() {
     if (x.k && !cu) { tayXong.add(s + "|" + x.l + "|" + x.kw); noiXong.add(s + "|" + x.l + "|" + x.kw); noi = { k: x.k, s, l: x.l, t: performance.now(), tay: true }; bc.postMessage({ noi: x.k, tay: 1 }); hinhNoi(x.k); }
   }
   function step(d) {
+    if (appxKey) { appxSet(null); return; }
     if (term) { termSet(null); return; }
     if (noi && noi.tay) {   // nguồn mở bằng lần bấm trước: đóng; câu ngay sau có hình mới thì hiện luôn
       const l = noi.l; noiTat(); evOpen = false;
@@ -354,11 +382,12 @@ function boot() {
     if (noi) {
       if (s === noi.s && l === noi.l && said > noi.lastSaid) { noi.lastSaid = said; noi.saidAt = now; }
       if (l !== noi.l && !noi.het) noi.het = now;
+      const cauMoiCoNguon = s === noi.s && l !== noi.l && (SL[s].src || []).some(x => x[0] === l);
       const xongCau = s === noi.s && l === noi.l && nw.length > 0 && said >= nw.length - 3 && now - noi.saidAt > 1500 && now - noi.t > (noi.tre ? 2200 : 1600);
-      if (!nghe || !noiOn || evHand || black || P[0] !== noi.s || s !== noi.s || l < noi.l || l > noi.l + 1 || xongCau || (l > noi.l && (said >= 0 || now - noi.het > 1200) && (!noi.tre || now - noi.t > 2200)) || now - noi.t > 7500) noiTat();
+      if (!nghe || !noiOn || evHand || black || P[0] !== noi.s || s !== noi.s || l < noi.l || l > noi.l + 1 || cauMoiCoNguon || xongCau || (l > noi.l && (said >= 0 || now - noi.het > 1200) && (!noi.tre || now - noi.t > 2200)) || now - noi.t > 7500) noiTat();
     }
-    if (noi || term || !nghe || !noiOn || evHand || (evOpen && !noi) || black || (!projOn() && !dm) || P[0] !== s) return;
-    const e = (SL[s].src || []).find(x => x[0] === l && said >= x[1] && said <= Math.max(nw.length - 5, Math.min(nw.length - 1, x[1] + 6)) && !noiXong.has(s + "|" + x[0] + "|" + x[1]));   // câu ngắn vẫn mở khi chữ về cả cụm
+    if (noi || term || !nghe || !noiOn || evHand || (evOpen && !noi) || black || P[0] !== s) return;
+    const e = (SL[s].src || []).find(x => x[0] === l && said >= x[1] && said <= Math.max(x[1] + 6, nw.length - 2) && !noiXong.has(s + "|" + x[0] + "|" + x[1]));   // câu ngắn vẫn mở khi chữ về cả cụm
     if (e) { noiXong.add(s + "|" + e[0] + "|" + e[1]); noi = { k: e[2], s, l, t: now, het: 0, lastSaid: said, saidAt: now, tre: said > nw.length - 5 };   /* câu ngắn, mở sát cuối câu: giữ ít nhất 3 giây cho kịp nhìn */ if (projOn()) bc.postMessage({ noi: e[2] }); hinhNoi(e[2]); }
   }
   const click = s => { const b = $(s); if (b) b.click(); };
@@ -366,9 +395,11 @@ function boot() {
     switch (m.c) {
       case "chieu": chieuSlide(+m.s, +m.l || 0); return;
       case "chieuVe": chieuVe(); return;
+      case "appx": appxSet(m.k); return;
+      case "appxClose": appxSet(null); return;
       case "next": step(1); break;
       case "prev": step(-1); break;
-      case "goto": { const s = +m.s; if (Number.isInteger(s) && s >= 0 && s < N) { chieu = null; black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 }); P = [s, R.state().tab === "script" ? 0 : max(s)]; ahead = null; pull(); } break; }
+      case "goto": { const s = +m.s; if (Number.isInteger(s) && s >= 0 && s < N) { chieu = null; black = false; if (appxKey) { appxKey = null; bc.postMessage({ appx: null }); } termSet(null); if (evOpen) bc.postMessage({ evClose: 1 }); P = [s, R.state().tab === "script" ? 0 : max(s)]; ahead = null; pull(); } break; }
       case "black": black = !black; break;
       case "laser": bc.postMessage({ laser: typeof m.x === "number" && typeof m.y === "number" ? [m.x, m.y] : null }); return;
       case "mode": if (["ban", "auto", "tay"].includes(m.m)) { mode = m.m; store.set("rmal_che_do2", mode); } break;
@@ -377,6 +408,15 @@ function boot() {
       case "clockReset": click("#st-clock-reset"); break;
       case "tab": if (m.t === "qa" || m.t === "script") { const on = R.state().mic === "listening"; click('[data-stab="' + m.t + '"]'); if (on) setTimeout(() => click(m.t === "qa" ? "#st-q-mic" : "#st-mic"), 250); } break;
       case "turn": {
+        if (m.stay) {
+          if (!WEB && !tlOn) troly(true);
+          if (R.state().tab === "script") {
+            const st = R.state().mic;
+            if (st !== "listening" && st !== "starting") click("#st-mic");
+            push();
+            break;
+          }
+        }
         if (R.state().tab !== "qa") {
           click('[data-stab="qa"]');
           if (m.who !== "toi") setTimeout(() => { click("#st-q-mic"); push(); }, 220);
@@ -404,6 +444,7 @@ function boot() {
   }
   function restart() {
     chieu = null;
+    if (appxKey) { appxKey = null; bc.postMessage({ appx: null }); }
     if (R.state().tab !== "script") click('[data-stab="script"]');
     black = false; termSet(null); if (evOpen) bc.postMessage({ evClose: 1 });
     R.setPos(0, "force"); click("#st-clock-reset"); P = [0, 0]; const v = voice(); lastV = v ? v.join() : "";
@@ -415,7 +456,7 @@ function boot() {
   bc.onmessage = e => {
     const m = e.data; if (nhuong) return;
     if (WEB && m.lai && m.lai !== MA) { nhuong = true; onNhuong(); return; }
-    if (m.here) { projAt = performance.now(); if (m.evs) evs = m.evs; evOpen = !!m.evOpen; evKey = m.evKey || null; evCan = m.evCan || null; if (m.hello) { sentP = ""; if (term) bc.postMessage({ term }); } push(); }
+    if (m.here) { projAt = performance.now(); if (m.evs) evs = m.evs; evOpen = !!m.evOpen; evKey = m.evKey || null; evCan = m.evCan || null; if (m.hello) { sentP = ""; if (term) bc.postMessage({ term }); if (appxKey) bc.postMessage({ appx: appxKey }); } push(); }
     if (m.bye) { projAt = -1e5; push(); }
     if (m.cmd) run(m.cmd);
   };
@@ -507,7 +548,7 @@ function boot() {
   };
   const escT = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const spkT = (k, say) => say ? `<button type="button" class="spk" data-ak="${escT(k || "")}" data-say="${escT(say)}" title="Nghe phát âm" aria-label="Nghe phát âm"><svg class="ico"><use href="#i-volume"></use></svg></button>` : "";
-  addEventListener("keydown", e => { if (term && !tdlg.open && e.key === "Escape" && !nhuong) { e.preventDefault(); e.stopImmediatePropagation(); termSet(null); } }, true);
+  addEventListener("keydown", e => { if ((term || appxKey) && !tdlg.open && e.key === "Escape" && !nhuong) { e.preventDefault(); e.stopImmediatePropagation(); if (appxKey) appxSet(null); else termSet(null); } }, true);
   const tEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   function showTerm(t) {
     const C = tdlg.querySelector(".lv-tn-card"); C.textContent = ""; C.scrollTop = 0; C.dataset.ipa = tIpa ? "1" : "0";
@@ -770,7 +811,7 @@ function boot() {
     if (st.mic === "listening" && ear.cur && ear.cur.eng === "parakeet") { const ms = $("#st-mic-state"); if (ms && ms.textContent !== "Đang nghe · Parakeet") ms.textContent = "Đang nghe · Parakeet"; }
     const meTxt = st.tab === "qa" && root.contains("qa-me") && R._me ? R._me().slice(-1500) : "";   // lời của riêng lượt đang trả lời
     const S = { p: P, max: max(P[0]), n: N, title: SL[P[0]].title, en: s.lines[pos], vi: s.line_vis[pos] || "", nx: s.lines[pos + 1] || (SL[st.slide] ? SL[st.slide].lines[0] : ""), cue, ahead: ahead === null ? null : ahead + 1,
-      sc: { s: st.slide, lines: s.lines, vis: s.line_vis, at: [pos, w] }, evKey, evCan, term,
+      sc: { s: st.slide, lines: s.lines, vis: s.line_vis, at: [pos, w] }, evKey, evCan, term, appxKey,
       clock: txt("#st-clock-t"), ck: $("#st-clock").dataset.c, cl: txt("#st-clock-l"), pace: txt("#st-pace"), pk: $("#st-pace").dataset.k, mic: st.mic, pm: pmState(), tab: st.tab, chieu: chieu ? [chieu.s + 1, chieu.l] : null, mode, black, troly: tlOn, proj: projOn(), evs: evs[P[0]] || [], evOpen,
       qa: st.tab === "qa" ? { live: root.contains("qa-live"), me: root.contains("qa-me"), meTxt, cur: qa() } : null };
     const chi = (s.chi && s.chi[pos]) || ""; S.chi = chi;
@@ -797,7 +838,7 @@ function boot() {
   bc.postMessage({ who: 1 });
   setInterval(() => { if (!nhuong) { follow(); nguonTheoLoi(); push(); } }, 60);
   addEventListener("beforeunload", e => { if (projOn() && !nhuong) e.preventDefault(); });
-  window.RMAL_LIVE = { state: () => ({ P, mode, ahead, black, phones, proj: projOn(), evOpen, noi: noi && noi.k, ear: !!ear.cur, tai: ear.cur ? ear.cur.eng : "", pm: pmState() }), run, tai: t => { ear.tai = t === true ? "apple" : t || "chrome"; store.set("rmal_tai", ear.tai); drawTai(); } };
+  window.RMAL_LIVE = { state: () => ({ P, mode, ahead, black, phones, proj: projOn(), evOpen, noi: noi && noi.k, appxKey, ear: !!ear.cur, tai: ear.cur ? ear.cur.eng : "", pm: pmState() }), run, tai: t => { ear.tai = t === true ? "apple" : t || "chrome"; store.set("rmal_tai", ear.tai); drawTai(); } };
 }
 const wait = () => window.RMAL_STAGE ? boot() : setTimeout(wait, 40);
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", wait) : wait();

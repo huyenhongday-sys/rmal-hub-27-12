@@ -4,15 +4,15 @@
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-#ink{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
+#ink{position:fixed;inset:0;z-index:12;width:100%;height:100%;pointer-events:none}
+#black{position:fixed;inset:0;z-index:20;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
 #black.on{opacity:1}
-#dot{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff2d2d 34%,rgba(255,45,45,.35) 60%,transparent 72%);opacity:0;transition:opacity .15s;pointer-events:none;will-change:transform}
+#dot{position:fixed;left:0;top:0;z-index:22;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff2d2d 34%,rgba(255,45,45,.35) 60%,transparent 72%);opacity:0;transition:opacity .15s;pointer-events:none;will-change:transform}
 #dot.on{opacity:1}
-#full{position:fixed;inset:0;display:none;place-items:end center;padding-bottom:5vh;background:none;border:0;width:100%;cursor:pointer}
+#full{position:fixed;inset:0;z-index:25;display:none;place-items:end center;padding-bottom:5vh;background:none;border:0;width:100%;cursor:pointer}
 #full span{background:#151822;color:#EFEBE1;font:600 18px/1.3 system-ui;padding:14px 22px;border-radius:12px}
 body.nho #full{display:grid}
-#term{position:fixed;inset:0;display:grid;place-items:center;background:rgba(22,14,30,.78);font-size:min(1vw,1.7778vh);pointer-events:none}
+#term{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(22,14,30,.78);font-size:min(1vw,1.7778vh);pointer-events:none}
 #term[hidden]{display:none}
 #term article{width:76em;max-height:54em;overflow:hidden;background:#F5ECDC;color:#251A31;border-radius:1.6em;box-shadow:0 2em 5em rgba(0,0,0,.45)}
 #term header{background:#3D2352;color:#FBF3E4;padding:1.9em 4em 2em}
@@ -22,12 +22,15 @@ body.nho #full{display:grid}
 #term .say{margin:0;font:600 2.8em/1.36 Fraunces,Georgia,serif}
 #term h2{margin:1.3em 0 .35em;font-size:1.8em;color:#B0203A}
 #term .ex{margin:0;font-size:2.2em;line-height:1.42}
+#appx{position:fixed;inset:0;z-index:8;background:#FBF7EE}
+#appx[hidden]{display:none}
+#appx iframe{position:static;width:100%;height:100%;border:0}
 </style></head><body>
-<iframe id="f" src="deck.html" title="Slide"></iframe><canvas id="ink"></canvas><div id="term" hidden role="dialog" aria-live="polite"><article><header><h1></h1><p></p></header><div class="b"><p class="say"></p><h2>Example</h2><p class="ex"></p></div></article></div><div id="black"></div><div id="dot"></div>
+<iframe id="f" src="deck.html" title="Slide"></iframe><div id="appx" hidden><iframe id="af" title="Appendix"></iframe></div><canvas id="ink"></canvas><div id="term" hidden role="dialog" aria-live="polite"><article><header><h1></h1><p></p></header><div class="b"><p class="say"></p><h2>Example</h2><p class="ex"></p></div></article></div><div id="black"></div><div id="dot"></div>
 <button id="full" type="button"><span>Kéo cửa sổ này sang máy chiếu rồi bấm vào đây để phủ kín màn hình</span></button>
 <script>
 const bc = new BroadcastChannel("rmal"), f = document.getElementById("f"), dot = document.getElementById("dot"), $ = i => document.getElementById(i);
-let up = false, want = null, sang = null, evs = null, tm = 0, evWas = false, evKey = null, strokes = [], at = -1;
+let up = false, want = null, sang = null, evs = null, tm = 0, evWas = false, evKey = null, appxKey = null, strokes = [], at = -1;
 const box = () => { const w = Math.min(innerWidth, innerHeight * 16 / 9), h = w * 9 / 16; return [(innerWidth - w) / 2, (innerHeight - h) / 2, w, h]; };
 function paint() {                                                   // nét vẽ theo khung slide 16:9, như tia laser
   const c = $("ink"), g = c.getContext("2d"), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; g.scale(d, d);
@@ -41,7 +44,7 @@ const wipe = () => { strokes = []; paint(); };
 const evOpen = () => { try { const m = f.contentDocument.getElementById("evModal"); return !!m && !m.hidden; } catch (e) { return false; } };
 const can = () => { if (!evWas) return null; const d = f.contentDocument, on = i => { const e = d.getElementById(i); return !!e && !e.hidden; }, tabs = d.querySelector(".ev-tabs, #evTabs");   // thẻ này có những nút nào
   return { s: on("evSpot"), z: on("evZoom"), o: on("evScan"), t: !!tabs && !tabs.hidden }; };
-const say = hello => { evWas = evOpen(); if (!evWas) evKey = null; bc.postMessage({ here: 1, hello, evs, evOpen: evWas, evKey, evCan: can() }); };
+const say = hello => { evWas = evOpen(); if (!evWas) evKey = null; bc.postMessage({ here: 1, hello, evs, evOpen: evWas, evKey, appxKey, evCan: can() }); };
 const put = () => { if (up && want) f.contentWindow.postMessage({ rmalStep: want, rmalHl: sang }, "*"); };
 const shut = () => { if (evOpen()) f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); say(); };
 f.onload = () => {
@@ -73,13 +76,23 @@ function showTerm(k) {
     box.hidden = true;
   }
 }
+function showAppx(k) {
+  const box = $("appx"), af = $("af"), s = String(k || "").trim();
+  if (!s || !/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(s)) { appxKey = null; box.hidden = true; af.removeAttribute("src"); say(); return; }
+  shut(); wipe(); $("term").hidden = true;
+  appxKey = s;
+  af.src = "/phu-luc/" + encodeURIComponent(appxKey);
+  box.hidden = false;
+  say();
+}
 bc.onmessage = e => {
   const m = e.data;
-  if ("term" in m) showTerm(m.term);
+  if ("appx" in m) showAppx(m.appx);
+  if ("term" in m) { if (m.term) showAppx(null); showTerm(m.term); }
   if (m.p) { if (m.p[0] !== at) { at = m.p[0]; wipe(); } want = m.p; sang = m.hl || null; put(); $("black").classList.toggle("on", !!m.black); }
-  if ("noi" in m && up) { noiTay = !!m.tay; noi(m.noi); }
-  if (m.ev && up) { noiKey = null; moEv(m.ev); }
-  if (m.evClose) { noiKey = null; shut(); wipe(); }
+  if ("noi" in m && up) { if (m.noi) showAppx(null); noiTay = !!m.tay; noi(m.noi); }
+  if (m.ev && up) { showAppx(null); noiKey = null; moEv(m.ev); }
+  if (m.evClose) { showAppx(null); noiKey = null; shut(); wipe(); }
   if (m.evKey && up && evOpen()) { f.contentDocument.dispatchEvent(new KeyboardEvent("keydown", { key: m.evKey, bubbles: true })); say(); }
   if (m.ink) { let s = strokes.find(x => x.id === m.ink.id); if (!s) { s = { ...m.ink, pts: [] }; strokes.push(s); if (strokes.length > 60) strokes.shift(); } s.pts.push(...m.ink.pts); paint(); }
   if (m.inkClear) wipe();
@@ -97,6 +110,7 @@ const K = { ArrowRight: "next", PageDown: "next", " ": "next", ArrowLeft: "prev"
 function keys(e) {
   if (e.metaKey || e.ctrlKey || e.altKey || !e.isTrusted) return;
   if (e.key === "f" || e.key === "F") { full(); return; }
+  if (!$("appx").hidden && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); bc.postMessage({ cmd: { c: "appxClose" } }); return; }
   if (!$("term").hidden && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); bc.postMessage({ cmd: { c: "term", k: null } }); return; }
   const so = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
   if (so) { e.preventDefault(); e.stopImmediatePropagation(); const x = (evs[at] || [])[so[1] - 1]; if (x && !e.repeat) { noiKey = null; if (evOpen() && evKey === x.k) { shut(); wipe(); } else moEv(x.k); } return; }
