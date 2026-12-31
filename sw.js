@@ -1,6 +1,10 @@
 const kho = (che, lam) => new Promise((ok, loi) => { const o = indexedDB.open("pnk-khoa", 1); o.onupgradeneeded = () => o.result.createObjectStore("k"); o.onerror = () => loi(o.error);
   o.onsuccess = () => { const db = o.result, t = db.transaction("k", che), r = lam(t.objectStore("k")); t.oncomplete = () => { db.close(); ok(r.result); }; t.onerror = () => loi(t.error); }; });
-const layKhoa = () => kho("readonly", s => s.get("khoa")), catKhoa = k => kho("readwrite", s => s.put(k, "khoa")), boKhoa = () => kho("readwrite", s => s.delete("khoa"));
+const nhapKhoa = byte => crypto.subtle.importKey("raw", byte, { name: "AES-GCM" }, false, ["decrypt"]);
+// cất 32 byte khoá, không cất CryptoKey: Safari không đọc được CryptoKey trong service worker (bugs.webkit.org 183167)
+// ô "byte" là kiểu cất mới; ô "khoa" là CryptoKey của bản đăng đầu, còn đọc được thì vẫn dùng
+const layKhoa = async () => { const b = await kho("readonly", s => s.get("byte")); if (b) return nhapKhoa(b); const cu = await kho("readonly", s => s.get("khoa")); return cu instanceof CryptoKey ? cu : null; };
+const catKhoa = byte => kho("readwrite", s => s.put(byte, "byte")), boKhoa = async () => { await kho("readwrite", s => s.delete("byte")); await kho("readwrite", s => s.delete("khoa")); };
 const giai = (k, buf) => crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, k, buf.slice(12));
 const PHAM = new URL(self.registration.scope).pathname;
 const KIEU = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json", pdf: "application/pdf", mp3: "audio/mpeg", mp4: "video/mp4", png: "image/png", webp: "image/webp", jpg: "image/jpeg", svg: "image/svg+xml", txt: "text/plain; charset=utf-8" };
